@@ -2,7 +2,14 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { firstValueFrom, type Observable } from 'rxjs';
 import { ApiError } from './api-error';
-import type { ChargeOutcome, Credit, Order, PaymentHistory, Quote } from './api.models';
+import type {
+  ChargeOutcome,
+  Credit,
+  Order,
+  PaymentHistory,
+  Quote,
+  SimulatedCharge,
+} from './api.models';
 
 /** Único medio de pago disponible hasta conectar las pasarelas reales. */
 const PAYMENT_METHOD = 'simulated';
@@ -57,6 +64,24 @@ export class BnplApi {
       if (error instanceof ApiError && error.status === 404) return undefined;
       throw error;
     }
+  }
+
+  getSimulatedCharge(code: string): Promise<SimulatedCharge> {
+    return this.send(this.http.get<SimulatedCharge>(path`/simulated-gateway/charges/${code}`));
+  }
+
+  /** `webhooks` indica cuántas veces la pasarela avisa a sys-bnpl. */
+  resolveSimulatedCharge(
+    code: string,
+    result: 'approved' | 'rejected',
+    webhooks: number,
+  ): Promise<SimulatedCharge> {
+    return this.send(
+      this.http.post<SimulatedCharge>(path`/simulated-gateway/charges/${code}`, {
+        result,
+        webhooks,
+      }),
+    );
   }
 
   private async send<T>(request: Observable<T>): Promise<T> {

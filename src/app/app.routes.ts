@@ -4,6 +4,12 @@ import { Shell } from './layout/shell';
 
 export const routes: Routes = [
   {
+    path: 'simulated-gateway/charges/:code',
+    title: 'Pasarela simulada',
+    loadComponent: () =>
+      import('./simulated-gateway/simulated-gateway').then((file) => file.SimulatedGateway),
+  },
+  {
     path: '',
     component: Shell,
     children: [
