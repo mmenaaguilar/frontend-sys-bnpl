@@ -1,0 +1,26 @@
+---
+name: new-screen
+description: Crea o modifica una pantalla del front de sys-bnpl con su ruta, sus estados, su conexión con el backend y su prueba. Úsalo para páginas como el checkout, el resultado de un pago, mis compras o la pasarela simulada.
+---
+
+# Crear una pantalla
+
+1. Lee su etapa en la sección 10 de `../plan.md` y sus rutas en `../backend-sys-bnpl/README.md`. Comprueba en el código del backend qué devuelve cada una; no lo supongas.
+2. Crea `src/app/<screen>/<screen>.ts` con un componente independiente. Usa archivos `.html` y `.css` aparte si la plantilla pasa de unas 40 líneas.
+3. Agrégala en `src/app/app.routes.ts` con `loadComponent` y un `title` en español. Los parámetros de la ruta llegan como `input()`.
+4. Diseña todos sus estados: cargando, con datos, vacío, error y, si hay un pago, confirmado, rechazado y en espera.
+5. Escribe `<screen>.spec.ts` y ejecuta `npm test` y `npm run build`.
+
+## Reglas
+- **Estado:** con `signal` y `computed`. Plantillas con `@if` y `@for`.
+- **Backend:** siempre por `/api`, desde un servicio y no desde el componente.
+- **Dinero:** llega en céntimos. El front solo le da formato: no suma cuotas, moras ni totales.
+- **Pagos:** volver de la pasarela no prueba nada. Muestra «en espera» hasta que el backend confirme.
+- **Direcciones externas:** solo redirige a las que devuelve el backend, nunca a una que llegue en la URL.
+- **Errores:** muestra el `message` del backend si responde 422. En otros casos, di qué pasó y qué puede hacer el cliente.
+- **Botones:** desactívalos mientras envían, para no repetir la acción.
+
+## Diseño
+- Usa las variables de `src/styles.css`; no escribas colores sueltos.
+- Debe servir desde 360 px de ancho, con teclado y con foco visible. No comuniques un estado solo con color.
+- Textos cortos y en español: un botón dice lo que hace, como «Pagar S/ 75.00».
