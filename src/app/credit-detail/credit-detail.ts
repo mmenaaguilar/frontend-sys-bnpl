@@ -1,21 +1,10 @@
-import {
-  Component,
-  computed,
-  DestroyRef,
-  effect,
-  inject,
-  input,
-  resource,
-  signal,
-} from '@angular/core';
+import { Component, computed, inject, input, resource, signal } from '@angular/core';
 import { errorMessage } from '../core/api/api-error';
 import type { Credit, Order, PaymentHistory } from '../core/api/api.models';
 import { BnplApi } from '../core/api/bnpl-api';
 import { MoneyPipe } from '../core/format/money.pipe';
 import { ExternalNavigation } from '../core/navigation/external-navigation';
 import { InstallmentList } from '../installments/installment-list';
-
-const POLLING_MS = 4_000;
 
 interface CreditView {
   readonly credit: Credit;
@@ -105,17 +94,6 @@ export class CreditDetail {
 
   private readonly api = inject(BnplApi);
   private readonly navigation = inject(ExternalNavigation);
-  private timer: ReturnType<typeof setTimeout> | undefined;
-
-  constructor() {
-    effect(() => {
-      clearTimeout(this.timer);
-      if (this.isConfirming() && !this.view.isLoading()) {
-        this.timer = setTimeout(() => this.view.reload(), POLLING_MS);
-      }
-    });
-    inject(DestroyRef).onDestroy(() => clearTimeout(this.timer));
-  }
 
   /** Abre el pago de la siguiente cuota, o continúa el que quedó abierto. */
   protected async pay(installment: number): Promise<void> {

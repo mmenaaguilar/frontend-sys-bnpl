@@ -37,19 +37,15 @@ describe('CreditDetail', () => {
     expect(page.go).toHaveBeenCalledWith('http://pay.test/2');
   });
 
-  it('no da por pagada una cuota sin confirmar y consulta otra vez', async () => {
-    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'], shouldAdvanceTime: true });
+  it('no da por pagada una cuota sin confirmar ni consulta en bucle', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'setInterval'], shouldAdvanceTime: true });
     const getCredit = vi.fn(async () => pending);
-    const page = await open({
-      getCredit,
-      getPayment: async (_id, installment) => (installment === 1 ? openAttempt : undefined),
-    });
+    const page = await open({ getCredit, getPayment: async () => openAttempt });
     expect(page.text()).toContain('Esperando la confirmación');
     expect(page.text()).not.toContain('Compra aprobada');
 
-    getCredit.mockResolvedValue(active);
-    await vi.advanceTimersByTimeAsync(4_100);
-    await vi.waitFor(() => expect(page.text()).toContain('Compra aprobada'));
+    await vi.advanceTimersByTimeAsync(60_000);
+    expect(getCredit).toHaveBeenCalledTimes(1);
   });
 
   it('explica un pago rechazado y permite intentarlo otra vez', async () => {

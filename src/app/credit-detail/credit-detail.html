@@ -4,8 +4,8 @@
 
   @if (isConfirming()) {
     <p class="notice" role="status">
-      Si ya pagaste, espera: esta página se actualiza sola. Si no terminaste, vuelve al pago
-      abierto.
+      Si ya pagaste, no pagues otra vez: actualiza esta página en unos minutos. Si no terminaste,
+      vuelve al pago abierto.
     </p>
   } @else if (rejection(); as reason) {
     <p class="notice danger" role="alert">{{ reason }} Puedes intentarlo otra vez.</p>
