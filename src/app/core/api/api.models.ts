@@ -71,3 +71,9 @@ export interface PaymentHistory {
     readonly reason?: string;
   }[];
 }
+
+export interface SimulatedCharge {
+  readonly amount: Money;
+  readonly status: 'pending' | 'approved' | 'rejected' | 'closed';
+  readonly returnUrl: string;
+}

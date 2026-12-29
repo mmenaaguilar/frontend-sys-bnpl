@@ -1,0 +1,37 @@
+:host {
+  display: grid;
+  min-height: 100dvh;
+  padding: 1rem;
+  background: var(--ink);
+}
+
+main {
+  width: min(100%, 26rem);
+  margin: auto;
+}
+
+.label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--warning);
+}
+
+fieldset {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.5rem;
+  cursor: pointer;
+}
+
+input {
+  flex: none;
+  accent-color: var(--brand);
+}

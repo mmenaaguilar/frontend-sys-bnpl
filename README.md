@@ -18,6 +18,7 @@ El front usa el backend en `http://localhost:3000`. Para usar otra dirección, d
 - `/login`: elegir un cliente de prueba. Es provisional y no sirve para publicar.
 - `/checkout/:orderId`: aceptar las cuotas y pagar la primera. Aquí envía la tienda al cliente.
 - `/credits` y `/credits/:id`: compras del cliente, resultado del pago y cuotas 2 a 4.
+- `/simulated-gateway/charges/:code`: página de pago de la pasarela simulada.
 
 ## Comandos
 - `npm start`: desarrollo, con recarga automática.
@@ -27,4 +28,4 @@ El front usa el backend en `http://localhost:3000`. Para usar otra dirección, d
 - `npm run skills:sync`: copia las guías de `.claude/skills` a `.agents/skills`.
 
 ## Estado
-Etapa 2: checkout y compras del cliente.
+Etapa 3: checkout, compras del cliente y página de la pasarela simulada.
