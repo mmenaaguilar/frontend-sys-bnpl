@@ -50,8 +50,8 @@ export class Login implements OnInit {
 
   async ngOnInit(): Promise<void> {
     await this.session.load();
-    if (this.session.customer()) this.leave();
-    else this.isReady.set(true);
+    this.isReady.set(!this.session.customer());
+    if (this.session.customer()) await this.send(() => this.leave());
   }
 
   protected sendCode(event: Event, email: string): Promise<void> {
@@ -80,7 +80,7 @@ export class Login implements OnInit {
     event.preventDefault();
     return this.send(async () => {
       await this.session.signIn(this.sentTo(), code);
-      if (this.session.customer()) this.leave();
+      if (this.session.customer()) await this.leave();
     });
   }
 
@@ -88,7 +88,7 @@ export class Login implements OnInit {
     event.preventDefault();
     return this.send(async () => {
       await this.session.completeProfile(name, dni);
-      this.leave();
+      await this.leave();
     });
   }
 
@@ -106,8 +106,8 @@ export class Login implements OnInit {
     }
   }
 
-  private leave(): void {
+  private async leave(): Promise<void> {
     const target = this.returnTo();
-    void this.router.navigateByUrl(target?.startsWith('/') ? target : '/credits');
+    await this.router.navigateByUrl(target?.startsWith('/') ? target : '/credits');
   }
 }
