@@ -100,6 +100,7 @@ export interface PaymentHistory {
   readonly hasOpenAttempt: boolean;
   readonly entries: readonly {
     readonly type: 'attempt' | 'webhook' | 'refund';
+    readonly method: string;
     readonly status?: string;
     readonly reason?: string;
   }[];

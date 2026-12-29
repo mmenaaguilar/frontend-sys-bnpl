@@ -46,6 +46,8 @@
             <p>Ya aceptaste estas cuotas. Paga la primera para que la tienda prepare tu pedido.</p>
           }
 
+          <app-payment-method-picker [methods]="page.methods" [(selected)]="method" />
+
           @if (problem()) {
             <p class="notice danger" role="alert">{{ problem() }}</p>
           }

@@ -44,6 +44,10 @@
     </dl>
   </section>
 
+  @if (next() && !isConfirming()) {
+    <app-payment-method-picker [methods]="page.methods" [(selected)]="method" />
+  }
+
   <div class="actions">
     @if (next(); as installment) {
       <button

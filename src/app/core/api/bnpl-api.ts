@@ -11,9 +11,6 @@ import type {
   SimulatedCharge,
 } from './api.models';
 
-/** Único medio de pago disponible hasta conectar las pasarelas reales. */
-const PAYMENT_METHOD = 'simulated';
-
 const path = (parts: TemplateStringsArray, ...values: (string | number)[]) =>
   `/api${String.raw({ raw: parts }, ...values.map((value) => encodeURIComponent(value)))}`;
 
@@ -49,11 +46,16 @@ export class BnplApi {
     );
   }
 
-  startPayment(creditId: string, installment: number): Promise<ChargeOutcome> {
+  /** Códigos de los medios de pago activos. */
+  getPaymentMethods(): Promise<string[]> {
+    return this.send(this.http.get<string[]>(path`/payments/methods`));
+  }
+
+  startPayment(creditId: string, installment: number, method: string): Promise<ChargeOutcome> {
     return this.send(
       this.http.post<ChargeOutcome>(
         path`/credits/${creditId}/installments/${installment}/payment`,
-        { method: PAYMENT_METHOD },
+        { method },
       ),
     );
   }

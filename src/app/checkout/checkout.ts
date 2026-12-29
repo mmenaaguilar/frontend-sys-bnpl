@@ -1,4 +1,4 @@
-import { Component, inject, input, resource, signal } from '@angular/core';
+import { Component, inject, input, linkedSignal, resource, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { errorMessage } from '../core/api/api-error';
 import type {
@@ -12,13 +12,20 @@ import { BnplApi } from '../core/api/bnpl-api';
 import { MoneyPipe } from '../core/format/money.pipe';
 import { ExternalNavigation } from '../core/navigation/external-navigation';
 import { InstallmentList } from '../installments/installment-list';
+import { PaymentMethodPicker } from '../payment-methods/payment-method-picker';
 
 type CheckoutView =
-  | { readonly kind: 'offer'; readonly order: Order; readonly quote: Quote }
+  | {
+      readonly kind: 'offer';
+      readonly order: Order;
+      readonly quote: Quote;
+      readonly methods: readonly string[];
+    }
   | {
       readonly kind: 'resume';
       readonly order: Order;
       readonly installments: readonly PlannedInstallment[];
+      readonly methods: readonly string[];
     }
   | {
       readonly kind: 'rejected';
@@ -38,7 +45,7 @@ const REJECTIONS: Record<RejectionReason, string> = {
 /** Página a la que la tienda envía al cliente para comprar en cuotas. */
 @Component({
   selector: 'app-checkout',
-  imports: [InstallmentList, MoneyPipe],
+  imports: [InstallmentList, MoneyPipe, PaymentMethodPicker],
   templateUrl: './checkout.html',
   styleUrl: './checkout.css',
 })
@@ -48,6 +55,10 @@ export class Checkout {
   protected readonly view = resource({
     params: () => this.orderId(),
     loader: ({ params }) => this.load(params),
+  });
+  protected readonly method = linkedSignal(() => {
+    const view = this.view.hasValue() ? this.view.value() : undefined;
+    return view && 'methods' in view ? (view.methods[0] ?? '') : '';
   });
   protected readonly accepted = signal(false);
   protected readonly isSending = signal(false);
@@ -65,7 +76,7 @@ export class Checkout {
     this.problem.set('');
     try {
       const { creditId } = await this.api.createCredit(this.orderId());
-      const outcome = await this.api.startPayment(creditId, 1);
+      const outcome = await this.api.startPayment(creditId, 1, this.method());
       if (outcome.status === 'ready') this.navigation.go(outcome.paymentUrl);
       else await this.router.navigate(['/credits', creditId]);
     } catch (error) {
@@ -77,7 +88,7 @@ export class Checkout {
   private async load(orderId: string): Promise<CheckoutView | undefined> {
     const [order, credits] = await Promise.all([this.api.getOrder(orderId), this.api.getCredits()]);
     const credit = credits.find((item) => item.orderId === orderId);
-    if (credit?.status === 'pending') {
+    if (credit?.status === 'pending' && !(await this.hasOpenPayment(credit.id))) {
       return {
         kind: 'resume',
         order,
@@ -86,6 +97,7 @@ export class Checkout {
           amount,
           dueAt,
         })),
+        methods: await this.api.getPaymentMethods(),
       };
     }
     if (credit) {
@@ -94,15 +106,24 @@ export class Checkout {
     }
     if (order.status !== 'pending') return { kind: 'unavailable', order };
 
-    const quote = await this.api.getQuote(orderId);
+    const [quote, methods] = await Promise.all([
+      this.api.getQuote(orderId),
+      this.api.getPaymentMethods(),
+    ]);
     const { approved, reason, availableLimit } = quote.assessment;
     return approved
-      ? { kind: 'offer', order, quote }
+      ? { kind: 'offer', order, quote, methods }
       : {
           kind: 'rejected',
           order,
           message: reason ? REJECTIONS[reason] : 'No podemos aprobar esta compra.',
           availableLimit,
         };
+  }
+
+  /** Un pago abierto se continúa desde la compra, con su mismo medio. */
+  private async hasOpenPayment(creditId: string): Promise<boolean> {
+    const { nextPayment } = await this.api.getCredit(creditId);
+    return nextPayment?.hasOpenAttempt ?? false;
   }
 }

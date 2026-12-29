@@ -21,6 +21,7 @@ describe('CreditDetail', () => {
       {
         getOrder: async () => ({ ...order, status: 'approved' }),
         verifyPayment: async () => undefined,
+        getPaymentMethods: async () => ['simulated', 'mercado-pago'],
         ...api,
       },
     );
@@ -39,7 +40,7 @@ describe('CreditDetail', () => {
     expect(page.text()).toContain('Compra aprobada');
     expect(page.text()).toContain('Volver a Zapatería Andina');
     await page.click('Pagar la cuota 2');
-    expect(startPayment).toHaveBeenCalledWith('credit-1', 2);
+    expect(startPayment).toHaveBeenCalledWith('credit-1', 2, 'simulated');
     expect(page.go).toHaveBeenCalledWith('http://pay.test/2');
   });
 
@@ -61,6 +62,22 @@ describe('CreditDetail', () => {
 
     expect(verifyPayment).toHaveBeenCalledWith('installment:credit-1:1');
     expect(page.text()).toContain('Compra aprobada');
+  });
+
+  it('un pago abierto continúa con su mismo medio', async () => {
+    const startPayment = vi.fn(async () => ({
+      status: 'ready' as const,
+      paymentUrl: 'http://pay.test/1',
+    }));
+    const entries = [{ type: 'attempt', method: 'mercado-pago', status: 'processing' }] as const;
+    const page = await open({
+      getCredit: async () => ({ ...pending, nextPayment: { ...openAttempt, entries } }),
+      startPayment,
+    });
+
+    expect(page.element.querySelector('input[type=radio]')).toBeNull();
+    await page.click('Volver al pago abierto');
+    expect(startPayment).toHaveBeenCalledWith('credit-1', 1, 'mercado-pago');
   });
 
   it('sin un pago en espera no consulta a la pasarela', async () => {
@@ -86,7 +103,14 @@ describe('CreditDetail', () => {
         nextPayment: {
           ...openAttempt,
           hasOpenAttempt: false,
-          entries: [{ type: 'attempt', status: 'rejected', reason: 'Fondos insuficientes.' }],
+          entries: [
+            {
+              type: 'attempt',
+              method: 'mercado-pago',
+              status: 'rejected',
+              reason: 'Fondos insuficientes.',
+            },
+          ],
         },
       }),
     });

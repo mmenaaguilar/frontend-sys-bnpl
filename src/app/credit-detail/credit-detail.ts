@@ -1,14 +1,16 @@
-import { Component, computed, inject, input, resource, signal } from '@angular/core';
+import { Component, computed, inject, input, linkedSignal, resource, signal } from '@angular/core';
 import { errorMessage } from '../core/api/api-error';
 import type { Credit, Order } from '../core/api/api.models';
 import { BnplApi } from '../core/api/bnpl-api';
 import { MoneyPipe } from '../core/format/money.pipe';
 import { ExternalNavigation } from '../core/navigation/external-navigation';
 import { InstallmentList } from '../installments/installment-list';
+import { PaymentMethodPicker } from '../payment-methods/payment-method-picker';
 
 interface CreditView {
   readonly credit: Credit;
   readonly order: Order;
+  readonly methods: readonly string[];
 }
 
 const nextInstallment = ({ installments }: Credit) =>
@@ -41,7 +43,7 @@ function titleOf(credit: Credit): string {
 /** Una compra: el resultado del pago y sus cuotas. */
 @Component({
   selector: 'app-credit-detail',
-  imports: [InstallmentList, MoneyPipe],
+  imports: [InstallmentList, MoneyPipe, PaymentMethodPicker],
   templateUrl: './credit-detail.html',
   styleUrl: './credit-detail.css',
 })
@@ -78,13 +80,22 @@ export class CreditDetail {
     const payment = this.data()?.credit.nextPayment;
     return payment !== undefined && (payment.hasOpenAttempt || payment.status === 'paid');
   });
-  protected readonly rejection = computed(() => {
-    const last = this.data()
+  private readonly lastAttempt = computed(() =>
+    this.data()
       ?.credit.nextPayment?.entries.filter(({ type }) => type === 'attempt')
-      .at(-1);
+      .at(-1),
+  );
+  protected readonly rejection = computed(() => {
+    const last = this.lastAttempt();
     return last?.status === 'rejected'
       ? (last.reason ?? 'La pasarela rechazó el pago.')
       : undefined;
+  });
+  /** Un pago abierto continúa con su mismo medio. */
+  protected readonly method = linkedSignal(() => {
+    const methods = this.data()?.methods ?? [];
+    const last = this.lastAttempt()?.method;
+    return last && (this.isConfirming() || methods.includes(last)) ? last : (methods[0] ?? '');
   });
   protected readonly isSending = signal(false);
   protected readonly problem = signal('');
@@ -99,7 +110,7 @@ export class CreditDetail {
     this.isSending.set(true);
     this.problem.set('');
     try {
-      const outcome = await this.api.startPayment(this.id(), installment);
+      const outcome = await this.api.startPayment(this.id(), installment, this.method());
       if (outcome.status === 'ready') {
         this.navigation.go(outcome.paymentUrl);
         return;
@@ -116,7 +127,11 @@ export class CreditDetail {
 
   private async load(creditId: string): Promise<CreditView> {
     const credit = await this.confirmed(await this.api.getCredit(creditId));
-    return { credit, order: await this.api.getOrder(credit.orderId) };
+    const [order, methods] = await Promise.all([
+      this.api.getOrder(credit.orderId),
+      nextInstallment(credit) ? this.api.getPaymentMethods() : [],
+    ]);
+    return { credit, order, methods };
   }
 
   /** Si hay un pago en espera, lo verifica una vez y vuelve a pedir la compra. */

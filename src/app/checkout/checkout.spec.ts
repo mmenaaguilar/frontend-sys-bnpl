@@ -5,6 +5,8 @@ import type { BnplApi } from '../core/api/bnpl-api';
 import { creditWith, order, pen, quote, render } from '../testing.spec-helper';
 import { Checkout } from './checkout';
 
+const pendingCredit = creditWith('pending', ['pending', 'pending', 'pending', 'pending']);
+
 describe('Checkout', () => {
   const open = (api: Partial<BnplApi> = {}) =>
     render(
@@ -14,6 +16,8 @@ describe('Checkout', () => {
         getOrder: async () => order,
         getCredits: async () => [],
         getQuote: async () => quote,
+        getCredit: async () => pendingCredit,
+        getPaymentMethods: async () => ['simulated', 'mercado-pago'],
         createCredit: async () => ({ creditId: 'credit-1' }),
         startPayment: async () => ({ status: 'ready', paymentUrl: 'http://pay.test/1' }),
         ...api,
@@ -34,8 +38,18 @@ describe('Checkout', () => {
 
     await page.click('Acepto');
     await page.click('Pagar S/ 75.00');
-    expect(startPayment).toHaveBeenCalledWith('credit-1', 1);
+    expect(startPayment).toHaveBeenCalledWith('credit-1', 1, 'simulated');
     expect(page.go).toHaveBeenCalledWith('http://pay.test/1');
+  });
+
+  it('paga con el medio elegido', async () => {
+    const startPayment = vi.fn(async () => ({ status: 'uncertain' as const }));
+    const page = await open({ startPayment });
+    await page.click('Mercado Pago');
+    await page.click('Acepto');
+    await page.click('Pagar S/ 75.00');
+
+    expect(startPayment).toHaveBeenCalledWith('credit-1', 1, 'mercado-pago');
   });
 
   it('explica un rechazo y ofrece volver a la tienda', async () => {
@@ -53,11 +67,28 @@ describe('Checkout', () => {
 
   it('retoma una compra aceptada sin pedir aceptar otra vez', async () => {
     const page = await open({
-      getCredits: async () => [creditWith('pending', ['pending', 'pending', 'pending', 'pending'])],
+      getCredits: async () => [pendingCredit],
     });
 
-    expect(page.element.querySelector('input')).toBeNull();
+    expect(page.element.querySelector('input[type=checkbox]')).toBeNull();
     expect(payButton(page.element).disabled).toBe(false);
+  });
+
+  it('si ya hay un pago abierto, lleva a la compra', async () => {
+    await open({
+      getCredits: async () => [pendingCredit],
+      getCredit: async () => ({
+        ...pendingCredit,
+        nextPayment: {
+          reference: 'installment:credit-1:1',
+          status: 'pending',
+          hasOpenAttempt: true,
+          entries: [],
+        },
+      }),
+    });
+
+    expect(TestBed.inject(Router).url).toBe('/credits/credit-1');
   });
 
   it('lleva a la compra si ya se pagó la primera cuota', async () => {
