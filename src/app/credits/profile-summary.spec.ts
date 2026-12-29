@@ -21,6 +21,10 @@ describe('ProfileSummary', () => {
     expect(text).toContain('40 puntos y 60 días de espera');
   });
 
+  it('el mínimo que da puntos lo indica el backend', async () => {
+    expect(await show({ minimumPurchase: pen(120_00) })).toContain('S/ 120.00 o más');
+  });
+
   it('solo nombra lo que falta', async () => {
     const text = await show({
       nextLimitLevel: { creditLimit: pen(400_00), missingPoints: 0, missingDays: 1 },

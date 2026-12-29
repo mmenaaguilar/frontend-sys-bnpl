@@ -40,6 +40,7 @@ export const quote: Quote = {
 /** Perfil de un cliente nuevo. */
 export const newProfile: CreditProfile = {
   points: 0,
+  minimumPurchase: pen(100_00),
   creditLimit: pen(300_00),
   availableLimit: pen(300_00),
   activePurchases: 0,

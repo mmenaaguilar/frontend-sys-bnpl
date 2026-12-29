@@ -17,7 +17,7 @@ function describe({ type, installment }: ScoreMovement, purchase: string): strin
     case 'returned':
       return `Devolviste la compra: ${purchase}`;
     case 'loss':
-      return `Pasaron 60 días sin pagar: ${purchase}`;
+      return `Dejaste sin pagar: ${purchase}`;
   }
 }
 

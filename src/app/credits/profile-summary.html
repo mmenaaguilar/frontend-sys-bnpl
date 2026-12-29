@@ -26,8 +26,8 @@
     }
   </dl>
   <p class="hint">
-    Ganas puntos al terminar de pagar sin atrasos una compra de S/ 100 o más. Los pierdes si te
-    atrasas.
+    Ganas puntos al terminar de pagar sin atrasos una compra de
+    {{ profile().minimumPurchase | money }} o más. Los pierdes si te atrasas.
   </p>
   @if (movements().length > 0) {
     <h3>Últimos movimientos</h3>

@@ -51,6 +51,8 @@ export interface ScoreMovement {
 /** Puntos, cupo y lo que falta para subir. Todo lo calcula el backend. */
 export interface CreditProfile {
   readonly points: number;
+  /** Total mínimo para que una compra dé puntos. */
+  readonly minimumPurchase: Money;
   readonly creditLimit: Money;
   readonly availableLimit: Money;
   readonly activePurchases: number;
