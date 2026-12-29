@@ -7,7 +7,6 @@ import type {
   Credit,
   CreditProfile,
   Order,
-  PaymentHistory,
   Quote,
   SimulatedCharge,
 } from './api.models';
@@ -59,16 +58,9 @@ export class BnplApi {
     );
   }
 
-  /** Devuelve `undefined` si nunca se intentó pagar la cuota. */
-  async getPayment(creditId: string, installment: number): Promise<PaymentHistory | undefined> {
-    try {
-      return await this.send(
-        this.http.get<PaymentHistory>(path`/payments/${`installment:${creditId}:${installment}`}`),
-      );
-    } catch (error) {
-      if (error instanceof ApiError && error.status === 404) return undefined;
-      throw error;
-    }
+  /** Pide al backend que consulte a la pasarela un pago en espera. */
+  async verifyPayment(reference: string): Promise<void> {
+    await this.send(this.http.post(path`/payments/${reference}/verify`, {}));
   }
 
   getSimulatedCharge(code: string): Promise<SimulatedCharge> {

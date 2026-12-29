@@ -1,6 +1,6 @@
 import { Component, computed, inject, input, resource, signal } from '@angular/core';
 import { errorMessage } from '../core/api/api-error';
-import type { Credit, Order, PaymentHistory } from '../core/api/api.models';
+import type { Credit, Order } from '../core/api/api.models';
 import { BnplApi } from '../core/api/bnpl-api';
 import { MoneyPipe } from '../core/format/money.pipe';
 import { ExternalNavigation } from '../core/navigation/external-navigation';
@@ -9,8 +9,6 @@ import { InstallmentList } from '../installments/installment-list';
 interface CreditView {
   readonly credit: Credit;
   readonly order: Order;
-  /** Pago de la siguiente cuota, si ya se intentó. */
-  readonly payment?: PaymentHistory;
 }
 
 const nextInstallment = ({ installments }: Credit) =>
@@ -77,12 +75,12 @@ export class CreditDetail {
   });
   /** El backend todavía no confirma el resultado de un pago. */
   protected readonly isConfirming = computed(() => {
-    const payment = this.data()?.payment;
+    const payment = this.data()?.credit.nextPayment;
     return payment !== undefined && (payment.hasOpenAttempt || payment.status === 'paid');
   });
   protected readonly rejection = computed(() => {
     const last = this.data()
-      ?.payment?.entries.filter(({ type }) => type === 'attempt')
+      ?.credit.nextPayment?.entries.filter(({ type }) => type === 'attempt')
       .at(-1);
     return last?.status === 'rejected'
       ? (last.reason ?? 'La pasarela rechazó el pago.')
@@ -117,12 +115,18 @@ export class CreditDetail {
   }
 
   private async load(creditId: string): Promise<CreditView> {
-    const credit = await this.api.getCredit(creditId);
-    const next = nextInstallment(credit);
-    const [order, payment] = await Promise.all([
-      this.api.getOrder(credit.orderId),
-      next && this.api.getPayment(creditId, next.number),
-    ]);
-    return { credit, order, payment };
+    const credit = await this.confirmed(await this.api.getCredit(creditId));
+    return { credit, order: await this.api.getOrder(credit.orderId) };
+  }
+
+  /** Si hay un pago en espera, lo verifica una vez y vuelve a pedir la compra. */
+  private async confirmed(credit: Credit): Promise<Credit> {
+    if (!credit.nextPayment?.hasOpenAttempt) return credit;
+    try {
+      await this.api.verifyPayment(credit.nextPayment.reference);
+      return await this.api.getCredit(credit.id);
+    } catch {
+      return credit;
+    }
   }
 }

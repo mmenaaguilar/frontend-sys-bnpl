@@ -5,7 +5,13 @@ import { CreditDetail } from './credit-detail';
 
 const active = creditWith('active', ['paid', 'pending', 'pending', 'pending']);
 const pending = creditWith('pending', ['pending', 'pending', 'pending', 'pending']);
-const openAttempt: PaymentHistory = { status: 'pending', hasOpenAttempt: true, entries: [] };
+const openAttempt: PaymentHistory = {
+  reference: 'installment:credit-1:1',
+  status: 'pending',
+  hasOpenAttempt: true,
+  entries: [],
+};
+const waiting = { ...pending, nextPayment: openAttempt };
 
 describe('CreditDetail', () => {
   const open = (api: Partial<BnplApi>) =>
@@ -14,7 +20,7 @@ describe('CreditDetail', () => {
       { id: 'credit-1' },
       {
         getOrder: async () => ({ ...order, status: 'approved' }),
-        getPayment: async () => undefined,
+        verifyPayment: async () => undefined,
         ...api,
       },
     );
@@ -39,22 +45,49 @@ describe('CreditDetail', () => {
 
   it('no da por pagada una cuota sin confirmar ni consulta en bucle', async () => {
     vi.useFakeTimers({ toFake: ['setTimeout', 'setInterval'], shouldAdvanceTime: true });
-    const getCredit = vi.fn(async () => pending);
-    const page = await open({ getCredit, getPayment: async () => openAttempt });
+    const verifyPayment = vi.fn(async () => undefined);
+    const page = await open({ getCredit: async () => waiting, verifyPayment });
     expect(page.text()).toContain('Esperando la confirmación');
     expect(page.text()).not.toContain('Compra aprobada');
 
     await vi.advanceTimersByTimeAsync(60_000);
-    expect(getCredit).toHaveBeenCalledTimes(1);
+    expect(verifyPayment).toHaveBeenCalledTimes(1);
+  });
+
+  it('al volver confirma un pago cuyo aviso se perdió', async () => {
+    const getCredit = vi.fn(async () => active).mockResolvedValueOnce(waiting);
+    const verifyPayment = vi.fn(async () => undefined);
+    const page = await open({ getCredit, verifyPayment });
+
+    expect(verifyPayment).toHaveBeenCalledWith('installment:credit-1:1');
+    expect(page.text()).toContain('Compra aprobada');
+  });
+
+  it('sin un pago en espera no consulta a la pasarela', async () => {
+    const verifyPayment = vi.fn(async () => undefined);
+    await open({ getCredit: async () => active, verifyPayment });
+
+    expect(verifyPayment).not.toHaveBeenCalled();
+  });
+
+  it('si no se puede verificar, muestra la compra en espera', async () => {
+    const page = await open({
+      getCredit: async () => waiting,
+      verifyPayment: () => Promise.reject(new Error('fallo')),
+    });
+
+    expect(page.text()).toContain('Esperando la confirmación');
   });
 
   it('explica un pago rechazado y permite intentarlo otra vez', async () => {
     const page = await open({
-      getCredit: async () => pending,
-      getPayment: async () => ({
-        status: 'pending',
-        hasOpenAttempt: false,
-        entries: [{ type: 'attempt', status: 'rejected', reason: 'Fondos insuficientes.' }],
+      getCredit: async () => ({
+        ...pending,
+        nextPayment: {
+          ...openAttempt,
+          hasOpenAttempt: false,
+          entries: [{ type: 'attempt', status: 'rejected', reason: 'Fondos insuficientes.' }],
+        },
       }),
     });
 

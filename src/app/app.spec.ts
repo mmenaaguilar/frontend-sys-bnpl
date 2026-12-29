@@ -51,13 +51,13 @@ describe('App', () => {
     expect(await failWith(500)).toContain('No pudimos conectar');
   });
 
-  it('un pago nunca intentado no es un error', async () => {
-    const result = TestBed.inject(BnplApi).getPayment('credit-1', 2);
+  it('pide verificar un pago por su referencia', async () => {
+    const result = TestBed.inject(BnplApi).verifyPayment('installment:credit-1:2');
     TestBed.inject(HttpTestingController)
-      .expectOne('/api/payments/installment%3Acredit-1%3A2')
-      .flush({}, { status: 404, statusText: 'x' });
+      .expectOne({ method: 'POST', url: '/api/payments/installment%3Acredit-1%3A2/verify' })
+      .flush(null, { status: 204, statusText: 'x' });
 
-    expect(await result).toBeUndefined();
+    await expect(result).resolves.toBeUndefined();
   });
 
   it('solo sale hacia páginas web', () => {

@@ -83,6 +83,8 @@ export interface Credit {
   readonly outstandingBalance: Money;
   readonly overdueBalance: Money;
   readonly installments: readonly Installment[];
+  /** Pago de la siguiente cuota, si ya se intentó. Solo al pedir una compra. */
+  readonly nextPayment?: PaymentHistory;
 }
 
 export type ChargeOutcome =
@@ -92,6 +94,7 @@ export type ChargeOutcome =
   | { readonly status: 'paid' };
 
 export interface PaymentHistory {
+  readonly reference: string;
   readonly status: 'pending' | 'paid';
   /** Hay un intento sin resultado definitivo. */
   readonly hasOpenAttempt: boolean;

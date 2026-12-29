@@ -21,7 +21,7 @@ export class SimulatedGateway {
   protected readonly notices = [
     { count: 1, label: 'Llega una vez' },
     { count: 3, label: 'Llega repetido 3 veces' },
-    { count: 0, label: 'Se pierde (se resuelve solo en unos 10 minutos)' },
+    { count: 0, label: 'Se pierde (se confirma cuando vuelves)' },
   ];
   protected readonly noticeCount = signal(1);
   protected readonly isSending = signal(false);
