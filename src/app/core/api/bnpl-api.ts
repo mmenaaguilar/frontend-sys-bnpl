@@ -5,6 +5,7 @@ import { ApiError } from './api-error';
 import type {
   ChargeOutcome,
   Credit,
+  CreditProfile,
   Order,
   PaymentHistory,
   Quote,
@@ -32,6 +33,10 @@ export class BnplApi {
 
   getCredits(): Promise<Credit[]> {
     return this.send(this.http.get<Credit[]>(path`/credits`));
+  }
+
+  getCreditProfile(): Promise<CreditProfile> {
+    return this.send(this.http.get<CreditProfile>(path`/credit-profile`));
   }
 
   getCredit(creditId: string): Promise<Credit> {

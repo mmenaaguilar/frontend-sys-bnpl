@@ -1,4 +1,4 @@
-import { creditWith, render } from '../testing.spec-helper';
+import { creditWith, newProfile, render } from '../testing.spec-helper';
 import { Credits } from './credits';
 
 describe('Credits', () => {
@@ -7,6 +7,7 @@ describe('Credits', () => {
       Credits,
       {},
       {
+        getCreditProfile: async () => newProfile,
         getCredits: async () => [creditWith('active', ['paid', 'pending', 'pending', 'pending'])],
       },
     );
@@ -17,8 +18,27 @@ describe('Credits', () => {
   });
 
   it('explica qué hacer cuando no hay compras', async () => {
-    const page = await render(Credits, {}, { getCredits: async () => [] });
+    const page = await render(
+      Credits,
+      {},
+      { getCreditProfile: async () => newProfile, getCredits: async () => [] },
+    );
 
+    expect(page.text()).toContain('Tus puntos: 0');
     expect(page.text()).toContain('Aún no tienes compras');
+  });
+
+  it('muestra las compras aunque falle el perfil', async () => {
+    const page = await render(
+      Credits,
+      {},
+      {
+        getCreditProfile: () => Promise.reject(new Error('fallo')),
+        getCredits: async () => [creditWith('active', ['paid', 'pending', 'pending', 'pending'])],
+      },
+    );
+
+    expect(page.text()).toContain('No pudimos mostrar tus puntos');
+    expect(page.text()).toContain('Falta pagar S/ 225.00');
   });
 });

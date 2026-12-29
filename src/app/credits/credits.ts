@@ -4,6 +4,7 @@ import { errorMessage } from '../core/api/api-error';
 import type { CreditStatus } from '../core/api/api.models';
 import { BnplApi } from '../core/api/bnpl-api';
 import { MoneyPipe } from '../core/format/money.pipe';
+import { ProfileSummary } from './profile-summary';
 
 const LABELS: Record<CreditStatus, string> = {
   pending: 'Sin iniciar',
@@ -17,9 +18,19 @@ const LABELS: Record<CreditStatus, string> = {
 
 @Component({
   selector: 'app-credits',
-  imports: [MoneyPipe, RouterLink],
+  imports: [MoneyPipe, ProfileSummary, RouterLink],
   template: `
     <h1>Mis compras</h1>
+    @if (profile.error()) {
+      <p class="notice danger" role="alert">
+        No pudimos mostrar tus puntos. Actualiza la página para intentarlo otra vez.
+      </p>
+    } @else if (profile.value(); as summary) {
+      <app-profile-summary
+        [profile]="summary"
+        [credits]="credits.error() ? [] : (credits.value() ?? [])"
+      />
+    }
     @if (credits.error(); as error) {
       <p class="notice danger" role="alert">{{ errorMessage(error) }}</p>
       <button class="button" type="button" (click)="credits.reload()">Reintentar</button>
@@ -82,6 +93,7 @@ const LABELS: Record<CreditStatus, string> = {
 export class Credits {
   private readonly api = inject(BnplApi);
   protected readonly credits = resource({ loader: () => this.api.getCredits() });
+  protected readonly profile = resource({ loader: () => this.api.getCreditProfile() });
   protected readonly labels = LABELS;
   protected readonly errorMessage = errorMessage;
 }

@@ -1,7 +1,14 @@
 import { type Type } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import type { Credit, InstallmentStatus, Money, Order, Quote } from './core/api/api.models';
+import type {
+  Credit,
+  CreditProfile,
+  InstallmentStatus,
+  Money,
+  Order,
+  Quote,
+} from './core/api/api.models';
 import { BnplApi } from './core/api/bnpl-api';
 import { ExternalNavigation } from './core/navigation/external-navigation';
 
@@ -28,6 +35,18 @@ export const quote: Quote = {
   lateFeePerInstallment: pen(5_00),
   maxLateFeePerCredit: pen(15_00),
   assessment: { approved: true, availableLimit: pen(300_00) },
+};
+
+/** Perfil de un cliente nuevo. */
+export const newProfile: CreditProfile = {
+  points: 0,
+  creditLimit: pen(300_00),
+  availableLimit: pen(300_00),
+  activePurchases: 0,
+  maxActivePurchases: 1,
+  nextPurchaseLevel: { maxActivePurchases: 2, missingPoints: 10 },
+  nextLimitLevel: { creditLimit: pen(400_00), missingPoints: 40, missingDays: 60 },
+  movements: [],
 };
 
 /** Crédito de prueba con el estado de cada una de sus cuotas. */

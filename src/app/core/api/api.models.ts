@@ -40,6 +40,34 @@ export interface Quote {
   };
 }
 
+export interface ScoreMovement {
+  readonly type: 'completed' | 'late' | 'returned' | 'loss';
+  readonly purchaseId: string;
+  readonly installment?: number;
+  readonly points: number;
+  readonly date: string;
+}
+
+/** Puntos, cupo y lo que falta para subir. Todo lo calcula el backend. */
+export interface CreditProfile {
+  readonly points: number;
+  readonly creditLimit: Money;
+  readonly availableLimit: Money;
+  readonly activePurchases: number;
+  readonly maxActivePurchases: number;
+  readonly restriction?: Exclude<RejectionReason, 'limit-exceeded'>;
+  readonly nextPurchaseLevel?: {
+    readonly maxActivePurchases: number;
+    readonly missingPoints: number;
+  };
+  readonly nextLimitLevel?: {
+    readonly creditLimit: Money;
+    readonly missingPoints: number;
+    readonly missingDays: number;
+  };
+  readonly movements: readonly ScoreMovement[];
+}
+
 export type CreditStatus =
   'pending' | 'active' | 'overdue' | 'paid' | 'written-off' | 'returned' | 'cancelled';
 
