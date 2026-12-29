@@ -87,6 +87,16 @@ export interface Credit {
   readonly nextPayment?: PaymentHistory;
 }
 
+/** Cuenta con la sesión abierta. */
+export interface Account {
+  readonly id: string;
+  readonly email: string;
+  readonly name?: string;
+  /** `newcomer` aún no completa su nombre y su DNI. */
+  readonly role: 'newcomer' | 'customer' | 'admin';
+  readonly hasPassword: boolean;
+}
+
 export type ChargeOutcome =
   | { readonly status: 'ready'; readonly paymentUrl: string }
   | { readonly status: 'rejected'; readonly reason: string }

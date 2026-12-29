@@ -9,7 +9,7 @@ El plan está en `../plan.md`, sección 10. El backend está en `../backend-sys-
 ## Estructura
 - `src/app/<screen>`: una carpeta por pantalla, cargada solo al abrirla.
 - `src/app/layout`: lo común a todas las pantallas.
-- `src/app/core`: peticiones al backend, cliente elegido y formatos.
+- `src/app/core`: peticiones al backend, sesión y formatos.
 - `stores`: tiendas de simulación con su propio servidor. Ahí, y solo ahí, se usan las claves de `.env`.
 - `src/styles.css`: colores, medidas y botones.
 - `proxy.conf.mjs`: envía `/api` al backend mientras se desarrolla.
@@ -17,6 +17,7 @@ El plan está en `../plan.md`, sección 10. El backend está en `../backend-sys-
 ## Reglas
 - El backend decide y el front muestra: no calcula montos ni da por bueno un pago.
 - Volver de la pasarela no prueba un pago; solo vale lo que confirma el backend.
+- La sesión va en una cookie que solo lee el backend. No guardes nada de ella en `localStorage` ni `sessionStorage`.
 - Ninguna clave secreta va en el front: todo lo que hay en `src` llega al navegador.
 - Solo se redirige a direcciones que devuelve el backend.
 - Sin comentarios de desarrollador. Solo se permite documentación `/** */` breve. `test/repository.test.mjs` lo comprueba.

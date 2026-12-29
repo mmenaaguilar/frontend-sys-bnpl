@@ -1,69 +1,148 @@
-import { Component, inject, input } from '@angular/core';
+import {
+  Component,
+  computed,
+  effect,
+  type ElementRef,
+  inject,
+  input,
+  isDevMode,
+  type OnInit,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { Router } from '@angular/router';
-import { type Customer, DEMO_CUSTOMERS, Session } from '../core/session/session';
+import { errorMessage } from '../core/api/api-error';
+import { BnplApi } from '../core/api/bnpl-api';
+import { Session } from '../core/session/session';
 
+type Step = 'loading' | 'email' | 'code' | 'password' | 'profile' | 'admin';
+
+const GOOGLE_PROBLEMS: Record<string, string> = {
+  failed: 'No pudimos entrar con Google. Inténtalo otra vez o usa un código.',
+  unconfirmed: 'Google no confirma que ese correo sea tuyo. Entra con un código.',
+};
+
+/** Entrada con un código al correo, con contraseña o con Google. La primera vez también pide los datos. */
 @Component({
   selector: 'app-login',
-  template: `
-    <h1>¿Quién compra?</h1>
-    <p>Elige un cliente de prueba. El inicio de sesión real todavía no existe.</p>
-    <ul>
-      @for (customer of customers; track customer.id) {
-        <li>
-          <button type="button" (click)="choose(customer)">{{ customer.name }}</button>
-        </li>
-      }
-    </ul>
-  `,
-  styles: `
-    :host {
-      display: grid;
-      gap: 1rem;
-      max-width: 28rem;
-      margin: 0 auto;
-    }
-
-    p {
-      color: var(--ink-soft);
-    }
-
-    ul {
-      display: grid;
-      gap: 0.75rem;
-      margin: 0.5rem 0 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    button {
-      width: 100%;
-      min-height: 3.5rem;
-      padding: 0 1.25rem;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      font: inherit;
-      font-weight: 600;
-      text-align: left;
-      color: var(--ink);
-      background: var(--surface);
-      cursor: pointer;
-    }
-
-    button:hover {
-      border-color: var(--brand);
-    }
-  `,
+  templateUrl: './login.html',
+  styleUrl: './login.css',
 })
-export class Login {
+export class Login implements OnInit {
   /** Página de esta aplicación a la que se quería entrar. */
   readonly returnTo = input<string>();
-  protected readonly customers = DEMO_CUSTOMERS;
+  /** Problema con el que se volvió de Google. */
+  readonly google = input<string>();
+  protected readonly hasGoogle = signal(false);
+  protected readonly googleUrl = computed(
+    () => `/api/auth/google?returnTo=${encodeURIComponent(this.returnTo() ?? '')}`,
+  );
+  protected readonly isDevelopment = isDevMode();
+  protected readonly isSending = signal(false);
+  protected readonly notice = signal('');
+  protected readonly problem = signal('');
+  protected readonly sentTo = signal('');
+  private readonly isReady = signal(false);
+  private readonly entry = signal<'email' | 'code' | 'password'>('email');
+  private readonly field = viewChild<ElementRef<HTMLInputElement>>('field');
+  private readonly api = inject(BnplApi);
   private readonly session = inject(Session);
   private readonly router = inject(Router);
 
-  protected choose(customer: Customer): void {
-    this.session.signIn(customer);
+  protected readonly step = computed<Step>(() => {
+    if (!this.isReady()) return 'loading';
+    const role = this.session.account()?.role;
+    if (role === 'newcomer') return 'profile';
+    if (role === 'admin') return 'admin';
+    return this.entry();
+  });
+
+  constructor() {
+    effect(() => this.field()?.nativeElement.focus());
+  }
+
+  async ngOnInit(): Promise<void> {
+    this.problem.set(GOOGLE_PROBLEMS[this.google() ?? ''] ?? '');
+    void this.loadMethods();
+    await this.session.load();
+    this.isReady.set(!this.session.customer());
+    if (this.session.customer()) await this.send(() => this.leave());
+  }
+
+  protected sendCode(event: Event, email: string): Promise<void> {
+    event.preventDefault();
+    return this.send(async () => {
+      await this.session.requestCode(email);
+      this.sentTo.set(email.trim());
+      this.entry.set('code');
+    });
+  }
+
+  protected resend(): Promise<void> {
+    return this.send(async () => {
+      await this.session.requestCode(this.sentTo());
+      this.notice.set('Te enviamos otro código. El anterior ya no sirve.');
+    });
+  }
+
+  protected usePassword(email: string): void {
+    this.sentTo.set(email.trim());
+    this.problem.set('');
+    this.entry.set('password');
+  }
+
+  protected signInWithPassword(event: Event, email: string, password: string): Promise<void> {
+    event.preventDefault();
+    return this.send(async () => {
+      await this.session.signInWithPassword(email, password);
+      if (this.session.customer()) await this.leave();
+    });
+  }
+
+  protected useEmail(): void {
+    this.problem.set('');
+    this.notice.set('');
+    this.entry.set('email');
+  }
+
+  protected signIn(event: Event, code: string): Promise<void> {
+    event.preventDefault();
+    return this.send(async () => {
+      await this.session.signIn(this.sentTo(), code);
+      if (this.session.customer()) await this.leave();
+    });
+  }
+
+  protected completeProfile(event: Event, name: string, dni: string): Promise<void> {
+    event.preventDefault();
+    return this.send(async () => {
+      await this.session.completeProfile(name, dni);
+      await this.leave();
+    });
+  }
+
+  /** Si falla, quedan las otras formas de entrar. */
+  private async loadMethods(): Promise<void> {
+    const methods = await this.api.getLoginMethods().catch((): string[] => []);
+    this.hasGoogle.set(methods.includes('google'));
+  }
+
+  private async send(action: () => Promise<void>): Promise<void> {
+    if (this.isSending()) return;
+    this.isSending.set(true);
+    this.problem.set('');
+    this.notice.set('');
+    try {
+      await action();
+    } catch (error) {
+      this.problem.set(errorMessage(error));
+    } finally {
+      this.isSending.set(false);
+    }
+  }
+
+  private async leave(): Promise<void> {
     const target = this.returnTo();
-    void this.router.navigateByUrl(target?.startsWith('/') ? target : '/credits');
+    await this.router.navigateByUrl(target?.startsWith('/') ? target : '/credits');
   }
 }

@@ -3,6 +3,8 @@ import { Component, input, model } from '@angular/core';
 const LABELS: Record<string, { readonly name: string; readonly detail: string }> = {
   simulated: { name: 'Pasarela simulada', detail: 'Para probar, sin tarjeta' },
   'mercado-pago': { name: 'Mercado Pago', detail: 'Tarjeta o cuenta de Mercado Pago' },
+  stripe: { name: 'Stripe', detail: 'Tarjeta de crédito o débito' },
+  paypal: { name: 'PayPal', detail: 'Se cobra en dólares' },
 };
 
 /** Elige con qué pagar. Con un solo medio no hay nada que elegir. */

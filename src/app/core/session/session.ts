@@ -1,32 +1,65 @@
-import { computed, Injectable, signal } from '@angular/core';
+import { computed, inject, Injectable, signal } from '@angular/core';
+import { ApiError } from '../api/api-error';
+import type { Account } from '../api/api.models';
+import { BnplApi } from '../api/bnpl-api';
 
-export interface Customer {
-  readonly id: string;
-  readonly name: string;
-}
-
-export const DEMO_CUSTOMERS: readonly Customer[] = [
-  { id: 'ana', name: 'Ana Quispe' },
-  { id: 'luis', name: 'Luis Rojas' },
-  { id: 'rosa', name: 'Rosa Medina' },
-];
-
-const STORAGE_KEY = 'sys-bnpl.customer';
-
-/** Cliente de prueba elegido. Es provisional: no comprueba quién es nadie. */
+/**
+ * Quién tiene la sesión abierta, según el backend. El navegador guarda la
+ * sesión en una cookie que esta aplicación no puede leer.
+ */
 @Injectable({ providedIn: 'root' })
 export class Session {
-  private readonly customerId = signal(sessionStorage.getItem(STORAGE_KEY));
+  private readonly api = inject(BnplApi);
+  private readonly current = signal<Account | undefined>(undefined);
+  private loading: Promise<void> | undefined;
 
-  readonly customer = computed(() => DEMO_CUSTOMERS.find(({ id }) => id === this.customerId()));
+  readonly account = this.current.asReadonly();
+  readonly customer = computed(() => {
+    const account = this.current();
+    return account?.role === 'customer' ? account : undefined;
+  });
 
-  signIn(customer: Customer): void {
-    sessionStorage.setItem(STORAGE_KEY, customer.id);
-    this.customerId.set(customer.id);
+  /** Pregunta una sola vez. Si no hay conexión, la próxima vez reintenta. */
+  load(): Promise<void> {
+    this.loading ??= this.fetch();
+    return this.loading;
   }
 
-  signOut(): void {
-    sessionStorage.removeItem(STORAGE_KEY);
-    this.customerId.set(null);
+  requestCode(email: string): Promise<void> {
+    return this.api.requestLoginCode(email);
+  }
+
+  async signIn(email: string, code: string): Promise<void> {
+    this.current.set(await this.api.signIn(email, code));
+  }
+
+  async signInWithPassword(email: string, password: string): Promise<void> {
+    this.current.set(await this.api.signInWithPassword(email, password));
+  }
+
+  async changePassword(password: string): Promise<void> {
+    this.current.set(await this.api.changePassword(password));
+  }
+
+  async completeProfile(name: string, dni: string): Promise<void> {
+    this.current.set(await this.api.completeProfile(name, dni));
+  }
+
+  async signOut(): Promise<void> {
+    await this.api.signOut();
+    this.clear();
+  }
+
+  /** Olvida la cuenta cuando el backend ya no reconoce la sesión. */
+  clear(): void {
+    this.current.set(undefined);
+  }
+
+  private async fetch(): Promise<void> {
+    try {
+      this.current.set(await this.api.getAccount());
+    } catch (error) {
+      if (!(error instanceof ApiError && error.status === 401)) this.loading = undefined;
+    }
   }
 }
