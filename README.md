@@ -10,7 +10,14 @@ npm ci
 npm start
 ```
 
-Abre `http://localhost:4200`. Lo que el front pide a `/api` llega al backend en `http://localhost:3000`; para usar otra dirección, define `BACKEND_URL` antes de arrancar.
+Abre `http://localhost:4200`.
+
+El front usa el backend en `http://localhost:3000`. Para usar otra dirección, define `BACKEND_URL` en la terminal antes de arrancar.
+
+## Pantallas
+- `/login`: elegir un cliente de prueba. Es provisional y no sirve para publicar.
+- `/checkout/:orderId`: aceptar las cuotas y pagar la primera. Aquí envía la tienda al cliente.
+- `/credits` y `/credits/:id`: compras del cliente, resultado del pago y cuotas 2 a 4.
 
 ## Comandos
 - `npm start`: desarrollo, con recarga automática.
@@ -20,4 +27,4 @@ Abre `http://localhost:4200`. Lo que el front pide a `/api` llega al backend en 
 - `npm run skills:sync`: copia las guías de `.claude/skills` a `.agents/skills`.
 
 ## Estado
-Etapa 1: base del proyecto, con página de inicio y conexión con el backend. Lo siguiente es el checkout.
+Etapa 2: checkout y compras del cliente.
