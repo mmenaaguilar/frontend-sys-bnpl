@@ -1,0 +1,77 @@
+@if (data(); as page) {
+  <h1>{{ title() }}</h1>
+  <p class="lead">{{ page.credit.description }}, de {{ page.credit.merchantName }}</p>
+
+  @if (isConfirming()) {
+    <p class="notice" role="status">
+      Si ya pagaste, espera: esta página se actualiza sola. Si no terminaste, vuelve al pago
+      abierto.
+    </p>
+  } @else if (rejection(); as reason) {
+    <p class="notice danger" role="alert">{{ reason }} Puedes intentarlo otra vez.</p>
+  }
+  @if (problem()) {
+    <p class="notice danger" role="alert">{{ problem() }}</p>
+  }
+
+  @if (isNewPurchase()) {
+    <p class="notice success">
+      {{ page.credit.merchantName }} recibirá la confirmación y preparará tu pedido.
+    </p>
+  }
+  @if (page.credit.status === 'returned') {
+    <p class="notice">Te devolveremos todo lo que pagaste por el mismo medio de pago.</p>
+  }
+
+  <section class="card">
+    <h2>Tus cuotas</h2>
+    <app-installment-list [installments]="page.credit.installments" />
+    <dl>
+      <div>
+        <dt>Total de la compra</dt>
+        <dd>{{ page.credit.total | money }}</dd>
+      </div>
+      <div>
+        <dt>Falta pagar</dt>
+        <dd>{{ page.credit.outstandingBalance | money }}</dd>
+      </div>
+      @if (page.credit.overdueBalance.cents > 0) {
+        <div>
+          <dt>Atrasado</dt>
+          <dd>{{ page.credit.overdueBalance | money }}</dd>
+        </div>
+      }
+    </dl>
+  </section>
+
+  <div class="actions">
+    @if (next(); as installment) {
+      <button
+        class="button"
+        [class.secondary]="isConfirming() || isNewPurchase()"
+        type="button"
+        [disabled]="isSending()"
+        (click)="pay(installment.number)"
+      >
+        {{
+          isSending()
+            ? 'Abriendo el pago…'
+            : isConfirming()
+              ? 'Volver al pago abierto'
+              : 'Pagar la cuota ' + installment.number
+        }}
+      </button>
+    }
+    <a class="button" [class.secondary]="!isNewPurchase()" [href]="page.order.returnUrl">
+      Volver a {{ page.credit.merchantName }}
+    </a>
+  </div>
+} @else if (view.error()) {
+  <section class="message">
+    <h1>No pudimos abrir esta compra</h1>
+    <p role="alert">{{ errorMessage(view.error()) }}</p>
+    <button class="button" type="button" (click)="view.reload()">Reintentar</button>
+  </section>
+} @else {
+  <p role="status">Cargando tu compra…</p>
+}

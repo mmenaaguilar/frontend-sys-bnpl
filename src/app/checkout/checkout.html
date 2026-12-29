@@ -1,0 +1,85 @@
+@if (view.error(); as error) {
+  <section class="message">
+    <h1>No pudimos abrir tu compra</h1>
+    <p role="alert">{{ errorMessage(error) }}</p>
+    <button class="button" type="button" (click)="view.reload()">Reintentar</button>
+  </section>
+} @else if (view.value(); as page) {
+  @switch (page.kind) {
+    @case ('unavailable') {
+      <section class="message">
+        <h1>Este pedido ya no está disponible</h1>
+        <p>Vuelve a {{ page.order.merchantName }} y haz un pedido nuevo.</p>
+        <a class="button" [href]="page.order.returnUrl">Volver a {{ page.order.merchantName }}</a>
+      </section>
+    }
+    @case ('rejected') {
+      <section class="message">
+        <h1>No podemos aprobar esta compra</h1>
+        <p>{{ page.message }}</p>
+        <p>
+          Tu pedido es de {{ page.order.amount | money }} y tu cupo disponible es de
+          {{ page.availableLimit | money }}.
+        </p>
+        <a class="button" [href]="page.order.returnUrl">Volver a {{ page.order.merchantName }}</a>
+      </section>
+    }
+    @default {
+      @let installments = page.kind === 'offer' ? page.quote.installments : page.installments;
+      <h1>Paga {{ page.order.amount | money }} en {{ installments.length }} cuotas</h1>
+      <div class="columns">
+        <section class="card">
+          <h2>Tus cuotas</h2>
+          <app-installment-list [installments]="installments" />
+
+          @if (page.kind === 'offer') {
+            <p>
+              No cobramos intereses. Si te atrasas, cada cuota vencida suma
+              {{ page.quote.lateFeePerInstallment | money }}, con un máximo de
+              {{ page.quote.maxLateFeePerCredit | money }} por compra.
+            </p>
+            <label>
+              <input type="checkbox" [checked]="accepted()" (change)="accepted.set(!accepted())" />
+              Acepto pagar las cuotas en estas fechas.
+            </label>
+          } @else {
+            <p>Ya aceptaste estas cuotas. Paga la primera para que la tienda prepare tu pedido.</p>
+          }
+
+          @if (problem()) {
+            <p class="notice danger" role="alert">{{ problem() }}</p>
+          }
+          <button
+            class="button"
+            type="button"
+            [disabled]="isSending() || (page.kind === 'offer' && !accepted())"
+            (click)="pay()"
+          >
+            {{ isSending() ? 'Abriendo el pago…' : 'Pagar ' + (installments[0].amount | money) }}
+          </button>
+        </section>
+
+        <aside class="card">
+          <h2>Tu pedido</h2>
+          <dl>
+            <div>
+              <dt>Tienda</dt>
+              <dd>{{ page.order.merchantName }}</dd>
+            </div>
+            <div>
+              <dt>Producto</dt>
+              <dd>{{ page.order.description }}</dd>
+            </div>
+            <div>
+              <dt>Total</dt>
+              <dd>{{ page.order.amount | money }}</dd>
+            </div>
+          </dl>
+          <a [href]="page.order.returnUrl">Cancelar y volver a {{ page.order.merchantName }}</a>
+        </aside>
+      </div>
+    }
+  }
+} @else {
+  <p role="status">Cargando tu compra…</p>
+}

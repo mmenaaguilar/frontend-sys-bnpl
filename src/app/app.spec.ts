@@ -1,22 +1,66 @@
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { App } from './app';
 import { appConfig } from './app.config';
+import { errorMessage } from './core/api/api-error';
+import { BnplApi } from './core/api/bnpl-api';
+import { ExternalNavigation } from './core/navigation/external-navigation';
 
 describe('App', () => {
+  beforeEach(() => {
+    sessionStorage.clear();
+    TestBed.configureTestingModule({
+      providers: [...appConfig.providers, provideHttpClientTesting()],
+    });
+  });
+
   const open = async (url: string) => {
-    TestBed.configureTestingModule({ providers: appConfig.providers });
     const fixture = TestBed.createComponent(App);
     await TestBed.inject(Router).navigateByUrl(url);
     await fixture.whenStable();
-    return (fixture.nativeElement as HTMLElement).querySelector('h1')?.textContent;
+    return fixture.nativeElement as HTMLElement;
   };
 
-  it('muestra el inicio', async () => {
-    expect(await open('/')).toContain('4 cuotas');
+  it('muestra el inicio y explica cuando una página no existe', async () => {
+    expect((await open('/')).textContent).toContain('4 cuotas');
+    expect((await open('/no-existe')).textContent).toContain('No encontramos');
   });
 
-  it('explica cuando una página no existe', async () => {
-    expect(await open('/no-existe')).toContain('No encontramos');
+  it('pide elegir un cliente y vuelve al checkout ya identificado', async () => {
+    const element = await open('/checkout/order-1');
+    const router = TestBed.inject(Router);
+    expect(router.url).toBe('/login?returnTo=%2Fcheckout%2Forder-1');
+
+    element.querySelector<HTMLButtonElement>('li button')?.click();
+    const http = TestBed.inject(HttpTestingController);
+    const request = await vi.waitFor(() => http.expectOne('/api/orders/order-1'));
+    expect(router.url).toBe('/checkout/order-1');
+    expect(request.request.headers.get('x-user-id')).toBe('ana');
+  });
+
+  it('muestra el mensaje del backend, pero no el de una caída', async () => {
+    const http = TestBed.inject(HttpTestingController);
+    const failWith = async (status: number) => {
+      const result = TestBed.inject(BnplApi).getCredits().catch(errorMessage);
+      http.expectOne('/api/credits').flush({ message: 'Detalle.' }, { status, statusText: 'x' });
+      return result;
+    };
+
+    expect(await failWith(422)).toBe('Detalle.');
+    expect(await failWith(500)).toContain('No pudimos conectar');
+  });
+
+  it('un pago nunca intentado no es un error', async () => {
+    const result = TestBed.inject(BnplApi).getPayment('credit-1', 2);
+    TestBed.inject(HttpTestingController)
+      .expectOne('/api/payments/installment%3Acredit-1%3A2')
+      .flush({}, { status: 404, statusText: 'x' });
+
+    expect(await result).toBeUndefined();
+  });
+
+  it('solo sale hacia páginas web', () => {
+    expect(() => TestBed.inject(ExternalNavigation).go('javascript:alert(1)')).toThrow();
   });
 });

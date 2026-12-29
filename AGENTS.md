@@ -9,6 +9,7 @@ El plan está en `../plan.md`, sección 10. El backend está en `../backend-sys-
 ## Estructura
 - `src/app/<screen>`: una carpeta por pantalla, cargada solo al abrirla.
 - `src/app/layout`: lo común a todas las pantallas.
+- `src/app/core`: peticiones al backend, cliente elegido y formatos.
 - `src/styles.css`: colores, medidas y botones.
 - `proxy.conf.mjs`: envía `/api` al backend mientras se desarrolla.
 
