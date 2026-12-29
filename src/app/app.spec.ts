@@ -43,7 +43,12 @@ describe('App', () => {
   });
 
   it('con sesión entra directo, y si vence a mitad la vuelve a pedir', async () => {
-    const element = await open('/credits', { id: '1', name: 'Nora Paz', role: 'customer' });
+    const element = await open('/credits', {
+      id: '1',
+      name: 'Nora Paz',
+      role: 'customer',
+      hasPassword: false,
+    });
     const http = TestBed.inject(HttpTestingController);
     const router = TestBed.inject(Router);
     expect(router.url).toBe('/credits');

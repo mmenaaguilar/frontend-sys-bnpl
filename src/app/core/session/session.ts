@@ -33,6 +33,14 @@ export class Session {
     this.current.set(await this.api.signIn(email, code));
   }
 
+  async signInWithPassword(email: string, password: string): Promise<void> {
+    this.current.set(await this.api.signInWithPassword(email, password));
+  }
+
+  async changePassword(password: string): Promise<void> {
+    this.current.set(await this.api.changePassword(password));
+  }
+
   async completeProfile(name: string, dni: string): Promise<void> {
     this.current.set(await this.api.completeProfile(name, dni));
   }

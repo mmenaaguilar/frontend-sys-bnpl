@@ -17,6 +17,7 @@ import { Session } from '../core/session/session';
           <span>{{ account.name ?? account.email }}</span>
           @if (session.customer()) {
             <a routerLink="/credits">Mis compras</a>
+            <a routerLink="/account">Mi cuenta</a>
           }
           <button type="button" (click)="signOut()">Salir</button>
         </nav>

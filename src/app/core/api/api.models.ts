@@ -94,6 +94,7 @@ export interface Account {
   readonly name?: string;
   /** `newcomer` aún no completa su nombre y su DNI. */
   readonly role: 'newcomer' | 'customer' | 'admin';
+  readonly hasPassword: boolean;
 }
 
 export type ChargeOutcome =

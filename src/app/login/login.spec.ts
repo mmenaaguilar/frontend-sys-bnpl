@@ -6,7 +6,12 @@ import type { BnplApi } from '../core/api/bnpl-api';
 import { render } from '../testing.spec-helper';
 import { Login } from './login';
 
-const account = (role: Account['role']): Account => ({ id: '1', email: 'nora@example.com', role });
+const account = (role: Account['role']): Account => ({
+  id: '1',
+  email: 'nora@example.com',
+  role,
+  hasPassword: false,
+});
 
 describe('Login', () => {
   const open = (api: Partial<BnplApi> = {}) =>
@@ -77,6 +82,18 @@ describe('Login', () => {
     await page.click('Enviar otro código');
     expect(requestLoginCode).toHaveBeenCalledTimes(2);
     await see(page, 'El anterior ya no sirve');
+  });
+
+  it('entra con contraseña y conserva el correo ya escrito', async () => {
+    const signInWithPassword = vi.fn(async () => account('customer'));
+    const page = await open({ signInWithPassword });
+    await fill(page, { email: 'nora@example.com' }, 'Entrar con contraseña');
+    await see(page, 'Entra con tu contraseña');
+    expect(page.element.querySelector<HTMLInputElement>('#email')?.value).toBe('nora@example.com');
+
+    await fill(page, { password: 'cuatro llamas corren' }, 'Entrar');
+    expect(signInWithPassword).toHaveBeenCalledWith('nora@example.com', 'cuatro llamas corren');
+    await seeUrl('/checkout/order-1');
   });
 
   it('quien ya tiene sesión sigue de largo', async () => {

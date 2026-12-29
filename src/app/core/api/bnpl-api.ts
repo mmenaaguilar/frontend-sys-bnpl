@@ -33,6 +33,14 @@ export class BnplApi {
     return this.send(this.http.post<Account>(path`/auth/session`, { email, code }));
   }
 
+  signInWithPassword(email: string, password: string): Promise<Account> {
+    return this.send(this.http.post<Account>(path`/auth/session`, { email, password }));
+  }
+
+  changePassword(password: string): Promise<Account> {
+    return this.send(this.http.post<Account>(path`/auth/password`, { password }));
+  }
+
   completeProfile(name: string, dni: string): Promise<Account> {
     return this.send(this.http.post<Account>(path`/auth/profile`, { name, dni }));
   }

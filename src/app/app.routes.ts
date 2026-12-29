@@ -31,6 +31,12 @@ export const routes: Routes = [
         loadComponent: () => import('./checkout/checkout').then((file) => file.Checkout),
       },
       {
+        path: 'account',
+        title: 'Mi cuenta | sys-bnpl',
+        canActivate: [sessionGuard],
+        loadComponent: () => import('./account/account').then((file) => file.AccountPage),
+      },
+      {
         path: 'credits',
         title: 'Mis compras | sys-bnpl',
         canActivate: [sessionGuard],

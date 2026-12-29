@@ -14,9 +14,9 @@ import { Router } from '@angular/router';
 import { errorMessage } from '../core/api/api-error';
 import { Session } from '../core/session/session';
 
-type Step = 'loading' | 'email' | 'code' | 'profile' | 'admin';
+type Step = 'loading' | 'email' | 'code' | 'password' | 'profile' | 'admin';
 
-/** Entrada con un código al correo. La primera vez también pide los datos. */
+/** Entrada con un código al correo o con contraseña. La primera vez también pide los datos. */
 @Component({
   selector: 'app-login',
   templateUrl: './login.html',
@@ -31,7 +31,7 @@ export class Login implements OnInit {
   protected readonly problem = signal('');
   protected readonly sentTo = signal('');
   private readonly isReady = signal(false);
-  private readonly isCodeSent = signal(false);
+  private readonly entry = signal<'email' | 'code' | 'password'>('email');
   private readonly field = viewChild<ElementRef<HTMLInputElement>>('field');
   private readonly session = inject(Session);
   private readonly router = inject(Router);
@@ -41,7 +41,7 @@ export class Login implements OnInit {
     const role = this.session.account()?.role;
     if (role === 'newcomer') return 'profile';
     if (role === 'admin') return 'admin';
-    return this.isCodeSent() ? 'code' : 'email';
+    return this.entry();
   });
 
   constructor() {
@@ -59,7 +59,7 @@ export class Login implements OnInit {
     return this.send(async () => {
       await this.session.requestCode(email);
       this.sentTo.set(email.trim());
-      this.isCodeSent.set(true);
+      this.entry.set('code');
     });
   }
 
@@ -70,10 +70,24 @@ export class Login implements OnInit {
     });
   }
 
-  protected changeEmail(): void {
+  protected usePassword(email: string): void {
+    this.sentTo.set(email.trim());
+    this.problem.set('');
+    this.entry.set('password');
+  }
+
+  protected signInWithPassword(event: Event, email: string, password: string): Promise<void> {
+    event.preventDefault();
+    return this.send(async () => {
+      await this.session.signInWithPassword(email, password);
+      if (this.session.customer()) await this.leave();
+    });
+  }
+
+  protected useEmail(): void {
     this.problem.set('');
     this.notice.set('');
-    this.isCodeSent.set(false);
+    this.entry.set('email');
   }
 
   protected signIn(event: Event, code: string): Promise<void> {
