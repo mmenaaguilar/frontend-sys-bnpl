@@ -1,0 +1,85 @@
+@switch (step()) {
+  @case ('email') {
+    <h1>Entra para pagar en cuotas</h1>
+    <p>Te enviaremos un código a tu correo. No necesitas contraseña.</p>
+    <form (submit)="sendCode($event, email.value)">
+      <label for="email">Correo electrónico</label>
+      <input
+        #email
+        #field
+        id="email"
+        type="email"
+        autocomplete="email"
+        maxlength="254"
+        required
+        [value]="sentTo()"
+      />
+      <button class="button" [disabled]="isSending()">Enviar código</button>
+    </form>
+    @if (isDevelopment) {
+      <p class="notice">
+        Para probar usa ana&#64;example.com, luis&#64;example.com o rosa&#64;example.com. El código
+        aparece en la consola del backend.
+      </p>
+    }
+  }
+  @case ('code') {
+    <h1>Escribe tu código</h1>
+    <p>Enviamos 6 números a {{ sentTo() }}. Vencen en 10 minutos.</p>
+    <form (submit)="signIn($event, code.value)">
+      <label for="code">Código</label>
+      <input
+        #code
+        #field
+        id="code"
+        class="code"
+        type="text"
+        inputmode="numeric"
+        autocomplete="one-time-code"
+        pattern="\s*(\d\s*){6}"
+        title="6 números"
+        required
+      />
+      <button class="button" [disabled]="isSending()">Entrar</button>
+    </form>
+    <div class="options">
+      <button type="button" class="link" [disabled]="isSending()" (click)="resend()">
+        Enviar otro código
+      </button>
+      <button type="button" class="link" (click)="changeEmail()">Usar otro correo</button>
+    </div>
+  }
+  @case ('profile') {
+    <h1>Completa tus datos</h1>
+    <p>Solo te los pedimos una vez. Cada DNI puede tener una sola cuenta.</p>
+    <form (submit)="completeProfile($event, name.value, dni.value)">
+      <label for="name">Nombre y apellido</label>
+      <input #name #field id="name" type="text" autocomplete="name" maxlength="100" required />
+      <label for="dni">DNI</label>
+      <input
+        #dni
+        id="dni"
+        type="text"
+        inputmode="numeric"
+        autocomplete="off"
+        pattern="\d{8}"
+        title="8 números"
+        maxlength="8"
+        required
+      />
+      <button class="button" [disabled]="isSending()">Continuar</button>
+    </form>
+  }
+  @case ('admin') {
+    <h1>Entraste como administrador</h1>
+    <p>El panel de gestión todavía no existe. Para comprar, entra con otro correo.</p>
+  }
+}
+<div aria-live="polite">
+  @if (notice()) {
+    <p class="notice success">{{ notice() }}</p>
+  }
+  @if (problem()) {
+    <p class="notice danger">{{ problem() }}</p>
+  }
+</div>

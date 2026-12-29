@@ -21,7 +21,7 @@ export const routes: Routes = [
       },
       {
         path: 'login',
-        title: 'Elegir cliente | sys-bnpl',
+        title: 'Entrar | sys-bnpl',
         loadComponent: () => import('./login/login').then((file) => file.Login),
       },
       {

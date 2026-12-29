@@ -1,5 +1,6 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
+import { errorMessage } from '../core/api/api-error';
 import { Session } from '../core/session/session';
 
 @Component({
@@ -11,14 +12,19 @@ import { Session } from '../core/session/session';
         <img src="favicon.svg" alt="" width="32" height="32" />
         sys-bnpl
       </a>
-      @if (session.customer(); as customer) {
+      @if (session.account(); as account) {
         <nav aria-label="Cuenta">
-          <span>{{ customer.name }}</span>
-          <a routerLink="/credits">Mis compras</a>
+          <span>{{ account.name ?? account.email }}</span>
+          @if (session.customer()) {
+            <a routerLink="/credits">Mis compras</a>
+          }
           <button type="button" (click)="signOut()">Salir</button>
         </nav>
       } @else {
         <p>Dinero de prueba</p>
+      }
+      @if (problem()) {
+        <p role="alert">{{ problem() }}</p>
       }
     </header>
   `,
@@ -67,10 +73,20 @@ import { Session } from '../core/session/session';
 })
 export class Header {
   protected readonly session = inject(Session);
+  protected readonly problem = signal('');
   private readonly router = inject(Router);
 
-  protected signOut(): void {
-    this.session.signOut();
-    void this.router.navigateByUrl('/login');
+  constructor() {
+    void this.session.load();
+  }
+
+  protected async signOut(): Promise<void> {
+    this.problem.set('');
+    try {
+      await this.session.signOut();
+      await this.router.navigateByUrl('/login');
+    } catch (error) {
+      this.problem.set(errorMessage(error));
+    }
   }
 }

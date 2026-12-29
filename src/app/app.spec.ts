@@ -9,34 +9,50 @@ import { ExternalNavigation } from './core/navigation/external-navigation';
 
 describe('App', () => {
   beforeEach(() => {
-    sessionStorage.clear();
     TestBed.configureTestingModule({
       providers: [...appConfig.providers, provideHttpClientTesting()],
     });
   });
 
-  const open = async (url: string) => {
+  /** Abre una página con la respuesta del backend a «¿quién soy?». */
+  const open = async (url: string, account?: object) => {
     const fixture = TestBed.createComponent(App);
-    await TestBed.inject(Router).navigateByUrl(url);
-    await fixture.whenStable();
+    const navigation = TestBed.inject(Router).navigateByUrl(url);
+    const http = TestBed.inject(HttpTestingController);
+    const request = await vi.waitFor(() => http.expectOne('/api/auth/me'));
+    if (account) request.flush(account);
+    else request.flush({ message: 'x' }, { status: 401, statusText: 'x' });
+    await navigation;
+    if (!account) await fixture.whenStable();
     return fixture.nativeElement as HTMLElement;
   };
 
   it('muestra el inicio y explica cuando una página no existe', async () => {
-    expect((await open('/')).textContent).toContain('4 cuotas');
-    expect((await open('/no-existe')).textContent).toContain('No encontramos');
+    const element = await open('/');
+    expect(element.textContent).toContain('4 cuotas');
+
+    await TestBed.inject(Router).navigateByUrl('/no-existe');
+    await vi.waitFor(() => expect(element.textContent).toContain('No encontramos'));
   });
 
-  it('pide elegir un cliente y vuelve al checkout ya identificado', async () => {
+  it('sin sesión pide entrar y recuerda la compra', async () => {
     const element = await open('/checkout/order-1');
-    const router = TestBed.inject(Router);
-    expect(router.url).toBe('/login?returnTo=%2Fcheckout%2Forder-1');
 
-    element.querySelector<HTMLButtonElement>('li button')?.click();
+    expect(TestBed.inject(Router).url).toBe('/login?returnTo=%2Fcheckout%2Forder-1');
+    expect(element.textContent).toContain('Correo electrónico');
+  });
+
+  it('con sesión entra directo, y si vence a mitad la vuelve a pedir', async () => {
+    const element = await open('/credits', { id: '1', name: 'Nora Paz', role: 'customer' });
     const http = TestBed.inject(HttpTestingController);
-    const request = await vi.waitFor(() => http.expectOne('/api/orders/order-1'));
-    expect(router.url).toBe('/checkout/order-1');
-    expect(request.request.headers.get('x-user-id')).toBe('ana');
+    const router = TestBed.inject(Router);
+    expect(router.url).toBe('/credits');
+    await vi.waitFor(() => expect(element.textContent).toContain('Nora Paz'));
+
+    const request = await vi.waitFor(() => http.expectOne('/api/credits'));
+    request.flush({}, { status: 401, statusText: 'x' });
+    await vi.waitFor(() => expect(router.url).toBe('/login?returnTo=%2Fcredits'));
+    await vi.waitFor(() => expect(element.textContent).not.toContain('Nora Paz'));
   });
 
   it('muestra el mensaje del backend, pero no el de una caída', async () => {

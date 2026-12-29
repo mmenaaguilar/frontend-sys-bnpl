@@ -3,6 +3,7 @@ import { inject, Injectable } from '@angular/core';
 import { firstValueFrom, type Observable } from 'rxjs';
 import { ApiError } from './api-error';
 import type {
+  Account,
   ChargeOutcome,
   Credit,
   CreditProfile,
@@ -18,6 +19,27 @@ const path = (parts: TemplateStringsArray, ...values: (string | number)[]) =>
 @Injectable({ providedIn: 'root' })
 export class BnplApi {
   private readonly http = inject(HttpClient);
+
+  /** Falla con 401 si nadie inició sesión. */
+  getAccount(): Promise<Account> {
+    return this.send(this.http.get<Account>(path`/auth/me`));
+  }
+
+  async requestLoginCode(email: string): Promise<void> {
+    await this.send(this.http.post(path`/auth/code`, { email }));
+  }
+
+  signIn(email: string, code: string): Promise<Account> {
+    return this.send(this.http.post<Account>(path`/auth/session`, { email, code }));
+  }
+
+  completeProfile(name: string, dni: string): Promise<Account> {
+    return this.send(this.http.post<Account>(path`/auth/profile`, { name, dni }));
+  }
+
+  async signOut(): Promise<void> {
+    await this.send(this.http.post(path`/auth/sign-out`, {}));
+  }
 
   getOrder(orderId: string): Promise<Order> {
     return this.send(this.http.get<Order>(path`/orders/${orderId}`));

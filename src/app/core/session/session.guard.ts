@@ -2,8 +2,12 @@ import { inject } from '@angular/core';
 import { type CanActivateFn, Router } from '@angular/router';
 import { Session } from './session';
 
-/** Pide elegir un cliente y después vuelve a la página pedida. */
-export const sessionGuard: CanActivateFn = (_route, state) =>
-  inject(Session).customer()
+/** Pide identificarse y después vuelve a la página pedida. */
+export const sessionGuard: CanActivateFn = async (_route, state) => {
+  const session = inject(Session);
+  const router = inject(Router);
+  await session.load();
+  return session.customer()
     ? true
-    : inject(Router).createUrlTree(['/login'], { queryParams: { returnTo: state.url } });
+    : router.createUrlTree(['/login'], { queryParams: { returnTo: state.url } });
+};

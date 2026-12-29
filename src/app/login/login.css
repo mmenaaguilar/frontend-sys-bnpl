@@ -1,0 +1,63 @@
+:host {
+  display: grid;
+  gap: 1rem;
+  max-width: 28rem;
+  margin: 0 auto;
+}
+
+p {
+  color: var(--ink-soft);
+}
+
+form {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+label {
+  font-weight: 600;
+}
+
+input {
+  width: 100%;
+  min-height: 3rem;
+  margin-bottom: 0.5rem;
+  padding: 0 1rem;
+  border: 1px solid var(--ink-soft);
+  border-radius: 10px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.code {
+  font-size: 1.5rem;
+  letter-spacing: 0.3em;
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+
+.link {
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  font: inherit;
+  color: var(--brand);
+  text-decoration: underline;
+  background: none;
+  cursor: pointer;
+}
+
+.link:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.notice {
+  overflow-wrap: anywhere;
+}

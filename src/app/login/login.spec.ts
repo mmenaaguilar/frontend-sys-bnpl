@@ -1,0 +1,87 @@
+import { TestBed } from '@angular/core/testing';
+import { Router } from '@angular/router';
+import { ApiError } from '../core/api/api-error';
+import type { Account } from '../core/api/api.models';
+import type { BnplApi } from '../core/api/bnpl-api';
+import { render } from '../testing.spec-helper';
+import { Login } from './login';
+
+const account = (role: Account['role']): Account => ({ id: '1', email: 'nora@example.com', role });
+
+describe('Login', () => {
+  const open = (api: Partial<BnplApi> = {}) =>
+    render(
+      Login,
+      { returnTo: '/checkout/order-1' },
+      {
+        getAccount: async () => {
+          throw new ApiError('Debes iniciar sesión.', 401);
+        },
+        requestLoginCode: async () => undefined,
+        signIn: async () => account('customer'),
+        ...api,
+      },
+    );
+  type Page = Awaited<ReturnType<typeof open>>;
+  const fill = async (page: Page, values: Record<string, string>, button: string) => {
+    for (const [id, value] of Object.entries(values)) {
+      const field = await vi.waitFor(() => {
+        const found = page.element.querySelector<HTMLInputElement>(`#${id}`);
+        if (!found) throw new Error(`No existe el campo ${id}.`);
+        return found;
+      });
+      field.value = value;
+    }
+    await page.click(button);
+  };
+  const url = () => TestBed.inject(Router).url;
+  const see = (page: Page, text: string) => vi.waitFor(() => expect(page.text()).toContain(text));
+  const seeUrl = (expected: string) => vi.waitFor(() => expect(url()).toBe(expected));
+
+  it('entra con el código y vuelve a la compra', async () => {
+    const signIn = vi.fn(async () => account('customer'));
+    const page = await open({ signIn });
+    await fill(page, { email: 'nora@example.com' }, 'Enviar código');
+    await see(page, 'Enviamos 6 números a nora@example.com');
+
+    await fill(page, { code: '482 913' }, 'Entrar');
+    expect(signIn).toHaveBeenCalledWith('nora@example.com', '482 913');
+    await seeUrl('/checkout/order-1');
+  });
+
+  it('la primera vez pide los datos antes de seguir', async () => {
+    const completeProfile = vi.fn(async () => account('customer'));
+    const page = await open({ signIn: async () => account('newcomer'), completeProfile });
+    await fill(page, { email: 'nora@example.com' }, 'Enviar código');
+    await fill(page, { code: '482913' }, 'Entrar');
+    await see(page, 'Completa tus datos');
+    expect(url()).toBe('/');
+
+    await fill(page, { name: 'Nora Paz', dni: '40000009' }, 'Continuar');
+    expect(completeProfile).toHaveBeenCalledWith('Nora Paz', '40000009');
+    await seeUrl('/checkout/order-1');
+  });
+
+  it('un código equivocado explica el problema y deja pedir otro', async () => {
+    const requestLoginCode = vi.fn(async () => undefined);
+    const page = await open({
+      requestLoginCode,
+      signIn: async () => {
+        throw new ApiError('El código no es correcto.', 422);
+      },
+    });
+    await fill(page, { email: 'nora@example.com' }, 'Enviar código');
+    await fill(page, { code: '000000' }, 'Entrar');
+    await see(page, 'El código no es correcto.');
+
+    await page.click('Enviar otro código');
+    expect(requestLoginCode).toHaveBeenCalledTimes(2);
+    await see(page, 'El anterior ya no sirve');
+  });
+
+  it('quien ya tiene sesión sigue de largo', async () => {
+    await open({ getAccount: async () => account('customer') });
+
+    await seeUrl('/checkout/order-1');
+  });
+});
