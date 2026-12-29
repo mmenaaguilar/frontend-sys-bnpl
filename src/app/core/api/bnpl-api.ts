@@ -25,6 +25,11 @@ export class BnplApi {
     return this.send(this.http.get<Account>(path`/auth/me`));
   }
 
+  /** Formas de entrar que están activas en el backend. */
+  getLoginMethods(): Promise<string[]> {
+    return this.send(this.http.get<string[]>(path`/auth/methods`));
+  }
+
   async requestLoginCode(email: string): Promise<void> {
     await this.send(this.http.post(path`/auth/code`, { email }));
   }

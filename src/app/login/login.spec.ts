@@ -14,14 +14,15 @@ const account = (role: Account['role']): Account => ({
 });
 
 describe('Login', () => {
-  const open = (api: Partial<BnplApi> = {}) =>
+  const open = (api: Partial<BnplApi> = {}, inputs: Record<string, string> = {}) =>
     render(
       Login,
-      { returnTo: '/checkout/order-1' },
+      { returnTo: '/checkout/order-1', ...inputs },
       {
         getAccount: async () => {
           throw new ApiError('Debes iniciar sesión.', 401);
         },
+        getLoginMethods: async () => ['code', 'password'],
         requestLoginCode: async () => undefined,
         signIn: async () => account('customer'),
         ...api,
@@ -94,6 +95,21 @@ describe('Login', () => {
     await fill(page, { password: 'cuatro llamas corren' }, 'Entrar');
     expect(signInWithPassword).toHaveBeenCalledWith('nora@example.com', 'cuatro llamas corren');
     await seeUrl('/checkout/order-1');
+  });
+
+  it('ofrece Google solo si está activo y recuerda la compra', async () => {
+    const page = await open({ getLoginMethods: async () => ['code', 'google'] });
+    await see(page, 'Continuar con Google');
+
+    const link = page.element.querySelector('a');
+    expect(link?.getAttribute('href')).toBe('/api/auth/google?returnTo=%2Fcheckout%2Forder-1');
+  });
+
+  it('sin Google no muestra su botón y explica un regreso fallido', async () => {
+    const page = await open({}, { google: 'failed' });
+    await see(page, 'No pudimos entrar con Google');
+
+    expect(page.text()).not.toContain('Continuar con Google');
   });
 
   it('quien ya tiene sesión sigue de largo', async () => {

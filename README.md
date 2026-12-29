@@ -28,7 +28,7 @@ El front usa el backend en `http://localhost:3000`. Para usar otra dirección, d
 
 ## Pantallas
 - `/account`: datos de la cuenta y contraseña opcional.
-- `/login`: entrar con un código al correo o con contraseña. La primera vez pide nombre y DNI. En desarrollo, el código aparece en la consola del backend.
+- `/login`: entrar con un código al correo, con contraseña o con Google, si el backend lo tiene activo. La primera vez pide nombre y DNI. En desarrollo, el código aparece en la consola del backend.
 - `/checkout/:orderId`: aceptar las cuotas y pagar la primera. Aquí envía la tienda al cliente.
 - `/credits` y `/credits/:id`: compras del cliente, resultado del pago y cuotas 2 a 4.
 - `/simulated-gateway/charges/:code`: página de pago de la pasarela simulada.
@@ -42,4 +42,4 @@ El front usa el backend en `http://localhost:3000`. Para usar otra dirección, d
 - `npm run skills:sync`: copia las guías de `.claude/skills` a `.agents/skills`.
 
 ## Estado
-Etapas 1 a 5 terminadas: el recorrido completo funciona desde una tienda. El inicio de sesión usa un código al correo o una contraseña; falta Google.
+Etapas 1 a 5 terminadas: el recorrido completo funciona desde una tienda. El inicio de sesión usa un código al correo, una contraseña o Google.

@@ -12,11 +12,17 @@ import {
 } from '@angular/core';
 import { Router } from '@angular/router';
 import { errorMessage } from '../core/api/api-error';
+import { BnplApi } from '../core/api/bnpl-api';
 import { Session } from '../core/session/session';
 
 type Step = 'loading' | 'email' | 'code' | 'password' | 'profile' | 'admin';
 
-/** Entrada con un código al correo o con contraseña. La primera vez también pide los datos. */
+const GOOGLE_PROBLEMS: Record<string, string> = {
+  failed: 'No pudimos entrar con Google. Inténtalo otra vez o usa un código.',
+  unconfirmed: 'Google no confirma que ese correo sea tuyo. Entra con un código.',
+};
+
+/** Entrada con un código al correo, con contraseña o con Google. La primera vez también pide los datos. */
 @Component({
   selector: 'app-login',
   templateUrl: './login.html',
@@ -25,6 +31,12 @@ type Step = 'loading' | 'email' | 'code' | 'password' | 'profile' | 'admin';
 export class Login implements OnInit {
   /** Página de esta aplicación a la que se quería entrar. */
   readonly returnTo = input<string>();
+  /** Problema con el que se volvió de Google. */
+  readonly google = input<string>();
+  protected readonly hasGoogle = signal(false);
+  protected readonly googleUrl = computed(
+    () => `/api/auth/google?returnTo=${encodeURIComponent(this.returnTo() ?? '')}`,
+  );
   protected readonly isDevelopment = isDevMode();
   protected readonly isSending = signal(false);
   protected readonly notice = signal('');
@@ -33,6 +45,7 @@ export class Login implements OnInit {
   private readonly isReady = signal(false);
   private readonly entry = signal<'email' | 'code' | 'password'>('email');
   private readonly field = viewChild<ElementRef<HTMLInputElement>>('field');
+  private readonly api = inject(BnplApi);
   private readonly session = inject(Session);
   private readonly router = inject(Router);
 
@@ -49,6 +62,8 @@ export class Login implements OnInit {
   }
 
   async ngOnInit(): Promise<void> {
+    this.problem.set(GOOGLE_PROBLEMS[this.google() ?? ''] ?? '');
+    void this.loadMethods();
     await this.session.load();
     this.isReady.set(!this.session.customer());
     if (this.session.customer()) await this.send(() => this.leave());
@@ -104,6 +119,12 @@ export class Login implements OnInit {
       await this.session.completeProfile(name, dni);
       await this.leave();
     });
+  }
+
+  /** Si falla, quedan las otras formas de entrar. */
+  private async loadMethods(): Promise<void> {
+    const methods = await this.api.getLoginMethods().catch((): string[] => []);
+    this.hasGoogle.set(methods.includes('google'));
   }
 
   private async send(action: () => Promise<void>): Promise<void> {

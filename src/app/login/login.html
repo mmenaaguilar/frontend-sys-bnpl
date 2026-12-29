@@ -21,6 +21,9 @@
         Entrar con contraseña
       </button>
     </div>
+    @if (hasGoogle()) {
+      <a class="button secondary" [href]="googleUrl()">Continuar con Google</a>
+    }
     @if (isDevelopment) {
       <p class="notice">
         Para probar usa ana&#64;example.com, luis&#64;example.com o rosa&#64;example.com. El código
