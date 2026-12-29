@@ -31,7 +31,7 @@ function findComments(path, code) {
 }
 
 test('el código solo tiene comentarios de documentación', () => {
-  const files = ['src', 'test', 'scripts']
+  const files = ['src', 'test', 'scripts', 'stores']
     .flatMap((folder) => listFiles(join(root, folder)))
     .concat(join(root, 'proxy.conf.mjs'))
     .filter((path) => /\.(ts|mjs|html|css)$/.test(path));

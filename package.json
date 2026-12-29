@@ -4,10 +4,12 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
+    "stores": "node --env-file-if-exists=.env stores/main.mjs",
+    "setup:demo": "node scripts/setup-demo.mjs",
     "build": "ng build",
     "test": "node --test \"test/**/*.test.mjs\" && ng test --watch=false",
-    "format": "prettier --write src test scripts proxy.conf.mjs",
-    "format:check": "prettier --check src test scripts proxy.conf.mjs",
+    "format": "prettier --write src test scripts stores proxy.conf.mjs",
+    "format:check": "prettier --check src test scripts stores proxy.conf.mjs",
     "skills:sync": "node scripts/sync-skills.mjs"
   },
   "private": true,
