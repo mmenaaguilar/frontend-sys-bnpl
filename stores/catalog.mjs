@@ -1,9 +1,8 @@
-/** Las dos tiendas. `prefix` es el inicio de sus variables de entorno. */
+/** Las dos tiendas. `id` es su nombre en `environment.ts`. */
 export const STORES = [
   {
     name: 'Zapatería Andina',
-    prefix: 'DEMO_MERCHANT',
-    defaultUrl: 'http://localhost:4300',
+    id: 'zapateria',
     color: '#8a3b12',
     products: [
       { id: 'urbanas', name: 'Zapatillas urbanas', cents: 159_00 },
@@ -13,8 +12,7 @@ export const STORES = [
   },
   {
     name: 'Tecno Sur',
-    prefix: 'DEMO_MERCHANT_2',
-    defaultUrl: 'http://localhost:4301',
+    id: 'tecno',
     color: '#0a5c63',
     products: [
       { id: 'audifonos', name: 'Audífonos inalámbricos', cents: 189_00 },

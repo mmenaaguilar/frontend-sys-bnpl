@@ -11,7 +11,7 @@ El plan está en `../plan.md`, sección 10. El backend está en `../backend-sys-
 - `src/app/layout`: lo común a todas las pantallas.
 - `src/app/core`: peticiones al backend, sesión y formatos.
 - `src/environments`: valores que cambian entre desarrollo y producción, como la dirección de la API (`apiUrl`).
-- `stores`: tiendas de simulación con su propio servidor. Sus claves están en `stores/.env`; la aplicación no las usa.
+- `stores`: tiendas de simulación con su propio servidor. Sus claves están en el bloque `stores` de `src/environments/environment.ts`, que Git ignora. La aplicación solo importa `environment`.
 - `src/styles.css`: colores, medidas y botones.
 - `proxy.conf.mjs`: envía `/api` al backend mientras se desarrolla.
 

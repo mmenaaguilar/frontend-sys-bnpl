@@ -4,8 +4,8 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "stores": "node --env-file-if-exists=stores/.env stores/main.mjs",
-    "setup:demo": "node scripts/setup-demo.mjs",
+    "stores": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON stores/main.mjs",
+    "setup": "node scripts/setup-environments.mjs",
     "build": "ng build",
     "test": "node --test \"test/**/*.test.mjs\" && ng test --watch=false",
     "format": "prettier --write src test scripts stores proxy.conf.mjs",

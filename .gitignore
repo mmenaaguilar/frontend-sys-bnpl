@@ -45,4 +45,7 @@ Thumbs.db
 
 .env
 .env.*
-!.env.example
+
+# Configuración de cada equipo. Se crea con `npm run setup`.
+/src/environments/*
+!/src/environments/environment.example.ts
