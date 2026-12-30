@@ -70,6 +70,12 @@ export const routes: Routes = [
           import('./merchant-detail/merchant-detail').then((file) => file.MerchantDetail),
       },
       {
+        path: 'invitations/:id',
+        title: 'Invitación | sys-bnpl',
+        canActivate: [sessionGuard],
+        loadComponent: () => import('./invitation/invitation').then((file) => file.InvitationPage),
+      },
+      {
         path: 'admin',
         title: 'Gestión | sys-bnpl',
         canActivate: [adminGuard],

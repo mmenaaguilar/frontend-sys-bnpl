@@ -78,7 +78,8 @@ export class RegisterMerchant {
     loader: async () => (this.isFirst ? [] : this.api.getMerchants().catch(() => [])),
   });
   protected readonly known = computed(
-    () => this.previous.value()?.find(({ company }) => company)?.company,
+    () =>
+      this.previous.value()?.find(({ access, company }) => access === 'owner' && company)?.company,
   );
   protected readonly company = signal<Company | undefined>(undefined);
   protected readonly created = signal<(MerchantCredentials & { id: string }) | undefined>(

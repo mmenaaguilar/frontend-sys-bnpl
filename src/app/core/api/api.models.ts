@@ -128,6 +128,31 @@ export interface Merchant extends MerchantSettings {
 }
 
 /** Claves recién creadas. El backend no las vuelve a mostrar. */
+/** Tienda que maneja quien inició sesión. */
+export interface ManagedMerchant extends Merchant {
+  readonly access: 'owner' | 'collaborator';
+}
+
+export interface Team {
+  readonly collaborators: readonly {
+    readonly accountId: string;
+    readonly email: string;
+    readonly name?: string;
+    readonly addedAt: string;
+  }[];
+  /** Las que aún no aceptan. */
+  readonly invitations: readonly {
+    readonly id: string;
+    readonly email: string;
+    readonly expiresAt: string;
+  }[];
+}
+
+export interface Invitation {
+  readonly merchantName: string;
+  readonly expiresAt: string;
+}
+
 export interface MerchantCredentials {
   readonly key?: string;
   readonly webhookSecret?: string;

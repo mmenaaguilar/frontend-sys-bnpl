@@ -28,6 +28,7 @@ describe('MerchantDetail', () => {
       {
         getMerchants: async () => [merchant],
         getMerchantActivity: async () => activity,
+        getTeam: async () => ({ collaborators: [], invitations: [] }),
         ...api,
       },
     );
@@ -114,6 +115,18 @@ describe('MerchantDetail', () => {
 
     await vi.waitFor(() => expect(page.text()).toContain('Ya no vende con sys-bnpl'));
     expect(page.text()).not.toContain('Cambiar clave secreta');
+  });
+
+  it('un colaborador no ve claves, empresa ni colaboradores', async () => {
+    const { text } = await open({
+      getMerchants: async () => [{ ...merchant, access: 'collaborator' }],
+    });
+
+    await vi.waitFor(() => expect(text()).toContain('Salir de esta tienda'));
+    expect(text()).toContain('Guardar cambios');
+    for (const hidden of ['Cambiar clave', 'Guardar empresa', 'Crear invitación', 'Desvincular']) {
+      expect(text()).not.toContain(hidden);
+    }
   });
 
   it('una tienda ajena no se encuentra', async () => {

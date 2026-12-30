@@ -19,6 +19,9 @@ import { MERCHANT_STATUS } from './merchant-status';
           <li class="card">
             <a [routerLink]="['/business', merchant.id]">{{ merchant.name }}</a>
             <strong>{{ labels[merchant.status] }}</strong>
+            @if (merchant.access === 'collaborator') {
+              <span>Eres colaborador</span>
+            }
           </li>
         } @empty {
           <li>Aún no tienes tiendas.</li>

@@ -9,6 +9,8 @@ import type {
   Company,
   Credit,
   CreditProfile,
+  Invitation,
+  ManagedMerchant,
   Merchant,
   MerchantActivity,
   MerchantCredentials,
@@ -17,6 +19,7 @@ import type {
   Portfolio,
   Quote,
   SimulatedCharge,
+  Team,
   TestDelivery,
 } from './api.models';
 
@@ -108,9 +111,37 @@ export class BnplApi {
     await this.send(this.http.post(path`/payments/${reference}/verify`, {}));
   }
 
-  /** Tiendas de quien inició sesión. */
-  getMerchants(): Promise<Merchant[]> {
-    return this.send(this.http.get<Merchant[]>(path`/business/merchants`));
+  /** Tiendas que maneja quien inició sesión, propias o como colaborador. */
+  getMerchants(): Promise<ManagedMerchant[]> {
+    return this.send(this.http.get<ManagedMerchant[]>(path`/business/merchants`));
+  }
+
+  getTeam(id: string): Promise<Team> {
+    return this.send(this.http.get<Team>(path`/business/merchants/${id}/team`));
+  }
+
+  /** Repetir el correo reemplaza la invitación anterior. */
+  async invite(id: string, email: string): Promise<void> {
+    await this.send(this.http.post(path`/business/merchants/${id}/invitations`, { email }));
+  }
+
+  async cancelInvitation(id: string, invitationId: string): Promise<void> {
+    await this.send(this.http.delete(path`/business/merchants/${id}/invitations/${invitationId}`));
+  }
+
+  /** Lo hace el dueño, o el propio colaborador para salir. */
+  async removeCollaborator(id: string, accountId: string): Promise<void> {
+    await this.send(this.http.delete(path`/business/merchants/${id}/collaborators/${accountId}`));
+  }
+
+  getInvitation(id: string): Promise<Invitation> {
+    return this.send(this.http.get<Invitation>(path`/business/invitations/${id}`));
+  }
+
+  acceptInvitation(id: string): Promise<{ readonly merchantId: string }> {
+    return this.send(
+      this.http.post<{ merchantId: string }>(path`/business/invitations/${id}/accept`, {}),
+    );
   }
 
   /** Con la primera, un cliente pasa a ser dueño. */

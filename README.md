@@ -37,6 +37,7 @@ Los clientes de prueba tienen un cupo de S/ 300 y una sola compra activa. El pro
 - `/business/register`: registrarse como dueño, con los datos de la empresa y de la tienda. Las claves se muestran una sola vez.
 - `/business`: tiendas propias. Quien aún no tiene pasa a registrarse.
 - `/business/:id`: ventas, avisos, direcciones, claves y empresa de una tienda, con la guía para conectarla y la opción de desvincularla.
+- `/invitations/:id`: aceptar la invitación para colaborar en una tienda.
 - `/admin`: resumen del negocio y aprobación de tiendas. Solo entra el correo de `ADMIN_EMAIL` del backend.
 - `/simulated-gateway/charges/:code`: página de pago de la pasarela simulada.
 

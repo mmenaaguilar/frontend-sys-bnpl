@@ -6,7 +6,7 @@ import type {
   Credit,
   CreditProfile,
   InstallmentStatus,
-  Merchant,
+  ManagedMerchant,
   Money,
   Order,
   Quote,
@@ -79,7 +79,8 @@ export const company: Company = {
   phone: '952000111',
 };
 
-export const merchant: Merchant = {
+export const merchant: ManagedMerchant = {
+  access: 'owner',
   company,
   id: 'store-1',
   name: 'Café Rosa',
