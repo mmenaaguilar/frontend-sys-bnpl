@@ -1,10 +1,21 @@
-<div class="page-width">
-  <p>Tus clientes pagan con sus medios de siempre, en modo de prueba</p>
-  <ul>
-    @for (method of methods; track method.name) {
-      <li>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="method.logo" /></svg>
-        {{ method.name }}
+<div class="title">
+  <h2>Tus clientes pagan con sus medios de siempre</h2>
+  <button
+    type="button"
+    [attr.aria-label]="isPaused() ? 'Reanudar el movimiento' : 'Detener el movimiento'"
+    (click)="isPaused.set(!isPaused())"
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path [attr.d]="isPaused() ? 'M8 5v14l11-7z' : 'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z'" />
+    </svg>
+  </button>
+</div>
+<div class="belt">
+  <ul [class.paused]="isPaused()">
+    @for (item of items; track item.id) {
+      <li [attr.aria-hidden]="item.isCopy || null" [style.--color]="item.color">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="item.logo" /></svg>
+        {{ item.name }}
       </li>
     }
   </ul>
