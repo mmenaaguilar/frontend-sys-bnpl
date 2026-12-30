@@ -10,7 +10,7 @@ npm ci
 npm run setup:demo
 ```
 
-`setup:demo` pone las mismas claves de las tiendas en tu `.env` y en el del backend. Solo agrega las que faltan y no las muestra.
+`setup:demo` pone las mismas claves de las tiendas en `stores/.env` y en el `.env` del backend. Solo agrega las que faltan y no las muestra.
 
 Después abre tres terminales:
 
@@ -25,7 +25,8 @@ Entra a una tienda y elige un producto:
 Los clientes de prueba tienen un cupo de S/ 300 y una sola compra activa. El producto más caro de cada tienda supera ese cupo, para ver un rechazo. La tienda recibe la confirmación al momento. Los pedidos que muestra la tienda se borran al reiniciarla; las compras se conservan si el backend usa PostgreSQL.
 
 ## Conexión con el backend
-- `src/environments/environment.ts` (producción) y `environment.development.ts` (desarrollo) dicen a qué dirección llama el front: `apiUrl`, hoy `/api`. Llegan al navegador, así que nunca llevan claves.
+- `src/environments/environment.ts` (producción) y `environment.development.ts` (desarrollo) dicen a qué dirección llama el front: `apiUrl`, hoy `/api`. Son la única configuración de la aplicación. Llegan al navegador, así que nunca llevan claves.
+- `stores/.env` tiene las claves de las tiendas de prueba. Solo lo lee su servidor, como haría un comercio en el suyo.
 - `proxy.conf.mjs` envía `/api` al backend mientras se desarrolla, por defecto a `http://localhost:3000`. Para usar otro, define `BACKEND_URL` en la terminal antes de arrancar.
 - En producción, el servidor que publique el front debe hacer lo mismo que el proxy. Con una dirección completa en `apiUrl`, el backend tendría que admitir CORS y la cookie de sesión dejaría de ser de la misma dirección.
 

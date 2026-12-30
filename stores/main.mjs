@@ -7,7 +7,7 @@ for (const { prefix, defaultUrl, ...store } of STORES) {
   const key = process.env[`${prefix}_KEY`];
   const webhookSecret = process.env[`${prefix}_WEBHOOK_SECRET`];
   if (!key || !webhookSecret) {
-    console.error(`${store.name}: faltan sus claves en .env. Ejecuta npm run setup:demo.`);
+    console.error(`${store.name}: faltan sus claves en stores/.env. Ejecuta npm run setup:demo.`);
     process.exitCode = 1;
     continue;
   }

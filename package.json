@@ -4,7 +4,7 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "stores": "node --env-file-if-exists=.env stores/main.mjs",
+    "stores": "node --env-file-if-exists=stores/.env stores/main.mjs",
     "setup:demo": "node scripts/setup-demo.mjs",
     "build": "ng build",
     "test": "node --test \"test/**/*.test.mjs\" && ng test --watch=false",

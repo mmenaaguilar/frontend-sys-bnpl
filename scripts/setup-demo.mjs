@@ -51,7 +51,7 @@ if (import.meta.main) {
     console.error('Falta ../backend-sys-bnpl/.env. Copia allí su .env.example primero.');
     process.exit(1);
   }
-  const added = setupDemo(backendPath, join(root, '.env'));
+  const added = setupDemo(backendPath, join(root, 'stores/.env'));
   console.log(`Backend: ${added.backend.length} variables agregadas.`);
   console.log(`Front: ${added.frontend.length} variables agregadas.`);
 }
