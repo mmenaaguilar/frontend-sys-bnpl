@@ -36,6 +36,7 @@
       <a class="button" routerLink="/login">Entrar</a>
     }
   </nav>
+  <app-theme-toggle />
   @if (problem()) {
     <p role="alert">{{ problem() }}</p>
   }

@@ -36,12 +36,12 @@ figure {
   margin: 0;
   padding: clamp(1.5rem, 5vw, 2.5rem);
   border-radius: 28px;
-  color: var(--on-ink-soft);
-  background: var(--ink);
+  color: var(--on-stage-soft);
+  background: var(--stage);
 }
 
 figcaption strong {
-  color: var(--surface);
+  color: var(--on-stage);
 }
 
 ol {
@@ -62,14 +62,14 @@ li strong {
   font-size: clamp(0.875rem, 0.6rem + 1vw, 1.0625rem);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-  color: var(--surface);
+  color: var(--on-stage);
 }
 
 .bar {
   height: clamp(8rem, 20vw, 13rem);
   margin-bottom: 0.875rem;
   border-radius: 14px;
-  background: var(--ink-line);
+  background: var(--stage-line);
 }
 
 li:first-child .bar {
