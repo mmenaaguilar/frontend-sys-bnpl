@@ -10,8 +10,8 @@ import { provideRouter, withComponentInputBinding, withInMemoryScrolling } from 
 import { sessionInterceptor } from '@core/interceptors/session.interceptor';
 import { routes } from './app.routes';
 
-/** Alto de la cabecera fija, para que no tape la sección a la que lleva un enlace. */
-const HEADER_HEIGHT = 64;
+/** Espacio para la cabecera fija, para que no tape la sección a la que lleva un enlace. */
+const HEADER_SPACE = 92;
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -21,7 +21,7 @@ export const appConfig: ApplicationConfig = {
       withComponentInputBinding(),
       withInMemoryScrolling({ anchorScrolling: 'enabled', scrollPositionRestoration: 'enabled' }),
     ),
-    provideEnvironmentInitializer(() => inject(ViewportScroller).setOffset([0, HEADER_HEIGHT])),
+    provideEnvironmentInitializer(() => inject(ViewportScroller).setOffset([0, HEADER_SPACE])),
     provideHttpClient(withInterceptors([sessionInterceptor])),
   ],
 };

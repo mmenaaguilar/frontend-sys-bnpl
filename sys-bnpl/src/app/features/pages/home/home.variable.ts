@@ -5,7 +5,6 @@ const soles = (amount: number): Money => ({ cents: amount * 100, currency: 'PEN'
 /** Copia de las reglas del backend, en `src/config/business-rules.ts`. Si cambian allí, cambia esto. */
 export const RULES = {
   commissionPercent: 8,
-  maxCollaborators: 10,
   lateFee: soles(5),
   maxLateFee: soles(15),
   firstLimit: soles(300),

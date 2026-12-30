@@ -1,10 +1,13 @@
-<div>
-  <h2>Pagas solo cuando vendes</h2>
-  <p>Una comisión por venta aprobada. Sin costo por registrarte ni mensualidad.</p>
-</div>
-<div class="price" appReveal>
-  <p class="rate">
-    <strong>{{ commissionPercent }} %</strong> por venta
+<h2>Pagas solo cuando vendes</h2>
+<p>Una comisión por venta aprobada. Sin costo por registrarte ni mensualidad.</p>
+<div class="example" appReveal>
+  <p>
+    De una venta de {{ total | money }} recibes
+    <strong>{{ net | money }}</strong>
   </p>
-  <div class="split" aria-hidden="true"><span></span><span></span></div>
+  <div class="split" aria-hidden="true">
+    <span [style.flex-grow]="total.cents - net.cents"></span>
+    <span [style.flex-grow]="net.cents"></span>
+  </div>
+  <p class="note">Ejemplo con la comisión actual, que puede cambiar.</p>
 </div>

@@ -1,11 +1,5 @@
 :host {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-  align-items: center;
-  gap: 1.5rem clamp(2rem, 6vw, 5rem);
-  width: min(100%, 60rem);
-  margin-inline: auto;
-  padding-top: 1.5rem;
+  display: block;
 }
 
 h2 {
@@ -16,30 +10,36 @@ h2 {
 
 p {
   max-width: 45ch;
-  margin-top: 0.5rem;
   color: var(--ink-soft);
 }
 
-.rate {
-  margin: 0;
+h2 + p {
+  margin-top: 0.5rem;
 }
 
-.rate strong {
-  font-size: clamp(3.5rem, 2.5rem + 3vw, 5rem);
-  line-height: 1;
+.example {
+  margin-top: 1.75rem;
+}
+
+strong {
+  display: block;
+  font-size: clamp(3rem, 2.2rem + 3vw, 4.5rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
   letter-spacing: -0.04em;
-  color: var(--ink);
+  white-space: nowrap;
+  color: var(--success);
 }
 
 .split {
-  display: grid;
-  grid-template-columns: 8fr 92fr;
+  display: flex;
   gap: 4px;
   height: 0.875rem;
-  margin-top: 1rem;
+  margin-block: 0.75rem;
 }
 
 .split span {
+  flex-basis: 0;
   border-radius: 4px;
   background: var(--brand);
   transform-origin: left;
@@ -49,12 +49,16 @@ p {
   background: var(--success);
 }
 
+.note {
+  font-size: 0.875rem;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .split span {
     transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.4s;
   }
 
-  .price:not(.revealed) .split span {
+  .example:not(.revealed) .split span {
     transform: scaleX(0);
   }
 }

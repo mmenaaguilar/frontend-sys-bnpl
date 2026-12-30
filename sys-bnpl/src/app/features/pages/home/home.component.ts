@@ -1,6 +1,4 @@
 import { Component } from '@angular/core';
-import { ClosingComponent } from './closing/closing.component';
-import { ControlComponent } from './control/control.component';
 import { FaqComponent } from './faq/faq.component';
 import { ForCustomersComponent } from './for-customers/for-customers.component';
 import { HeroComponent } from './hero/hero.component';
@@ -16,10 +14,8 @@ import { SalePathComponent } from './sale-path/sale-path.component';
     PaymentMethodsComponent,
     SalePathComponent,
     IntegrationComponent,
-    ControlComponent,
     ForCustomersComponent,
     FaqComponent,
-    ClosingComponent,
   ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css',

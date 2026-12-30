@@ -8,6 +8,6 @@ describe('HomeComponent', () => {
     expect(page.text()).toContain('Cobra completo');
     expect(page.element.querySelector('#how-it-works')?.textContent).toContain('Así viaja');
     expect(page.element.querySelector('#integration')?.textContent).toContain('Copiar');
-    expect(page.element.querySelector('#pricing')?.textContent).toContain('8 %');
+    expect(page.element.querySelector('#pricing')?.textContent).toContain('S/ 276.00');
   });
 });

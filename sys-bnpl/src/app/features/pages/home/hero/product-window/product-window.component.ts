@@ -31,7 +31,7 @@ export class ProductWindowComponent {
     const pen = (cents: number): Money => ({ cents, currency: 'PEN' });
     return [
       { label: 'Ventas', amount: pen(sales) },
-      { label: `Comisión (${RULES.commissionPercent} %)`, amount: pen(commission) },
+      { label: 'Comisión', amount: pen(commission) },
       { label: 'Recibiste', amount: pen(sales - commission) },
     ];
   });
