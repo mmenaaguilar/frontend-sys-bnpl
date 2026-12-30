@@ -1,8 +1,9 @@
 import { Component, effect, input, output } from '@angular/core';
 
-const VISIBLE_MS = 5_000;
+/** Tiempo a la vista. Un error dura más, para que dé tiempo de leerlo. */
+const VISIBLE_MS = { success: 5_000, danger: 8_000 };
 
-/** Mensaje flotante, arriba a la derecha. Si algo salió bien se cierra solo; un error espera a que lo cierren. */
+/** Mensaje flotante, arriba a la derecha. Se cierra solo. */
 @Component({
   selector: 'app-message-generic',
   templateUrl: './message-generic.component.html',
@@ -28,8 +29,7 @@ export class MessageGenericComponent {
 
   protected closeLater(): void {
     this.hold();
-    if (this.message()?.type === 'success') {
-      this.timer = setTimeout(() => this.closed.emit(), VISIBLE_MS);
-    }
+    const message = this.message();
+    if (message) this.timer = setTimeout(() => this.closed.emit(), VISIBLE_MS[message.type]);
   }
 }

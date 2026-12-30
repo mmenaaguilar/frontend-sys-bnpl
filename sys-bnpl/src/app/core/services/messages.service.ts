@@ -21,12 +21,12 @@ export class MessagesService {
       });
   }
 
-  /** Algo salió bien. Se cierra solo. */
+  /** Algo salió bien. */
   success(text: string): void {
     this.current.set({ type: 'success', text });
   }
 
-  /** Algo salió mal. Se queda hasta cerrarlo, intentar otra acción o cambiar de página. */
+  /** Algo salió mal. También se quita al cambiar de página. */
   error(text: string): void {
     this.current.set({ type: 'danger', text });
   }

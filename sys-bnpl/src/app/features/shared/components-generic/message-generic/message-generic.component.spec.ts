@@ -12,7 +12,7 @@ describe('MessageGenericComponent', () => {
     return { page, closed };
   };
 
-  it('lo que salió bien se cierra solo, salvo con el mouse encima', async () => {
+  it('se cierra solo, salvo con el mouse encima', async () => {
     const { page, closed } = await open('success');
     expect(page.element.getAttribute('aria-live')).toBe('polite');
     expect(page.element.querySelector('p')?.textContent).toBe('Listo.');
@@ -26,13 +26,15 @@ describe('MessageGenericComponent', () => {
     expect(closed).toHaveBeenCalledOnce();
   });
 
-  it('un error se queda hasta que lo cierran', async () => {
+  it('un error dura más y se puede cerrar antes', async () => {
     const { page, closed } = await open('danger');
     expect(page.element.querySelector('.danger')).not.toBeNull();
-    await vi.advanceTimersByTimeAsync(10_000);
-    expect(closed).not.toHaveBeenCalled();
-
     page.element.querySelector('button')!.click();
     expect(closed).toHaveBeenCalledOnce();
+
+    await vi.advanceTimersByTimeAsync(6_000);
+    expect(closed).toHaveBeenCalledOnce();
+    await vi.advanceTimersByTimeAsync(2_100);
+    expect(closed).toHaveBeenCalledTimes(2);
   });
 });
