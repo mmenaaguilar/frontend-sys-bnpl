@@ -100,22 +100,6 @@ a {
   max-width: 34rem;
 }
 
-.notice {
-  padding: 0.875rem 1rem;
-  border-left: 4px solid var(--brand);
-  border-radius: 6px;
-  color: var(--ink);
-  background: var(--surface);
-}
-
-.notice.success {
-  border-color: var(--success);
-}
-
-.notice.danger {
-  border-color: var(--danger);
-}
-
 h2 {
   font-size: 1.125rem;
 }

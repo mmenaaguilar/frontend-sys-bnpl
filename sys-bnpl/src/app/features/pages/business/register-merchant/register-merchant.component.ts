@@ -7,12 +7,21 @@ import { errorMessage } from '@core/utils/api-error';
 import { CompanyFormComponent } from '@shared/components-bnpl/company-form/company-form.component';
 import { MerchantFormComponent } from '@shared/components-bnpl/merchant-form/merchant-form.component';
 import { NewCredentialsComponent } from '@shared/components-bnpl/new-credentials/new-credentials.component';
+import { NoticeGenericComponent } from '@shared/components-generic/notice-generic/notice-generic.component';
+import { StateGenericComponent } from '@shared/components-generic/state-generic/state-generic.component';
 import { RegisterMerchantService } from './register-merchant.service';
 
 /** Registro de una tienda. Con la primera, un cliente pasa a ser dueño. */
 @Component({
   selector: 'app-register-merchant',
-  imports: [CompanyFormComponent, MerchantFormComponent, NewCredentialsComponent, RouterLink],
+  imports: [
+    NoticeGenericComponent,
+    StateGenericComponent,
+    CompanyFormComponent,
+    MerchantFormComponent,
+    NewCredentialsComponent,
+    RouterLink,
+  ],
   templateUrl: './register-merchant.component.html',
   styleUrl: './register-merchant.component.css',
 })

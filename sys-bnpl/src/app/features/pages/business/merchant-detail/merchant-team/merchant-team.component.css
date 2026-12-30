@@ -1,4 +1,6 @@
 :host {
+  --notice-background: var(--surface);
+  --text-color: var(--ink-soft);
   display: grid;
   gap: 1rem;
 }
@@ -23,4 +25,29 @@ li {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
+}
+
+label {
+  margin-top: 0.5rem;
+  font-weight: 600;
+}
+
+input {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font: inherit;
+  color: var(--ink-soft);
+  background: var(--background);
+}
+
+p {
+  color: var(--ink-soft);
+}
+
+.button {
+  margin-top: 0.5rem;
+  justify-self: start;
 }

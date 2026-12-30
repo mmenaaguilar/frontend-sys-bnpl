@@ -1,4 +1,5 @@
 :host {
+  --notice-background: var(--background);
   display: grid;
   justify-items: start;
   gap: 1.5rem;
@@ -21,8 +22,4 @@ li.card {
 li a {
   font-size: 1.125rem;
   font-weight: 600;
-}
-
-.notice.danger {
-  background: var(--background);
 }

@@ -70,6 +70,17 @@ test('core no usa pantallas y shared tampoco', () => {
   );
 });
 
+test('un genérico no conoce el negocio', () => {
+  const found = findForbidden(
+    'features/shared/components-generic/',
+    (target) =>
+      (/^core\//.test(target) && !/^core\/(utils\/|models\/form-field)/.test(target)) ||
+      target.includes('components-bnpl'),
+  );
+
+  assert.deepEqual(found, []);
+});
+
 test('un área no entra en otra', () => {
   const areaOf = (path) => /^features\/(?:pages\/)?(?!shared\/|pages\/)([^/]+)\//.exec(path)?.[1];
   const found = findForbidden('features/', (target, path) => {

@@ -9,15 +9,12 @@ h1 {
 }
 
 .card {
+  --notice-background: var(--background);
   grid-template-columns: minmax(0, 1fr);
 }
 
 .card > .button {
   justify-self: start;
-}
-
-.card .notice {
-  background: var(--background);
 }
 
 .actions {

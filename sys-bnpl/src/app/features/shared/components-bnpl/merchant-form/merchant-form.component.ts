@@ -1,25 +1,23 @@
-import { Component, input, output } from '@angular/core';
+import { Component, computed, input, output } from '@angular/core';
+import type { FormValues } from '@core/models/form-field.model';
 import type { MerchantSettings } from '@core/models/merchant.model';
+import { FormGenericComponent } from '@shared/components-generic/form-generic/form-generic.component';
+import { merchantFields, toMerchantSettings } from './merchant-form.form';
 
 /** Nombre y direcciones de una tienda, nueva o ya registrada. */
 @Component({
   selector: 'app-merchant-form',
+  imports: [FormGenericComponent],
   templateUrl: './merchant-form.component.html',
-  styleUrl: '../../styles/form.css',
 })
 export class MerchantFormComponent {
   readonly settings = input<MerchantSettings>();
   readonly action = input.required<string>();
   readonly isSending = input(false);
   readonly send = output<MerchantSettings>();
+  protected readonly fields = computed(() => merchantFields(this.settings()));
 
-  protected submit(event: Event, name: string, origins: string, webhookUrl: string): void {
-    event.preventDefault();
-    if (this.isSending()) return;
-    this.send.emit({
-      name,
-      returnOrigins: origins.split(/\s+/).filter(Boolean),
-      webhookUrl: webhookUrl.trim(),
-    });
+  protected submit(values: FormValues): void {
+    this.send.emit(toMerchantSettings(values));
   }
 }

@@ -3,24 +3,28 @@
   <p class="lead">{{ page.credit.description }}, de {{ page.credit.merchantName }}</p>
 
   @if (isConfirming()) {
-    <p class="notice" role="status">
+    <app-notice-generic role="status">
       Si ya pagaste, no pagues otra vez: actualiza esta página en unos segundos. Si no terminaste,
       vuelve al pago abierto.
-    </p>
+    </app-notice-generic>
   } @else if (rejection(); as reason) {
-    <p class="notice danger" role="alert">{{ reason }} Puedes intentarlo otra vez.</p>
+    <app-notice-generic type="danger" role="alert"
+      >{{ reason }} Puedes intentarlo otra vez.</app-notice-generic
+    >
   }
   @if (problem()) {
-    <p class="notice danger" role="alert">{{ problem() }}</p>
+    <app-notice-generic type="danger" role="alert">{{ problem() }}</app-notice-generic>
   }
 
   @if (isNewPurchase()) {
-    <p class="notice success">
+    <app-notice-generic type="success">
       {{ page.credit.merchantName }} recibirá la confirmación y preparará tu pedido.
-    </p>
+    </app-notice-generic>
   }
   @if (page.credit.status === 'returned') {
-    <p class="notice">Te devolveremos todo lo que pagaste por el mismo medio de pago.</p>
+    <app-notice-generic
+      >Te devolveremos todo lo que pagaste por el mismo medio de pago.</app-notice-generic
+    >
   }
 
   <section class="card">
@@ -70,12 +74,11 @@
       Volver a {{ page.credit.merchantName }}
     </a>
   </div>
-} @else if (view.error()) {
-  <section class="message">
-    <h1>No pudimos abrir esta compra</h1>
-    <p role="alert">{{ errorMessage(view.error()) }}</p>
-    <button class="button" type="button" (click)="view.reload()">Reintentar</button>
-  </section>
 } @else {
-  <p role="status">Cargando tu compra…</p>
+  <app-state-generic
+    title="No pudimos abrir esta compra"
+    [error]="view.error()"
+    loading="Cargando tu compra…"
+    (retry)="view.reload()"
+  />
 }

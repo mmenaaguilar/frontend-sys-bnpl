@@ -3,12 +3,20 @@ import { MerchantStatusPipe } from '@core/pipes/merchant-status.pipe';
 import { MoneyPipe } from '@core/pipes/money.pipe';
 import { PeruDatePipe } from '@core/pipes/peru-date.pipe';
 import { errorMessage } from '@core/utils/api-error';
+import { FeedbackGenericComponent } from '@shared/components-generic/feedback-generic/feedback-generic.component';
+import { StateGenericComponent } from '@shared/components-generic/state-generic/state-generic.component';
 import { AdminService } from './admin.service';
 
 /** Resumen del negocio y aprobación de tiendas. */
 @Component({
   selector: 'app-admin',
-  imports: [MerchantStatusPipe, MoneyPipe, PeruDatePipe],
+  imports: [
+    FeedbackGenericComponent,
+    StateGenericComponent,
+    MerchantStatusPipe,
+    MoneyPipe,
+    PeruDatePipe,
+  ],
   templateUrl: './admin.component.html',
   styleUrl: './admin.component.css',
 })
@@ -18,7 +26,6 @@ export class AdminComponent {
   protected readonly merchants = resource({ loader: () => this.service.getAllMerchants() });
   protected readonly isSending = signal(false);
   protected readonly problem = signal('');
-  protected readonly errorMessage = errorMessage;
 
   protected async change(id: string, action: 'activate' | 'suspend'): Promise<void> {
     if (this.isSending()) return;

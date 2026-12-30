@@ -1,41 +1,37 @@
 <a routerLink="/business">Mis tiendas</a>
 @if (merchants.error() ?? activity.error(); as error) {
-  <p class="notice danger" role="alert">{{ errorMessage(error) }}</p>
-  <button class="button" type="button" (click)="reload()">Reintentar</button>
+  <app-state-generic [error]="error" loading="Cargando tu tienda…" (retry)="reload()" />
 } @else if (merchant(); as merchant) {
   <h1>{{ merchant.name }}</h1>
   <p>
     <strong>{{ merchant.status | merchantStatus }}</strong>
   </p>
   @if (merchant.status === 'pending') {
-    <p class="notice">
+    <app-notice-generic>
       Mientras la revisamos puedes conectar tu tienda y enviar un aviso de prueba. Todavía no puede
       vender.
-    </p>
+    </app-notice-generic>
   }
   @if (merchant.status === 'pending' && !merchant.company) {
-    <p class="notice danger">
+    <app-notice-generic type="danger">
       {{
         merchant.access === 'owner'
           ? 'Para aprobarla falta que completes los datos de tu empresa.'
           : 'Para aprobarla falta que el dueño complete los datos de su empresa.'
       }}
-    </p>
+    </app-notice-generic>
   }
   @if (merchant.status === 'closed') {
-    <p class="notice">Ya no vende con sys-bnpl. Tus ventas anteriores se conservan.</p>
+    <app-notice-generic
+      >Ya no vende con sys-bnpl. Tus ventas anteriores se conservan.</app-notice-generic
+    >
   }
   @if (merchant.status === 'suspended') {
-    <p class="notice danger">No puede vender por ahora. Tus ventas anteriores se conservan.</p>
+    <app-notice-generic type="danger"
+      >No puede vender por ahora. Tus ventas anteriores se conservan.</app-notice-generic
+    >
   }
-  <div aria-live="polite">
-    @if (notice()) {
-      <p class="notice success">{{ notice() }}</p>
-    }
-    @if (problem()) {
-      <p class="notice danger">{{ problem() }}</p>
-    }
-  </div>
+  <app-feedback-generic [notice]="notice()" [problem]="problem()" />
   @if (credentials(); as created) {
     <app-new-credentials [credentials]="created" />
   }
@@ -102,7 +98,7 @@
       </ul>
     </section>
   } @else {
-    <p role="status">Cargando tus ventas…</p>
+    <app-state-generic loading="Cargando tus ventas…" />
   }
 
   @if (merchant.status !== 'closed') {
@@ -122,21 +118,18 @@
           perdiste, crea otra. La anterior deja de servir al momento.
         </p>
         @if (renewing(); as name) {
-          <p class="notice danger">
-            {{
+          <app-confirm-generic
+            [warning]="
               name === 'key'
                 ? 'Tu tienda no podrá registrar pedidos hasta que uses la clave nueva.'
                 : 'Tu tienda rechazará los avisos hasta que uses la clave nueva.'
-            }}
-          </p>
-          <div class="actions">
-            <button class="button" type="button" [disabled]="isSending()" (click)="renew(name)">
-              Sí, cambiarla
-            </button>
-            <button class="button secondary" type="button" (click)="renewing.set(undefined)">
-              No cambiar
-            </button>
-          </div>
+            "
+            accept="Sí, cambiarla"
+            reject="No cambiar"
+            [isSending]="isSending()"
+            (accepted)="renew(name)"
+            (rejected)="renewing.set(undefined)"
+          />
         } @else {
           <div class="actions">
             <button class="button secondary" type="button" (click)="renewing.set('key')">
@@ -186,17 +179,14 @@
         <h2>Desvincular la tienda</h2>
         <p>Deja de vender con sys-bnpl para siempre. Tus ventas anteriores se conservan.</p>
         @if (isClosing()) {
-          <p class="notice danger">
-            No se puede deshacer. Para volver a vender tendrás que registrar otra tienda.
-          </p>
-          <div class="actions">
-            <button class="button" type="button" [disabled]="isSending()" (click)="close()">
-              Sí, desvincularla
-            </button>
-            <button class="button secondary" type="button" (click)="isClosing.set(false)">
-              No desvincular
-            </button>
-          </div>
+          <app-confirm-generic
+            warning="No se puede deshacer. Para volver a vender tendrás que registrar otra tienda."
+            accept="Sí, desvincularla"
+            reject="No desvincular"
+            [isSending]="isSending()"
+            (accepted)="close()"
+            (rejected)="isClosing.set(false)"
+          />
         } @else {
           <div class="actions">
             <button class="button secondary" type="button" (click)="isClosing.set(true)">
@@ -222,5 +212,5 @@
   <h1>No encontramos esa tienda</h1>
   <p>Puede que sea de otra cuenta.</p>
 } @else {
-  <p role="status">Cargando tu tienda…</p>
+  <app-state-generic loading="Cargando tu tienda…" />
 }

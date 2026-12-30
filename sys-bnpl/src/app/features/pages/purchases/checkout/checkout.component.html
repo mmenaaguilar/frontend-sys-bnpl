@@ -1,10 +1,5 @@
-@if (view.error(); as error) {
-  <section class="message">
-    <h1>No pudimos abrir tu compra</h1>
-    <p role="alert">{{ errorMessage(error) }}</p>
-    <button class="button" type="button" (click)="view.reload()">Reintentar</button>
-  </section>
-} @else if (view.value(); as page) {
+@if (view.hasValue()) {
+  @let page = view.value();
   @switch (page.kind) {
     @case ('unavailable') {
       <section class="message">
@@ -49,7 +44,7 @@
           <app-payment-method-picker [methods]="page.methods" [(selected)]="method" />
 
           @if (problem()) {
-            <p class="notice danger" role="alert">{{ problem() }}</p>
+            <app-notice-generic type="danger" role="alert">{{ problem() }}</app-notice-generic>
           }
           <button
             class="button"
@@ -83,5 +78,10 @@
     }
   }
 } @else {
-  <p role="status">Cargando tu compra…</p>
+  <app-state-generic
+    title="No pudimos abrir tu compra"
+    [error]="view.error()"
+    loading="Cargando tu compra…"
+    (retry)="view.reload()"
+  />
 }

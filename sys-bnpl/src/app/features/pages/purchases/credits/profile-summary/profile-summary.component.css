@@ -1,14 +1,11 @@
 :host {
+  --notice-background: var(--background);
   width: 100%;
 }
 
 .hint,
 time {
   color: var(--ink-soft);
-}
-
-.notice {
-  background: var(--background);
 }
 
 h3 {

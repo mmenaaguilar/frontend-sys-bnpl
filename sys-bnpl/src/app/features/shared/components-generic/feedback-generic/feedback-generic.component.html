@@ -1,0 +1,6 @@
+@if (notice()) {
+  <app-notice-generic type="success">{{ notice() }}</app-notice-generic>
+}
+@if (problem()) {
+  <app-notice-generic type="danger">{{ problem() }}</app-notice-generic>
+}

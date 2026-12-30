@@ -1,18 +1,16 @@
 <h1>Mis compras</h1>
 @if (profile.error()) {
-  <p class="notice danger" role="alert">
+  <app-notice-generic type="danger" role="alert">
     No pudimos mostrar tus puntos. Actualiza la página para intentarlo otra vez.
-  </p>
+  </app-notice-generic>
 } @else if (profile.value(); as summary) {
   <app-profile-summary
     [profile]="summary"
     [credits]="credits.error() ? [] : (credits.value() ?? [])"
   />
 }
-@if (credits.error(); as error) {
-  <p class="notice danger" role="alert">{{ errorMessage(error) }}</p>
-  <button class="button" type="button" (click)="credits.reload()">Reintentar</button>
-} @else if (credits.value(); as list) {
+@if (credits.hasValue()) {
+  @let list = credits.value();
   <ul>
     @for (credit of list; track credit.id) {
       <li class="card">
@@ -30,5 +28,9 @@
     }
   </ul>
 } @else {
-  <p role="status">Cargando tus compras…</p>
+  <app-state-generic
+    [error]="credits.error()"
+    loading="Cargando tus compras…"
+    (retry)="credits.reload()"
+  />
 }

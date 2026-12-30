@@ -1,10 +1,12 @@
 <h1>{{ isFirst ? 'Regístrate como dueño' : 'Registrar una tienda' }}</h1>
 @if (created(); as result) {
-  <p class="notice success" role="status">Tienda registrada. Podrá vender cuando la aprobemos.</p>
+  <app-notice-generic type="success" role="status"
+    >Tienda registrada. Podrá vender cuando la aprobemos.</app-notice-generic
+  >
   <app-new-credentials [credentials]="result" />
   <a class="button" [routerLink]="['/business', result.id]">Ir a mi tienda</a>
 } @else if (previous.isLoading()) {
-  <p role="status">Cargando…</p>
+  <app-state-generic loading="Cargando…" />
 } @else {
   @if (isFirst) {
     <p>Seguirás comprando con esta misma cuenta.</p>
@@ -21,7 +23,7 @@
       (send)="register($event)"
     />
     @if (problem()) {
-      <p class="notice danger" role="alert">{{ problem() }}</p>
+      <app-notice-generic type="danger" role="alert">{{ problem() }}</app-notice-generic>
     }
     <button class="button secondary" type="button" (click)="company.set(undefined)">
       Corregir los datos de la empresa

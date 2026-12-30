@@ -7,6 +7,8 @@ import { PurchasesService } from '@core/services/purchases.service';
 import { errorMessage } from '@core/utils/api-error';
 import { InstallmentListComponent } from '@shared/components-bnpl/installment-list/installment-list.component';
 import { PaymentMethodPickerComponent } from '@shared/components-bnpl/payment-method-picker/payment-method-picker.component';
+import { NoticeGenericComponent } from '@shared/components-generic/notice-generic/notice-generic.component';
+import { StateGenericComponent } from '@shared/components-generic/state-generic/state-generic.component';
 import { CreditDetailService } from './credit-detail.service';
 
 interface CreditView {
@@ -45,7 +47,13 @@ function titleOf(credit: Credit): string {
 /** Una compra: el resultado del pago y sus cuotas. */
 @Component({
   selector: 'app-credit-detail',
-  imports: [InstallmentListComponent, MoneyPipe, PaymentMethodPickerComponent],
+  imports: [
+    NoticeGenericComponent,
+    StateGenericComponent,
+    InstallmentListComponent,
+    MoneyPipe,
+    PaymentMethodPickerComponent,
+  ],
   templateUrl: './credit-detail.component.html',
   styleUrl: './credit-detail.component.css',
 })
@@ -101,7 +109,6 @@ export class CreditDetailComponent {
   });
   protected readonly isSending = signal(false);
   protected readonly problem = signal('');
-  protected readonly errorMessage = errorMessage;
 
   private readonly service = inject(CreditDetailService);
   private readonly purchases = inject(PurchasesService);

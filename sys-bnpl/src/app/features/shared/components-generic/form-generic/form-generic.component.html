@@ -1,0 +1,39 @@
+<form [class.wide]="isWide()" (submit)="submit($event)">
+  <ng-content />
+  @for (field of fields(); track field.id) {
+    <label [for]="field.id">{{ field.label }}</label>
+    @if (field.rows) {
+      <textarea
+        #control
+        required
+        [id]="field.id"
+        [rows]="field.rows"
+        [value]="field.value ?? ''"
+        [attr.placeholder]="field.placeholder"
+        [attr.aria-describedby]="field.help && field.id + '-help'"
+      ></textarea>
+    } @else {
+      <input
+        #control
+        required
+        [id]="field.id"
+        [type]="field.type ?? 'text'"
+        [class.code]="field.isCode"
+        [value]="field.value ?? ''"
+        [readonly]="field.isReadonly"
+        [attr.autocomplete]="field.autocomplete"
+        [attr.inputmode]="field.inputmode"
+        [attr.pattern]="field.pattern"
+        [attr.title]="field.title"
+        [attr.placeholder]="field.placeholder"
+        [attr.minlength]="field.minlength"
+        [attr.maxlength]="field.maxlength"
+        [attr.aria-describedby]="field.help && field.id + '-help'"
+      />
+    }
+    @if (field.help) {
+      <p [id]="field.id + '-help'">{{ field.help }}</p>
+    }
+  }
+  <button class="button" [disabled]="isSending()">{{ action() }}</button>
+</form>

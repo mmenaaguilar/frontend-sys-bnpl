@@ -155,6 +155,10 @@ export async function render<T>(
     component: fixture.componentInstance,
     go,
     element,
+    set: async (name: string, value: unknown) => {
+      fixture.componentRef.setInput(name, value);
+      await fixture.whenStable();
+    },
     text: () => (element.textContent ?? '').replace(/\s+/g, ' '),
     click: async (label: string) => {
       const target = [...element.querySelectorAll<HTMLElement>('button, a, label')].find((item) =>

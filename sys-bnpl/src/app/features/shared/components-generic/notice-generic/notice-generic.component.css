@@ -1,0 +1,16 @@
+:host {
+  display: block;
+  padding: 0.875rem 1rem;
+  border-left: 4px solid var(--brand);
+  border-radius: 6px;
+  color: var(--text-color, var(--ink));
+  background: var(--notice-background, var(--surface));
+}
+
+:host(.success) {
+  border-color: var(--success);
+}
+
+:host(.danger) {
+  border-color: var(--danger);
+}

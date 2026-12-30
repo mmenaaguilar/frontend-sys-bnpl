@@ -2,6 +2,7 @@ import { Component, computed, input } from '@angular/core';
 import type { Credit, CreditProfile, ScoreMovement } from '@core/models/credit.model';
 import { MoneyPipe } from '@core/pipes/money.pipe';
 import { PeruDatePipe } from '@core/pipes/peru-date.pipe';
+import { NoticeGenericComponent } from '@shared/components-generic/notice-generic/notice-generic.component';
 import { VISIBLE_MOVEMENTS } from './profile-summary.variable';
 
 const amountOf = (count: number, one: string, many: string) =>
@@ -23,7 +24,7 @@ function describe({ type, installment }: ScoreMovement, purchase: string): strin
 /** Puntos del cliente, su cupo y qué le falta para subir. */
 @Component({
   selector: 'app-profile-summary',
-  imports: [MoneyPipe, PeruDatePipe],
+  imports: [NoticeGenericComponent, MoneyPipe, PeruDatePipe],
   templateUrl: './profile-summary.component.html',
   styleUrl: './profile-summary.component.css',
 })

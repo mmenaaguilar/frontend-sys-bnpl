@@ -1,7 +1,7 @@
 <section class="card" aria-labelledby="profile-title">
   <h2 id="profile-title">Tus puntos: {{ profile().points }}</h2>
   @if (restriction(); as text) {
-    <p class="notice">{{ text }}</p>
+    <app-notice-generic>{{ text }}</app-notice-generic>
   }
   <dl>
     <div>

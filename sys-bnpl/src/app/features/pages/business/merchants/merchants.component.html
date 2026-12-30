@@ -1,8 +1,6 @@
 <h1>Mis tiendas</h1>
-@if (merchants.error(); as error) {
-  <p class="notice danger" role="alert">{{ errorMessage(error) }}</p>
-  <button class="button" type="button" (click)="merchants.reload()">Reintentar</button>
-} @else if (merchants.value(); as list) {
+@if (merchants.hasValue()) {
+  @let list = merchants.value();
   <ul>
     @for (merchant of list; track merchant.id) {
       <li class="card">
@@ -18,5 +16,9 @@
   </ul>
   <a class="button" routerLink="/business/register">Registrar una tienda</a>
 } @else {
-  <p role="status">Cargando tus tiendas…</p>
+  <app-state-generic
+    [error]="merchants.error()"
+    loading="Cargando tus tiendas…"
+    (retry)="merchants.reload()"
+  />
 }

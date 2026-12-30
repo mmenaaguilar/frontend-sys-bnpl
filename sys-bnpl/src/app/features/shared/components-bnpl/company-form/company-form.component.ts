@@ -1,11 +1,14 @@
-import { Component, input, output } from '@angular/core';
+import { Component, computed, input, output } from '@angular/core';
+import type { FormValues } from '@core/models/form-field.model';
 import type { Company } from '@core/models/merchant.model';
+import { FormGenericComponent } from '@shared/components-generic/form-generic/form-generic.component';
+import { companyFields, toCompany } from './company-form.form';
 
 /** Datos de la empresa que vende. */
 @Component({
   selector: 'app-company-form',
+  imports: [FormGenericComponent],
   templateUrl: './company-form.component.html',
-  styleUrl: '../../styles/form.css',
 })
 export class CompanyFormComponent {
   readonly company = input<Company>();
@@ -13,15 +16,9 @@ export class CompanyFormComponent {
   readonly isApproved = input(false);
   readonly isSending = input(false);
   readonly send = output<Company>();
+  protected readonly fields = computed(() => companyFields(this.company(), this.isApproved()));
 
-  protected submit(
-    event: Event,
-    ruc: string,
-    legalName: string,
-    address: string,
-    phone: string,
-  ): void {
-    event.preventDefault();
-    if (!this.isSending()) this.send.emit({ ruc: ruc.trim(), legalName, address, phone });
+  protected submit(values: FormValues): void {
+    this.send.emit(toCompany(values));
   }
 }

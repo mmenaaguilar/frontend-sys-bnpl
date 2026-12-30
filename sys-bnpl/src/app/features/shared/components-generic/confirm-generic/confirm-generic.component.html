@@ -1,0 +1,7 @@
+<app-notice-generic type="danger">{{ warning() }}</app-notice-generic>
+<div>
+  <button class="button" type="button" [disabled]="isSending()" (click)="accepted.emit()">
+    {{ accept() }}
+  </button>
+  <button class="button secondary" type="button" (click)="rejected.emit()">{{ reject() }}</button>
+</div>

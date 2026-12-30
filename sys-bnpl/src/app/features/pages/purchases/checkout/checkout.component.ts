@@ -9,6 +9,8 @@ import { PurchasesService } from '@core/services/purchases.service';
 import { errorMessage } from '@core/utils/api-error';
 import { InstallmentListComponent } from '@shared/components-bnpl/installment-list/installment-list.component';
 import { PaymentMethodPickerComponent } from '@shared/components-bnpl/payment-method-picker/payment-method-picker.component';
+import { NoticeGenericComponent } from '@shared/components-generic/notice-generic/notice-generic.component';
+import { StateGenericComponent } from '@shared/components-generic/state-generic/state-generic.component';
 import { CheckoutService } from './checkout.service';
 import { REJECTIONS } from './checkout.variable';
 
@@ -36,7 +38,13 @@ type CheckoutView =
 /** Página a la que la tienda envía al cliente para comprar en cuotas. */
 @Component({
   selector: 'app-checkout',
-  imports: [InstallmentListComponent, MoneyPipe, PaymentMethodPickerComponent],
+  imports: [
+    NoticeGenericComponent,
+    StateGenericComponent,
+    InstallmentListComponent,
+    MoneyPipe,
+    PaymentMethodPickerComponent,
+  ],
   templateUrl: './checkout.component.html',
   styleUrl: './checkout.component.css',
 })
@@ -54,7 +62,6 @@ export class CheckoutComponent {
   protected readonly accepted = signal(false);
   protected readonly isSending = signal(false);
   protected readonly problem = signal('');
-  protected readonly errorMessage = errorMessage;
 
   private readonly service = inject(CheckoutService);
   private readonly purchases = inject(PurchasesService);

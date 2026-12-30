@@ -3,28 +3,15 @@
   <p>{{ account.name }}, {{ account.email }}</p>
   <h2>{{ action() }}</h2>
   <p>Es opcional: siempre podrás entrar con un código a tu correo.</p>
-  <form (submit)="changePassword($event, password)">
+  <app-form-generic
+    #form
+    [fields]="fields"
+    [action]="action()"
+    isWide
+    [isSending]="isSending()"
+    (send)="changePassword($event['password'], form)"
+  >
     <input type="text" autocomplete="username" [value]="account.email" hidden readonly />
-    <label for="password">Contraseña nueva</label>
-    <input
-      #password
-      id="password"
-      type="password"
-      autocomplete="new-password"
-      minlength="12"
-      maxlength="128"
-      aria-describedby="password-help"
-      required
-    />
-    <p id="password-help">Mínimo 12 caracteres. Una frase es fácil de recordar.</p>
-    <button class="button" [disabled]="isSending()">{{ action() }}</button>
-  </form>
+  </app-form-generic>
 }
-<div aria-live="polite">
-  @if (notice()) {
-    <p class="notice success">{{ notice() }}</p>
-  }
-  @if (problem()) {
-    <p class="notice danger">{{ problem() }}</p>
-  }
-</div>
+<app-feedback-generic [notice]="notice()" [problem]="problem()" />

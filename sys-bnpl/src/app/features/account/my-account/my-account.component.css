@@ -1,0 +1,15 @@
+:host {
+  --text-color: var(--ink-soft);
+  display: grid;
+  gap: 1rem;
+  max-width: 28rem;
+  margin: 0 auto;
+}
+
+p {
+  color: var(--ink-soft);
+}
+
+app-feedback-generic {
+  overflow-wrap: anywhere;
+}

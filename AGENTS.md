@@ -11,7 +11,8 @@ El plan está en `../plan.md`, sección 10. El backend está en `../backend-sys-
 - `sys-bnpl/src/app/features/account`: entrar y cuenta propia.
 - `sys-bnpl/src/app/features/layouts`: marco y cabecera.
 - `sys-bnpl/src/app/features/pages`: las demás pantallas, por área: `purchases`, `business` y `admin`, más las sueltas. Cada área con varias pantallas tiene sus rutas.
-- `sys-bnpl/src/app/features/shared`: lo que usan varias pantallas.
+- `sys-bnpl/src/app/features/shared/components-generic`: piezas sin tema, que no conocen compras ni tiendas: aviso, resultado de una acción, carga o error, confirmación y formulario.
+- `sys-bnpl/src/app/features/shared/components-bnpl`: piezas del negocio que usan varias pantallas.
 - `sys-bnpl/src/environments`: valores que cambian entre desarrollo y producción, como la dirección de la API (`apiUrl`).
 - `zapateria-andina` y `tecno-sur`: tiendas de prueba, mínimas. Cada una tiene sus productos y su `environments/environment.ts` con sus claves, que Git ignora. La aplicación nunca lo importa.
 - `scripts/store`: servidor común de las dos tiendas.
@@ -22,6 +23,7 @@ El plan está en `../plan.md`, sección 10. El backend está en `../backend-sys-
 - `x.component.ts`, `.html`, `.css` y `.spec.ts`: lo que hace, lo que se ve, sus estilos y sus pruebas. Ni html ni estilos dentro del `.ts`.
 - `x.service.ts`: sus peticiones al backend. Lo que piden varias pantallas va en `core/services`.
 - `x.variable.ts`: sus rutas del backend y sus textos por estado.
+- `x.form.ts`: los campos de su formulario, que muestra `app-form-generic`.
 - Un archivo se crea solo si tiene contenido. Una parte propia de una pantalla va en una carpeta dentro de la suya.
 - Se importa con `@core`, `@shared` y `@environments`; dentro de la misma área, con ruta relativa.
 - `core` no usa pantallas, `shared` tampoco, y un área no entra en otra. `test/structure.test.mjs` lo comprueba.

@@ -2,13 +2,15 @@ import { Component, inject, input, resource, signal } from '@angular/core';
 import { MoneyPipe } from '@core/pipes/money.pipe';
 import { ExternalNavigationService } from '@core/services/external-navigation.service';
 import { errorMessage } from '@core/utils/api-error';
+import { NoticeGenericComponent } from '@shared/components-generic/notice-generic/notice-generic.component';
+import { StateGenericComponent } from '@shared/components-generic/state-generic/state-generic.component';
 import { SimulatedGatewayService } from './simulated-gateway.service';
 import { NOTICES } from './simulated-gateway.variable';
 
 /** Hace de página de una pasarela externa. No es parte de sys-bnpl. */
 @Component({
   selector: 'app-simulated-gateway',
-  imports: [MoneyPipe],
+  imports: [NoticeGenericComponent, StateGenericComponent, MoneyPipe],
   templateUrl: './simulated-gateway.component.html',
   styleUrl: './simulated-gateway.component.css',
 })

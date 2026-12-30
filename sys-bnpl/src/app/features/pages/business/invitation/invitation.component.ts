@@ -3,12 +3,14 @@ import { Router } from '@angular/router';
 import { PeruDatePipe } from '@core/pipes/peru-date.pipe';
 import { SessionService } from '@core/services/session.service';
 import { errorMessage } from '@core/utils/api-error';
+import { NoticeGenericComponent } from '@shared/components-generic/notice-generic/notice-generic.component';
+import { StateGenericComponent } from '@shared/components-generic/state-generic/state-generic.component';
 import { InvitationService } from './invitation.service';
 
 /** Invitación para colaborar en una tienda. */
 @Component({
   selector: 'app-invitation',
-  imports: [PeruDatePipe],
+  imports: [NoticeGenericComponent, StateGenericComponent, PeruDatePipe],
   templateUrl: './invitation.component.html',
   styleUrl: './invitation.component.css',
 })

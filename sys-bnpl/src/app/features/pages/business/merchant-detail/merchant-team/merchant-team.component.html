@@ -3,18 +3,9 @@
   Ven ventas y avisos, y cambian el nombre y las direcciones. No pueden cambiar las claves ni los
   datos de la empresa, invitar a otros ni desvincular la tienda.
 </p>
-<div aria-live="polite">
-  @if (notice()) {
-    <p class="notice success">{{ notice() }}</p>
-  }
-  @if (problem()) {
-    <p class="notice danger">{{ problem() }}</p>
-  }
-</div>
-@if (team.error(); as error) {
-  <p class="notice danger" role="alert">{{ errorMessage(error) }}</p>
-  <button class="button" type="button" (click)="team.reload()">Reintentar</button>
-} @else if (team.value(); as data) {
+<app-feedback-generic [notice]="notice()" [problem]="problem()" />
+@if (team.hasValue()) {
+  @let data = team.value();
   <ul>
     @for (person of data.collaborators; track person.accountId) {
       <li>
@@ -56,11 +47,17 @@
       </li>
     }
   </ul>
-  <form (submit)="invite($event, email)">
-    <label for="collaborator">Correo de la persona</label>
-    <input #email id="collaborator" type="email" maxlength="254" required />
-    <button class="button" [disabled]="isSending()">Crear invitación</button>
-  </form>
+  <app-form-generic
+    #form
+    [fields]="invitationFields"
+    action="Crear invitación"
+    [isSending]="isSending()"
+    (send)="invite($event['collaborator'], form)"
+  />
 } @else {
-  <p role="status">Cargando colaboradores…</p>
+  <app-state-generic
+    [error]="team.error()"
+    loading="Cargando colaboradores…"
+    (retry)="team.reload()"
+  />
 }
