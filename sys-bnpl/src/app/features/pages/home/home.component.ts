@@ -1,25 +1,17 @@
 import { Component } from '@angular/core';
-import { FaqComponent } from './faq/faq.component';
-import { ForCustomersComponent } from './for-customers/for-customers.component';
-import { ForStoresComponent } from './for-stores/for-stores.component';
+import { QuestionsGenericComponent } from '@shared/components-generic/questions-generic/questions-generic.component';
 import { HeroComponent } from './hero/hero.component';
-import { IntegrationComponent } from './integration/integration.component';
+import { QUESTIONS } from './home.variable';
+import { HowItWorksComponent } from './how-it-works/how-it-works.component';
 import { PaymentMethodsComponent } from './payment-methods/payment-methods.component';
-import { SalePathComponent } from './sale-path/sale-path.component';
 
-/** Página de inicio: primero invita al cliente y después a las tiendas. */
+/** Página de inicio, para los clientes. */
 @Component({
   selector: 'app-home',
-  imports: [
-    HeroComponent,
-    PaymentMethodsComponent,
-    SalePathComponent,
-    IntegrationComponent,
-    ForCustomersComponent,
-    ForStoresComponent,
-    FaqComponent,
-  ],
+  imports: [QuestionsGenericComponent, HeroComponent, HowItWorksComponent, PaymentMethodsComponent],
   templateUrl: './home.component.html',
-  styleUrl: './home.component.css',
+  host: { class: 'landing' },
 })
-export class HomeComponent {}
+export class HomeComponent {
+  protected readonly questions = QUESTIONS;
+}

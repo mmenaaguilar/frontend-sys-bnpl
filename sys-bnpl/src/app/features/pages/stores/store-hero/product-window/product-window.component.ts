@@ -3,7 +3,7 @@ import type { Money } from '@core/models/money.model';
 import { MoneyPipe } from '@core/pipes/money.pipe';
 import { prefersStillness } from '@core/utils/motion';
 import { RevealDirective } from '@shared/directives/reveal.directive';
-import { EXAMPLE_ORDERS, RULES } from '../../home.variable';
+import { EXAMPLE_ORDERS, COMMISSION_PERCENT } from '../../stores.variable';
 
 /** Panel de una tienda, con datos de ejemplo, en el que entra una venta. */
 @Component({
@@ -27,7 +27,7 @@ export class ProductWindowComponent {
     const sales = this.orders()
       .filter((order) => order.isPaid)
       .reduce((sum, { amount }) => sum + amount.cents, 0);
-    const commission = (sales * RULES.commissionPercent) / 100;
+    const commission = (sales * COMMISSION_PERCENT) / 100;
     const pen = (cents: number): Money => ({ cents, currency: 'PEN' });
     return [
       { label: 'Ventas', amount: pen(sales) },

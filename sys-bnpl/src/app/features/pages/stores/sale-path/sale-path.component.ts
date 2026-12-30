@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { RevealDirective } from '@shared/directives/reveal.directive';
-import { SALE_STEPS } from '../home.variable';
+import { SALE_STEPS } from '../stores.variable';
 
 /** El camino de una venta, del pedido a la entrega. */
 @Component({

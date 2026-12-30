@@ -30,9 +30,15 @@
       <a routerLink="/docs">Documentación</a>
       <button class="link" type="button" (click)="signOut()">Salir</button>
     } @else {
-      <a routerLink="/" fragment="stores">Para tiendas</a>
-      <a routerLink="/" fragment="integration">Integración</a>
-      <a routerLink="/" fragment="pricing">Costos</a>
+      @if (isInStores()) {
+        <a routerLink="/stores" fragment="pricing">Costos</a>
+        <a routerLink="/stores" fragment="integration">Integración</a>
+        <a routerLink="/">Para clientes</a>
+      } @else {
+        <a routerLink="/" fragment="how-it-works">Cómo funciona</a>
+        <a routerLink="/" fragment="questions">Preguntas</a>
+        <a routerLink="/stores">Para tiendas</a>
+      }
       <a routerLink="/docs">Documentación</a>
       <a class="button" routerLink="/login">Entrar</a>
     }

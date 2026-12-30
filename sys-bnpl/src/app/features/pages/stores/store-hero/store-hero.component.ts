@@ -4,11 +4,11 @@ import { RevealDirective } from '@shared/directives/reveal.directive';
 import { PricingComponent } from './pricing/pricing.component';
 import { ProductWindowComponent } from './product-window/product-window.component';
 
-/** La propuesta para las tiendas y su panel recibiendo una venta. */
+/** Portada: la propuesta para las tiendas y su panel recibiendo una venta. */
 @Component({
-  selector: 'app-for-stores',
+  selector: 'app-store-hero',
   imports: [PricingComponent, ProductWindowComponent, RevealDirective, RouterLink],
-  templateUrl: './for-stores.component.html',
-  styleUrl: './for-stores.component.css',
+  templateUrl: './store-hero.component.html',
+  styleUrl: './store-hero.component.css',
 })
-export class ForStoresComponent {}
+export class StoreHeroComponent {}

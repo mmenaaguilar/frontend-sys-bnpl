@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { RevealDirective } from '@shared/directives/reveal.directive';
-import { ORDER_NOTICE, ORDER_REQUEST } from '../home.variable';
+import { ORDER_NOTICE, ORDER_REQUEST } from '../stores.variable';
 
 /** Lo que envía la tienda y lo que recibe, con su formato real. */
 @Component({

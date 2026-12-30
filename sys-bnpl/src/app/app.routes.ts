@@ -22,8 +22,16 @@ export const routes: Routes = [
         path: '',
         pathMatch: 'full',
         title: 'sys-bnpl',
+        data: { isLanding: true },
         loadComponent: () =>
           import('./features/pages/home/home.component').then((file) => file.HomeComponent),
+      },
+      {
+        path: 'stores',
+        title: 'Para tiendas | sys-bnpl',
+        data: { isLanding: true },
+        loadComponent: () =>
+          import('./features/pages/stores/stores.component').then((file) => file.StoresComponent),
       },
       {
         path: 'docs',

@@ -1,3 +1,5 @@
+import { TestBed } from '@angular/core/testing';
+import { Router } from '@angular/router';
 import type { Account } from '@core/models/account.model';
 import { ApiError } from '@core/utils/api-error';
 import { type Api, render } from '../../../testing.spec-helper';
@@ -37,7 +39,24 @@ describe('HeaderComponent', () => {
       link.getAttribute('href'),
     );
 
-    expect(paths).toEqual(['/#stores', '/#integration', '/#pricing', '/docs', '/login']);
+    expect(paths).toEqual(['/#how-it-works', '/#questions', '/stores', '/docs', '/login']);
+  });
+
+  it('en la página de tiendas ofrece volver a la de clientes', async () => {
+    const page = await render(
+      HeaderComponent,
+      {},
+      {
+        getAccount: async () => {
+          throw new ApiError('Sin sesión.', 401);
+        },
+      },
+    );
+    await TestBed.inject(Router).navigateByUrl('/stores#pricing');
+
+    await vi.waitFor(() => expect(page.text()).toContain('Para clientes'));
+    expect(page.text()).toContain('Costos');
+    expect(page.text()).not.toContain('Para tiendas');
   });
 
   it('el botón Menú abre los enlaces y elegir uno los cierra', async () => {

@@ -2,15 +2,6 @@ import type { Money } from '@core/models/money.model';
 
 const soles = (amount: number): Money => ({ cents: amount * 100, currency: 'PEN' });
 
-/** Copia de las reglas del backend, en `src/config/business-rules.ts`. Si cambian allí, cambia esto. */
-export const RULES = {
-  commissionPercent: 8,
-  lateFee: soles(5),
-  maxLateFee: soles(15),
-  firstLimit: soles(300),
-  topLimit: soles(600),
-};
-
 /** Compra de ejemplo y sus cuotas. */
 export const EXAMPLE = {
   total: soles(300),
@@ -19,13 +10,6 @@ export const EXAMPLE = {
     amount: soles(75),
   })),
 };
-
-/** Pedidos inventados para la ventana de la portada. El primero llega mientras se mira. */
-export const EXAMPLE_ORDERS = [
-  { id: 'A-1042', product: 'Zapatillas de montaña', amount: soles(300) },
-  { id: 'A-1041', product: 'Casaca impermeable', amount: soles(240) },
-  { id: 'A-1040', product: 'Mochila de 30 litros', amount: soles(160) },
-];
 
 /** Medios de pago, con el dibujo de su logo en 24 × 24. Fuente: Simple Icons, licencia CC0. */
 export const PAYMENT_METHODS = [
@@ -43,75 +27,45 @@ export const PAYMENT_METHODS = [
   },
 ];
 
-/** Pasos de una venta, en orden. */
-export const SALE_STEPS = [
+/** Pasos de una compra, en orden. */
+export const PURCHASE_STEPS = [
   {
-    title: 'Tu tienda crea el pedido',
-    detail:
-      'Tu servidor nos envía el monto y qué se vende. Te devolvemos a dónde llevar al cliente.',
+    title: 'Elige sys-bnpl al pagar',
+    detail: 'La tienda te trae aquí con tu pedido. Entras con un código que llega a tu correo.',
   },
   {
-    title: 'El cliente paga la primera cuota',
-    detail: 'Ve sus 4 fechas, acepta y paga con el medio que prefiera.',
+    title: 'Revisa tus 4 fechas',
+    detail: 'Antes de aceptar ves cuánto pagas y cuándo.',
   },
   {
-    title: 'Te llega el aviso firmado',
-    detail:
-      'Compruebas la firma y sabes que la compra es real, sin depender de que el cliente vuelva.',
-  },
-  {
-    title: 'Entregas el producto',
-    detail: 'Las otras cuotas las cobramos nosotros. Si el cliente se atrasa, no es tu problema.',
+    title: 'Paga la primera cuota',
+    detail: 'La tienda prepara tu pedido. Las otras tres se pagan cada 15 días, desde Mis compras.',
   },
 ];
 
-export const ORDER_REQUEST = `POST /orders
-x-merchant-key: TU_CLAVE_SECRETA
-content-type: application/json
-
-{
-  "merchantOrderId": "A-1042",
-  "amountCents": 30000,
-  "description": "Zapatillas de montaña",
-  "successUrl": "https://mitienda.pe/pedidos/A-1042",
-  "cancelUrl": "https://mitienda.pe/carrito"
-}`;
-
-export const ORDER_NOTICE = `POST https://mitienda.pe/avisos
-x-sys-bnpl-signature: t=1767225600,v1=5f2b…
-
-{
-  "id": "3f0c…",
-  "type": "order.approved",
-  "orderId": "9b1d…",
-  "merchantOrderId": "A-1042",
-  "createdAt": "2026-01-01T00:00:00.000Z"
-}`;
-
-/** Primero las del cliente y después las de la tienda. */
+/** La mora y el cupo son una copia de `src/config/business-rules.ts` del backend. Si cambian allí, cambia esto. */
 export const QUESTIONS = [
+  {
+    question: '¿Cuánto me cuesta?',
+    answer: 'Lo mismo que el producto. No hay intereses; solo pagas de más si te atrasas.',
+  },
+  {
+    question: '¿Qué pasa si me atraso?',
+    answer:
+      'Se suman S/ 5.00 por cada cuota vencida, con un máximo de S/ 15.00 por compra. También pierdes puntos y no puedes hacer otra compra hasta ponerte al día.',
+  },
+  {
+    question: '¿Hasta cuánto puedo comprar?',
+    answer: 'Empiezas con un cupo de S/ 300.00 y puedes llegar a S/ 600.00 si pagas a tiempo.',
+  },
   {
     question: '¿Qué necesito para comprar?',
     answer: 'Un correo, tu nombre y tu DNI. Entras con un código que enviamos a tu correo.',
   },
   {
-    question: '¿Qué pasa si me atraso?',
-    answer:
-      'Se suma una mora fija por cada cuota vencida, pierdes puntos y no puedes hacer otra compra hasta ponerte al día.',
-  },
-  {
     question: '¿Puedo devolver una compra?',
     answer:
       'Sí, con la tienda. Cuando ella registra la devolución, te regresamos lo que pagaste y anulamos las cuotas que faltan.',
-  },
-  {
-    question: 'Tengo una tienda, ¿cuándo entrego el producto?',
-    answer:
-      'Cuando te llegue el aviso order.approved con una firma correcta. Que el cliente vuelva a tu página no prueba el pago.',
-  },
-  {
-    question: 'Tengo una tienda, ¿qué pasa si mi servidor no responde?',
-    answer: 'Reintentamos el aviso. También puedes ver los que fallaron en tu panel y reenviarlos.',
   },
   {
     question: '¿El dinero es real?',
