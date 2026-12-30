@@ -88,29 +88,30 @@ x-sys-bnpl-signature: t=1767225600,v1=5f2b…
   "createdAt": "2026-01-01T00:00:00.000Z"
 }`;
 
+/** Primero las del cliente y después las de la tienda. */
 export const QUESTIONS = [
   {
-    question: '¿Cuándo entrego el producto?',
+    question: '¿Qué necesito para comprar?',
+    answer: 'Un correo, tu nombre y tu DNI. Entras con un código que enviamos a tu correo.',
+  },
+  {
+    question: '¿Qué pasa si me atraso?',
+    answer:
+      'Se suma una mora fija por cada cuota vencida, pierdes puntos y no puedes hacer otra compra hasta ponerte al día.',
+  },
+  {
+    question: '¿Puedo devolver una compra?',
+    answer:
+      'Sí, con la tienda. Cuando ella registra la devolución, te regresamos lo que pagaste y anulamos las cuotas que faltan.',
+  },
+  {
+    question: 'Tengo una tienda, ¿cuándo entrego el producto?',
     answer:
       'Cuando te llegue el aviso order.approved con una firma correcta. Que el cliente vuelva a tu página no prueba el pago.',
   },
   {
-    question: '¿Qué pasa si mi servidor no responde?',
+    question: 'Tengo una tienda, ¿qué pasa si mi servidor no responde?',
     answer: 'Reintentamos el aviso. También puedes ver los que fallaron en tu panel y reenviarlos.',
-  },
-  {
-    question: '¿Cómo devuelvo una venta?',
-    answer:
-      'Tu tienda registra la devolución completa. Le regresamos al cliente lo que pagó, anulamos sus cuotas y te devolvemos la comisión.',
-  },
-  {
-    question: '¿Qué pasa si el cliente se atrasa?',
-    answer:
-      'Se le suma una mora fija por cuota, pierde puntos y no puede hacer otra compra hasta ponerse al día. Tu venta no cambia.',
-  },
-  {
-    question: '¿Qué necesita el cliente para comprar?',
-    answer: 'Un correo, su nombre y su DNI. Entra con un código que enviamos a su correo.',
   },
   {
     question: '¿El dinero es real?',

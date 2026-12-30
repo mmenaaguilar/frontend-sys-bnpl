@@ -30,7 +30,7 @@ describe('AppComponent', () => {
 
   it('muestra el inicio y explica cuando una página no existe', async () => {
     const element = await open('/');
-    expect(element.textContent).toContain('Vende en cuotas');
+    expect(element.textContent).toContain('Paga en 4 cuotas');
 
     await TestBed.inject(Router).navigateByUrl('/no-existe');
     await vi.waitFor(() => expect(element.textContent).toContain('No encontramos'));

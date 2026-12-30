@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
 import { MoneyPipe } from '@core/pipes/money.pipe';
 import { RevealDirective } from '@shared/directives/reveal.directive';
-import { EXAMPLE, RULES } from '../home.variable';
+import { RULES } from '../home.variable';
 
-/** Lo que gana el cliente al pagar en cuotas. */
+/** Lo que le cuesta al cliente y hasta dónde llega su cupo. */
 @Component({
   selector: 'app-for-customers',
   imports: [MoneyPipe, RevealDirective],
@@ -11,6 +11,5 @@ import { EXAMPLE, RULES } from '../home.variable';
   styleUrl: './for-customers.component.css',
 })
 export class ForCustomersComponent {
-  protected readonly example = EXAMPLE;
   protected readonly rules = RULES;
 }

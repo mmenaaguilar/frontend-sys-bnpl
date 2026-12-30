@@ -7,6 +7,6 @@ describe('PaymentMethodsComponent', () => {
 
     expect(page.element.querySelectorAll('li')).toHaveLength(3);
     expect(page.element.querySelectorAll('li path[d]')).toHaveLength(3);
-    expect(page.text()).toContain('pueden pagar con estos medios');
+    expect(page.text()).toContain('Puedes pagar con estos medios');
   });
 });
