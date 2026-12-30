@@ -1,0 +1,45 @@
+:host {
+  display: grid;
+  gap: 0.75rem;
+  padding: clamp(1.25rem, 4vw, 2.25rem);
+  border-radius: 28px;
+  background: var(--surface);
+  box-shadow: 0 2.5rem 5rem -2.5rem rgb(0 0 0 / 45%);
+}
+
+p {
+  color: var(--ink-soft);
+}
+
+strong {
+  color: var(--ink);
+}
+
+.net {
+  font-size: clamp(3rem, 2rem + 4vw, 4.75rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  color: var(--success);
+}
+
+.split {
+  display: flex;
+  gap: 4px;
+  height: 0.875rem;
+}
+
+.split span {
+  flex-basis: 0;
+  border-radius: 4px;
+  background: var(--accent);
+}
+
+.split span:last-child {
+  background: var(--success);
+}
+
+.note {
+  font-size: 0.875rem;
+}

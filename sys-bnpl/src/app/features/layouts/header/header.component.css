@@ -8,50 +8,103 @@
   backdrop-filter: blur(12px);
 }
 
-header,
-nav {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 1.5rem;
+:host(.on-field) {
+  border-color: transparent;
+  background: linear-gradient(
+      90deg,
+      var(--column-1) 25%,
+      var(--column-2) 25% 50%,
+      var(--column-3) 50% 75%,
+      var(--column-4) 75%
+    )
+    var(--field);
 }
 
 header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
   max-width: var(--page-wide);
   margin: 0 auto;
   padding: 0.75rem 1rem;
 }
 
 .brand {
-  margin-right: auto;
   display: flex;
   align-items: center;
   gap: 0.625rem;
+  margin-right: auto;
   font-size: 1.125rem;
   font-weight: 700;
   color: var(--ink);
   text-decoration: none;
 }
 
-nav,
+.switch {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-right: auto;
+  padding: 0.25rem;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+}
+
+.switch a {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 2.5rem;
+  padding-inline: 1.375rem;
+  border-radius: 99px;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.switch a[aria-current] {
+  color: var(--on-action);
+}
+
+.pill {
+  position: absolute;
+  inset: 0.25rem 50% 0.25rem 0.25rem;
+  border-radius: 99px;
+  background: var(--action);
+}
+
+.pill.right {
+  inset: 0.25rem 0.25rem 0.25rem 50%;
+}
+
+.button {
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+}
+
+.menu,
 p {
   font-size: 0.9375rem;
   color: var(--ink-soft);
 }
 
-nav a:not(.button) {
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  margin-right: 0.5rem;
+}
+
+.menu a {
   color: var(--ink);
   text-decoration: none;
 }
 
-nav a:not(.button):hover {
+.menu a:hover {
   color: var(--brand);
   text-decoration: underline;
-}
-
-.button {
-  min-height: 2.5rem;
-  padding: 0 1.25rem;
 }
 
 .toggle {
@@ -77,31 +130,35 @@ nav a:not(.button):hover {
   cursor: pointer;
 }
 
-@media (max-width: 60rem) {
+@media (max-width: 70rem) {
   .toggle {
     display: block;
   }
 
-  nav {
+  .menu {
     display: none;
-    order: 1;
+    order: 2;
     width: 100%;
+    margin: 0;
     padding-bottom: 0.5rem;
     font-size: 1rem;
   }
 
-  nav.open {
+  .menu.open {
     display: grid;
     gap: 0;
   }
 
-  nav > * {
+  .menu > * {
     display: flex;
     align-items: center;
     min-height: 2.75rem;
   }
+}
 
-  nav .button {
-    margin-top: 0.5rem;
+@media (max-width: 36rem) {
+  .switch {
+    order: 1;
+    width: 100%;
   }
 }

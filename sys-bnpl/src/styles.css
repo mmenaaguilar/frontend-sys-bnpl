@@ -1,3 +1,10 @@
+@font-face {
+  font-family: Gabarito;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url('/fonts/gabarito.woff2') format('woff2');
+}
+
 :root {
   --ink: #17213b;
   --ink-soft: #566079;
@@ -93,6 +100,99 @@ a {
   margin-inline: calc(50% - 50cqw);
 }
 
+.landing :is(h1, h2, h3),
+.figure {
+  font-family: Gabarito, system-ui, sans-serif;
+}
+
+[data-world] {
+  --column-1: var(--field);
+  --column-2: color-mix(in srgb, var(--field) 82%, var(--field-shade));
+  --column-3: color-mix(in srgb, var(--field) 64%, var(--field-shade));
+  --column-4: color-mix(in srgb, var(--field) 46%, var(--field-shade));
+  color: var(--ink);
+  background: var(--background);
+}
+
+[data-world='client'] {
+  --background: #f0f7f3;
+  --line: #cfe0d7;
+  --field: #5be0a5;
+  --field-shade: #8df0c4;
+  --field-ink: #06291c;
+  --field-soft: #0c4430;
+  --field-action: #06291c;
+  --on-field-action: #ffffff;
+  --accent: #0b7a51;
+}
+
+[data-world='stores'] {
+  --field: #2f4bd8;
+  --field-shade: #1f34a6;
+  --field-ink: #ffffff;
+  --field-soft: #d9e0ff;
+  --field-action: #ffffff;
+  --on-field-action: #1b2f9c;
+  --accent: var(--brand);
+}
+
+[data-theme='dark'] [data-world='client'] {
+  --background: #07120d;
+  --surface: #11231b;
+  --line: #28463a;
+  --field: #0d4632;
+  --field-shade: #072519;
+  --field-ink: #eafff5;
+  --field-soft: #a9dcc5;
+  --field-action: #5be0a5;
+  --on-field-action: #06291c;
+  --accent: #5be0a5;
+}
+
+[data-theme='dark'] [data-world='stores'] {
+  --field: #22349f;
+  --field-shade: #0f1850;
+  --field-soft: #c5ceff;
+}
+
+.on-field {
+  --ink: var(--field-ink);
+  --ink-soft: var(--field-soft);
+  --line: color-mix(in srgb, var(--field-ink) 28%, transparent);
+  --brand: var(--field-ink);
+  --brand-dark: var(--field-ink);
+  --action: var(--field-action);
+  --action-hover: color-mix(in srgb, var(--field-action) 86%, var(--field));
+  --on-action: var(--on-field-action);
+  color: var(--ink);
+}
+
+.columns {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: var(--field-shade);
+}
+
+.columns span {
+  background: var(--column-1);
+  transform-origin: bottom;
+}
+
+.columns span:nth-child(2) {
+  background: var(--column-2);
+}
+
+.columns span:nth-child(3) {
+  background: var(--column-3);
+}
+
+.columns span:nth-child(4) {
+  background: var(--column-4);
+}
+
 .section-title {
   font-size: clamp(1.75rem, 1.2rem + 2.2vw, 3rem);
   line-height: 1.15;
@@ -125,6 +225,34 @@ a {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .columns span {
+    animation: grow 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+
+  .columns span:nth-child(2) {
+    animation-delay: 0.07s;
+  }
+
+  .columns span:nth-child(3) {
+    animation-delay: 0.14s;
+  }
+
+  .columns span:nth-child(4) {
+    animation-delay: 0.21s;
+  }
+
+  [data-sweep]::view-transition-old(root) {
+    animation: none;
+  }
+
+  [data-sweep]::view-transition-new(root) {
+    animation: sweep-left 0.6s cubic-bezier(0.65, 0, 0.2, 1);
+  }
+
+  [data-sweep='right']::view-transition-new(root) {
+    animation-name: sweep-right;
+  }
+
   .button {
     transition:
       background-color 0.15s,
@@ -199,4 +327,22 @@ dd {
   margin: 0;
   font-weight: 600;
   text-align: right;
+}
+
+@keyframes grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes sweep-left {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+}
+
+@keyframes sweep-right {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
 }

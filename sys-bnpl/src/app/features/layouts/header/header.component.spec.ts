@@ -25,7 +25,7 @@ describe('HeaderComponent', () => {
     expect(page.text()).not.toContain('Gestión');
   });
 
-  it('sin sesión ofrece entrar y la documentación', async () => {
+  it('sin sesión solo ofrece cambiar de página e ingresar', async () => {
     const page = await render(
       HeaderComponent,
       {},
@@ -35,14 +35,14 @@ describe('HeaderComponent', () => {
         },
       },
     );
-    const paths = [...page.element.querySelectorAll('nav a')].map((link) =>
+    const paths = [...page.element.querySelectorAll('a:not(.brand)')].map((link) =>
       link.getAttribute('href'),
     );
 
-    expect(paths).toEqual(['/#how-it-works', '/#questions', '/stores', '/docs', '/login']);
+    expect(paths).toEqual(['/', '/stores', '/login']);
   });
 
-  it('en la página de tiendas ofrece volver a la de clientes', async () => {
+  it('marca la página que se está viendo', async () => {
     const page = await render(
       HeaderComponent,
       {},
@@ -52,20 +52,20 @@ describe('HeaderComponent', () => {
         },
       },
     );
-    await TestBed.inject(Router).navigateByUrl('/stores#pricing');
+    await TestBed.inject(Router).navigateByUrl('/stores');
 
-    await vi.waitFor(() => expect(page.text()).toContain('Para clientes'));
-    expect(page.text()).toContain('Costos');
-    expect(page.text()).not.toContain('Para tiendas');
+    await vi.waitFor(() =>
+      expect(page.element.querySelector('[aria-current]')?.textContent).toBe('Tiendas'),
+    );
   });
 
   it('el botón Menú abre los enlaces y elegir uno los cierra', async () => {
     const page = await open('customer');
+    await vi.waitFor(() => page.click('Menú'));
     const toggle = page.element.querySelector('.toggle');
-    await page.click('Menú');
     expect(toggle?.getAttribute('aria-expanded')).toBe('true');
 
-    await page.click('Documentación');
+    await page.click('Mis compras');
     expect(toggle?.getAttribute('aria-expanded')).toBe('false');
   });
 
@@ -76,7 +76,7 @@ describe('HeaderComponent', () => {
     await page.click('Salir');
 
     expect(signOut).toHaveBeenCalled();
-    await vi.waitFor(() => expect(page.text()).toContain('Entrar'));
+    await vi.waitFor(() => expect(page.text()).toContain('Ingresar'));
   });
 
   it('si no se pudo salir, lo dice y conserva la sesión', async () => {

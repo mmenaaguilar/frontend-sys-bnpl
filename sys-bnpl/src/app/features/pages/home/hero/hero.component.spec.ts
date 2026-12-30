@@ -1,7 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { SessionService } from '@core/services/session.service';
 import { render } from '../../../../testing.spec-helper';
-import { EXAMPLE } from '../home.variable';
 import { HeroComponent } from './hero.component';
 
 describe('HeroComponent', () => {
@@ -25,11 +24,5 @@ describe('HeroComponent', () => {
 
     await vi.waitFor(() => expect(page.text()).toContain('Ver mis compras'));
     expect(page.element.querySelector('a')?.pathname).toBe('/credits');
-  });
-
-  it('reparte la compra de ejemplo en cuotas que suman su total', () => {
-    const { total, installments } = EXAMPLE;
-
-    expect(installments.reduce((sum, { amount }) => sum + amount.cents, 0)).toBe(total.cents);
   });
 });

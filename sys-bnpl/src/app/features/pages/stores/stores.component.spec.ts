@@ -2,11 +2,11 @@ import { render } from '../../../testing.spec-helper';
 import { StoresComponent } from './stores.component';
 
 describe('StoresComponent', () => {
-  it('tiene las secciones a las que llevan los enlaces de la cabecera', async () => {
+  it('explica cuánto recibe la tienda y cómo conectarse', async () => {
     const page = await render(StoresComponent, {}, {});
 
     expect(page.text()).toContain('Cobra completo');
-    expect(page.element.querySelector('#integration')?.textContent).toContain('Copiar');
-    expect(page.element.querySelector('#pricing')?.textContent).toContain('S/ 276.00');
+    expect(page.element.querySelector('app-integration')?.textContent).toContain('Copiar');
+    expect(page.text()).toContain('S/ 276.00');
   });
 });

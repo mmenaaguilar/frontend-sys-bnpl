@@ -36,7 +36,7 @@ li:not(:last-child)::after {
 }
 
 li:not(:last-child)::after {
-  background: var(--brand);
+  background: var(--accent);
   transform-origin: left top;
 }
 
@@ -46,10 +46,10 @@ li:not(:last-child)::after {
   width: 3rem;
   height: 3rem;
   margin-bottom: 0.75rem;
-  border: 2px solid var(--brand);
+  border: 2px solid var(--accent);
   border-radius: 50%;
   font-weight: 700;
-  color: var(--brand);
+  color: var(--accent);
 }
 
 li:last-child .node {

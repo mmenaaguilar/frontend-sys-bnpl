@@ -6,8 +6,8 @@ describe('HomeComponent', () => {
     const page = await render(HomeComponent, {}, {});
 
     expect(page.text()).toContain('Paga en 4 cuotas');
-    expect(page.element.querySelector('#how-it-works')?.textContent).toContain('Cómo funciona');
-    expect(page.element.querySelector('#questions')?.textContent).toContain('S/ 5.00');
+    expect(page.element.querySelector('app-how-it-works')?.textContent).toContain('Cómo funciona');
+    expect(page.element.querySelector('app-questions-generic')?.textContent).toContain('S/ 5.00');
     expect(page.text()).not.toContain('Cobra completo');
   });
 });

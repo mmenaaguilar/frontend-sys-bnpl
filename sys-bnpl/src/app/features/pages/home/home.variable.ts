@@ -1,15 +1,8 @@
-import type { Money } from '@core/models/money.model';
+/** Precios del simulador, en soles. El mayor es el cupo de un cliente nuevo en el backend. */
+export const PRICE = { min: 40, max: 300, step: 10, initial: 240 };
 
-const soles = (amount: number): Money => ({ cents: amount * 100, currency: 'PEN' });
-
-/** Compra de ejemplo y sus cuotas. */
-export const EXAMPLE = {
-  total: soles(300),
-  installments: ['Hoy', '15 días', '30 días', '45 días'].map((when) => ({
-    when,
-    amount: soles(75),
-  })),
-};
+/** Días desde la compra en que vence cada cuota. Copia de las reglas del backend. */
+export const INSTALLMENT_DAYS = [0, 15, 30, 45];
 
 /** Medios de pago, con el dibujo de su logo en 24 × 24. Fuente: Simple Icons, licencia CC0. */
 export const PAYMENT_METHODS = [

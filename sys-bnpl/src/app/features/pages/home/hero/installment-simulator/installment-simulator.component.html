@@ -1,0 +1,19 @@
+<p class="question">¿Cuánto cuesta lo que quieres?</p>
+<p class="price figure">{{ total() | money }}</p>
+<app-range-generic
+  label="Precio de lo que quieres comprar"
+  [valueText]="total() | money"
+  [min]="limits.min"
+  [max]="limits.max"
+  [step]="limits.step"
+  [(value)]="price"
+/>
+<ol>
+  @for (date of dates; track date) {
+    <li [style.--step]="$index">
+      <span class="slot"><span class="bar" [style.height.%]="height()"></span></span>
+      <strong class="figure">{{ installment() | money }}</strong>
+      <span>{{ date }}</span>
+    </li>
+  }
+</ol>

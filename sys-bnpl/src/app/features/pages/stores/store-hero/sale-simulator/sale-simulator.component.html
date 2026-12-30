@@ -1,0 +1,20 @@
+<p>
+  De una venta de <strong>{{ sale() | money }}</strong> recibes
+</p>
+<p class="net figure">{{ net() | money }}</p>
+<app-range-generic
+  label="Monto de la venta"
+  [valueText]="sale() | money"
+  [min]="limits.min"
+  [max]="limits.max"
+  [step]="limits.step"
+  [(value)]="amount"
+/>
+<div class="split" aria-hidden="true">
+  <span [style.flex-grow]="commission().cents"></span>
+  <span [style.flex-grow]="net().cents"></span>
+</div>
+<p class="note">
+  Pagas solo cuando vendes: sin costo por registrarte ni mensualidad. Ejemplo con la comisión
+  actual, que puede cambiar.
+</p>

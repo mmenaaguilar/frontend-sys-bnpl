@@ -5,8 +5,8 @@ const soles = (amount: number): Money => ({ cents: amount * 100, currency: 'PEN'
 /** Copia de las reglas del backend, en `src/config/business-rules.ts`. Si cambian allí, cambia esto. */
 export const COMMISSION_PERCENT = 8;
 
-/** Venta con la que se explica la comisión. */
-export const EXAMPLE_SALE = soles(300);
+/** Montos del simulador, en soles. */
+export const SALE = { min: 50, max: 600, step: 10, initial: 300 };
 
 /** Pedidos inventados para la ventana de la portada. El primero llega mientras se mira. */
 export const EXAMPLE_ORDERS = [

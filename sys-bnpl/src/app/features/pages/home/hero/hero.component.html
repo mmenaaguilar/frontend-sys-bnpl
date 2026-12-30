@@ -1,31 +1,19 @@
+<div class="columns" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
 <div class="page-width">
-  <div class="pitch">
-    <h1>Compra hoy. <em>Paga en 4 cuotas.</em></h1>
-    <p class="lead">
+  <div class="pitch on-field">
+    <h1>
+      <span>Compra hoy.</span>&ngsp;
+      <span>Paga en 4 cuotas.</span>
+    </h1>
+    <p>
       Sin tarjeta de crédito y sin intereses. Elige sys-bnpl al pagar en una tienda afiliada y
       llévate tu compra con la primera cuota.
     </p>
-    <div class="actions">
-      @if (session.customer()) {
-        <a class="button" routerLink="/credits">Ver mis compras</a>
-      } @else {
-        <a class="button" routerLink="/login">Crear mi cuenta</a>
-      }
-      <a class="button secondary" routerLink="/stores">Tengo una tienda</a>
-    </div>
+    @if (session.customer()) {
+      <a class="button" routerLink="/credits">Ver mis compras</a>
+    } @else {
+      <a class="button" routerLink="/login">Crear mi cuenta</a>
+    }
   </div>
-  <figure appReveal>
-    <figcaption>
-      Una compra de <strong>{{ example.total | money }}</strong>
-    </figcaption>
-    <ol>
-      @for (item of example.installments; track item.when) {
-        <li [style.--step]="$index">
-          <span class="bar"></span>
-          <strong>{{ item.amount | money }}</strong>
-          <span>{{ item.when }}</span>
-        </li>
-      }
-    </ol>
-  </figure>
+  <app-installment-simulator />
 </div>

@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { landingWorld } from '@core/utils/landing-world';
 import { FooterComponent } from '../footer/footer.component';
 import { HeaderComponent } from '../header/header.component';
 
@@ -9,5 +10,8 @@ import { HeaderComponent } from '../header/header.component';
   imports: [FooterComponent, HeaderComponent, RouterOutlet],
   templateUrl: './shell.component.html',
   styleUrl: './shell.component.css',
+  host: { '[attr.data-world]': 'world()' },
 })
-export class ShellComponent {}
+export class ShellComponent {
+  protected readonly world = landingWorld();
+}
