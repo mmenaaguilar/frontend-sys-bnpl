@@ -1,6 +1,6 @@
 <div class="page-width">
-  <h2 class="section-title">Preguntas frecuentes</h2>
-  <div>
+  <h2 class="section-title" appReveal>Preguntas frecuentes</h2>
+  <div appReveal>
     @for (item of questions; track item.question) {
       <details>
         <summary>{{ item.question }}</summary>

@@ -1,0 +1,30 @@
+<div class="page-width">
+  <figure appReveal>
+    <figcaption>
+      Tu cliente compra por <strong>{{ example.total | money }}</strong>
+    </figcaption>
+    <ol>
+      @for (item of example.installments; track item.when) {
+        <li [style.--step]="$index">
+          <span class="bar"></span>
+          <strong>{{ item.amount | money }}</strong>
+          <span>{{ item.when }}</span>
+        </li>
+      }
+    </ol>
+  </figure>
+  <div appReveal>
+    <h2 class="section-title">Para tu cliente, sin letra chica</h2>
+    <ul>
+      <li>Paga lo mismo que cuesta el producto: sin intereses.</li>
+      <li>
+        Si se atrasa, son {{ rules.lateFee | money }} por cuota y nunca más de
+        {{ rules.maxLateFee | money }} por compra.
+      </li>
+      <li>
+        Empieza con un cupo de {{ rules.firstLimit | money }} y puede llegar a
+        {{ rules.topLimit | money }} si paga a tiempo.
+      </li>
+    </ul>
+  </div>
+</div>

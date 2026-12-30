@@ -1,0 +1,23 @@
+<div class="page-width">
+  <div class="intro" appReveal>
+    <h2 class="section-title">Una petición para vender. Un aviso para entregar.</h2>
+    <p>
+      Funciona con cualquier lenguaje que pueda enviar y recibir HTTP. La clave se queda en tu
+      servidor.
+    </p>
+  </div>
+  <div class="codes">
+    <section appReveal>
+      <header>
+        <h3>Tu servidor envía</h3>
+        <span role="status">{{ result() }}</span>
+        <button type="button" aria-label="Copiar la petición" (click)="copy()">Copiar</button>
+      </header>
+      <pre tabindex="0"><code>{{ request }}</code></pre>
+    </section>
+    <section class="received" appReveal>
+      <header><h3>Tu servidor recibe</h3></header>
+      <pre tabindex="0"><code>{{ notice }}</code></pre>
+    </section>
+  </div>
+</div>

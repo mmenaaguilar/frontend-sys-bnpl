@@ -1,15 +1,15 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { MoneyPipe } from '@core/pipes/money.pipe';
-import { EXAMPLE } from '../home.variable';
+import { RULES } from '../home.variable';
+import { ProductWindowComponent } from './product-window/product-window.component';
 
-/** Portada: la propuesta y una compra de ejemplo en sus cuatro cuotas. */
+/** Portada: la propuesta para las tiendas y su panel recibiendo una venta. */
 @Component({
   selector: 'app-hero',
-  imports: [MoneyPipe, RouterLink],
+  imports: [ProductWindowComponent, RouterLink],
   templateUrl: './hero.component.html',
   styleUrl: './hero.component.css',
 })
 export class HeroComponent {
-  protected readonly example = EXAMPLE;
+  protected readonly rules = RULES;
 }

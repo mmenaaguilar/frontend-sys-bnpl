@@ -9,7 +9,7 @@ footer {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem 2rem;
-  max-width: var(--page);
+  max-width: var(--page-wide);
   margin: 0 auto;
   padding: 1.5rem 1rem;
   font-size: 0.9375rem;

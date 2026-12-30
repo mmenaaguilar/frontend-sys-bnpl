@@ -1,0 +1,69 @@
+:host {
+  display: block;
+  padding-block: var(--section);
+  border-top: 1px solid var(--line);
+}
+
+.page-width {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  align-items: center;
+  gap: 2.5rem clamp(2rem, 6vw, 6rem);
+}
+
+p {
+  max-width: 45ch;
+  margin-top: 1rem;
+  font-size: 1.125rem;
+  color: var(--ink-soft);
+}
+
+.rate {
+  margin: 0;
+}
+
+.rate strong {
+  font-size: clamp(4rem, 3rem + 5vw, 7rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 8fr 92fr;
+  gap: 4px;
+  height: 0.875rem;
+  margin-block: 1.5rem;
+}
+
+.split span {
+  border-radius: 4px;
+  background: var(--brand);
+  transform-origin: left;
+}
+
+.split span:last-child {
+  background: var(--success);
+}
+
+dl {
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.net dt,
+.net dd {
+  font-weight: 700;
+  color: var(--success);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .split span {
+    transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.4s;
+  }
+
+  .price:not(.revealed) .split span {
+    transform: scaleX(0);
+  }
+}

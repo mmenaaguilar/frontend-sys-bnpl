@@ -1,0 +1,33 @@
+<div class="page-width">
+  <h2 class="section-title" appReveal>Tu tienda, bajo control</h2>
+  <div class="blocks">
+    <section class="sales" appReveal>
+      <h3>Cada venta, con su comisión</h3>
+      <p>Cuánto vendiste, cuánto se descontó y cuánto recibiste, pedido por pedido.</p>
+      <ul aria-label="Pedidos de ejemplo">
+        @for (order of orders; track order.id) {
+          <li>
+            <span>{{ order.product }}</span>
+            <strong>{{ order.amount | money }}</strong>
+          </li>
+        }
+      </ul>
+    </section>
+    <section appReveal>
+      <h3>Avisos que no se pierden</h3>
+      <p>Si tu servidor estaba caído, los reintentamos. También puedes reenviarlos tú.</p>
+    </section>
+    <section appReveal>
+      <h3>Claves que cambias cuando quieras</h3>
+      <p>De la clave guardada solo ves el final.</p>
+      <code>•••• •••• wxyz</code>
+    </section>
+    <section class="team" appReveal>
+      <h3>Tu equipo, sin compartir contraseñas</h3>
+      <p>
+        Invita por correo hasta {{ rules.maxCollaborators }} colaboradores. Ven las ventas y
+        configuran la tienda, pero solo el dueño cambia las claves o la desvincula.
+      </p>
+    </section>
+  </div>
+</div>

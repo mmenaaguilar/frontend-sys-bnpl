@@ -1,0 +1,95 @@
+:host {
+  display: block;
+  padding-block: var(--section);
+  background: var(--stage);
+  color: var(--on-stage);
+}
+
+.page-width {
+  display: grid;
+  gap: 3rem;
+}
+
+.intro {
+  display: grid;
+  gap: 1rem;
+}
+
+.section-title {
+  max-width: 22ch;
+}
+
+p {
+  max-width: 55ch;
+  color: var(--on-stage-soft);
+}
+
+.codes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  gap: 1.25rem;
+}
+
+section {
+  min-width: 0;
+  border: 1px solid var(--stage-line);
+  border-radius: 16px;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  min-height: 3.75rem;
+  padding: 0.5rem 1.25rem;
+  border-bottom: 1px solid var(--stage-line);
+}
+
+h3 {
+  margin: 0 auto 0 0;
+  font-size: 1rem;
+}
+
+[role='status'] {
+  font-size: 0.875rem;
+  color: var(--on-stage-soft);
+}
+
+button {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid var(--stage-line);
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--on-stage);
+  background: none;
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--on-stage-soft);
+}
+
+:focus-visible {
+  outline-color: var(--paid);
+}
+
+pre {
+  margin: 0;
+  padding: 1.25rem;
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: var(--on-stage-soft);
+}
+
+.received {
+  --reveal-delay: 0.25s;
+  border-color: var(--paid);
+}
+
+.received h3 {
+  color: var(--paid);
+}

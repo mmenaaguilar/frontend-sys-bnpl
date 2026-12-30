@@ -37,7 +37,7 @@ describe('HeaderComponent', () => {
       link.getAttribute('href'),
     );
 
-    expect(paths).toEqual(['/#how-it-works', '/#stores', '/docs', '/login']);
+    expect(paths).toEqual(['/#how-it-works', '/#integration', '/#pricing', '/docs', '/login']);
   });
 
   it('el botón Menú abre los enlaces y elegir uno los cierra', async () => {

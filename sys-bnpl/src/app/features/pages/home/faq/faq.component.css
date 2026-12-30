@@ -1,6 +1,7 @@
 :host {
   display: block;
   padding-block: var(--section);
+  border-top: 1px solid var(--line);
 }
 
 .page-width {

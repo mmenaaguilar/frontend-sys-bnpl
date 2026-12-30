@@ -1,14 +1,12 @@
 import { render } from '../../../../testing.spec-helper';
-import { EXAMPLE } from '../home.variable';
 import { HeroComponent } from './hero.component';
 
 describe('HeroComponent', () => {
-  it('reparte la compra de ejemplo en cuotas que suman su total', async () => {
+  it('propone vender en cuotas y lleva a registrar la tienda', async () => {
     const page = await render(HeroComponent, {}, {});
 
-    const { total, installments } = EXAMPLE;
-    expect(installments.reduce((sum, { amount }) => sum + amount.cents, 0)).toBe(total.cents);
-    expect(page.element.querySelectorAll('li')).toHaveLength(4);
-    expect(page.text()).toContain('S/ 300.00');
+    expect(page.text()).toContain('Vende en cuotas. Cobra completo.');
+    expect(page.text()).toContain('8 % de comisión');
+    expect(page.element.querySelector('a')?.pathname).toBe('/business/register');
   });
 });

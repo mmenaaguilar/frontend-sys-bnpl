@@ -1,0 +1,12 @@
+<div class="page-width">
+  <h2 class="section-title" appReveal>Así viaja una venta</h2>
+  <ol appReveal>
+    @for (step of steps; track step.title) {
+      <li [style.--step]="$index">
+        <span class="node">{{ $index + 1 }}</span>
+        <strong>{{ step.title }}</strong>
+        <p>{{ step.detail }}</p>
+      </li>
+    }
+  </ol>
+</div>
