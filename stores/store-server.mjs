@@ -67,6 +67,7 @@ export function createStoreServer(store) {
       return reply(401);
     }
     const { type, merchantOrderId } = JSON.parse(body);
+    if (type === 'test') return reply(204);
     const order = orders.get(merchantOrderId);
     if (!order) return reply(404);
     if (order.status === 'pending') {

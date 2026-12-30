@@ -99,6 +99,13 @@ test('un aviso repetido o contrario no cambia un pedido terminado', async () => 
   assert.match(await readOrder(), /Pedido anulado/);
 });
 
+test('acepta el aviso de prueba, que no trae pedido', async () => {
+  await buy();
+  assert.equal((await notify('test')).status, 204);
+  assert.equal((await notify('test', sign('otro'))).status, 401);
+  assert.match(await readOrder(), /Esperando la confirmación/);
+});
+
 test('explica si sys-bnpl no responde o el producto no existe', async (context) => {
   context.mock.method(console, 'error', () => {});
   assert.equal((await buy('otro')).status, 404);

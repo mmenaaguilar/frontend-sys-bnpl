@@ -27,7 +27,8 @@ import { environment } from '../../environments/environment';
       </li>
       <li>
         Responde con un código 2xx antes de 5 segundos. Si no, lo reintentamos: ignora los avisos
-        con un <code>id</code> que ya recibiste.
+        con un <code>id</code> que ya recibiste. El aviso de prueba es de tipo <code>test</code> y
+        no trae pedido.
       </li>
     </ol>
   `,
