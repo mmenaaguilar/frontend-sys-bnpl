@@ -5,17 +5,17 @@ import {
   type ElementRef,
   inject,
   input,
-  isDevMode,
   type OnInit,
   signal,
   viewChild,
 } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
+import { environment } from '../../environments/environment';
 import { errorMessage } from '../core/api/api-error';
 import { BnplApi } from '../core/api/bnpl-api';
 import { Session } from '../core/session/session';
 
-type Step = 'loading' | 'email' | 'code' | 'password' | 'profile' | 'admin';
+type Step = 'loading' | 'email' | 'code' | 'password' | 'profile';
 
 const GOOGLE_PROBLEMS: Record<string, string> = {
   failed: 'No pudimos entrar con Google. Inténtalo otra vez o usa un código.',
@@ -25,6 +25,7 @@ const GOOGLE_PROBLEMS: Record<string, string> = {
 /** Entrada con un código al correo, con contraseña o con Google. La primera vez también pide los datos. */
 @Component({
   selector: 'app-login',
+  imports: [RouterLink],
   templateUrl: './login.html',
   styleUrl: './login.css',
 })
@@ -35,13 +36,14 @@ export class Login implements OnInit {
   readonly google = input<string>();
   protected readonly hasGoogle = signal(false);
   protected readonly googleUrl = computed(
-    () => `/api/auth/google?returnTo=${encodeURIComponent(this.returnTo() ?? '')}`,
+    () => `${environment.apiUrl}/auth/google?returnTo=${encodeURIComponent(this.returnTo() ?? '')}`,
   );
-  protected readonly isDevelopment = isDevMode();
+  protected readonly isDevelopment = !environment.production;
   protected readonly isSending = signal(false);
   protected readonly notice = signal('');
   protected readonly problem = signal('');
   protected readonly sentTo = signal('');
+  protected readonly isAdmin = computed(() => this.session.admin());
   private readonly isReady = signal(false);
   private readonly entry = signal<'email' | 'code' | 'password'>('email');
   private readonly field = viewChild<ElementRef<HTMLInputElement>>('field');
@@ -51,10 +53,7 @@ export class Login implements OnInit {
 
   protected readonly step = computed<Step>(() => {
     if (!this.isReady()) return 'loading';
-    const role = this.session.account()?.role;
-    if (role === 'newcomer') return 'profile';
-    if (role === 'admin') return 'admin';
-    return this.entry();
+    return this.session.account() ? 'profile' : this.entry();
   });
 
   constructor() {
@@ -65,8 +64,8 @@ export class Login implements OnInit {
     this.problem.set(GOOGLE_PROBLEMS[this.google() ?? ''] ?? '');
     void this.loadMethods();
     await this.session.load();
-    this.isReady.set(!this.session.customer());
-    if (this.session.customer()) await this.send(() => this.leave());
+    this.isReady.set(!this.canLeave());
+    if (this.canLeave()) await this.send(() => this.leave());
   }
 
   protected sendCode(event: Event, email: string): Promise<void> {
@@ -95,7 +94,7 @@ export class Login implements OnInit {
     event.preventDefault();
     return this.send(async () => {
       await this.session.signInWithPassword(email, password);
-      if (this.session.customer()) await this.leave();
+      if (this.canLeave()) await this.leave();
     });
   }
 
@@ -109,7 +108,7 @@ export class Login implements OnInit {
     event.preventDefault();
     return this.send(async () => {
       await this.session.signIn(this.sentTo(), code);
-      if (this.session.customer()) await this.leave();
+      if (this.canLeave()) await this.leave();
     });
   }
 
@@ -141,8 +140,16 @@ export class Login implements OnInit {
     }
   }
 
+  /** Administrar no exige nombre ni DNI; comprar y vender, sí. */
+  private canLeave(): boolean {
+    const isForAdmin = this.isAdmin() && !!this.returnTo()?.startsWith('/admin');
+    return !!this.session.customer() || isForAdmin;
+  }
+
   private async leave(): Promise<void> {
     const target = this.returnTo();
-    await this.router.navigateByUrl(target?.startsWith('/') ? target : '/credits');
+    await this.router.navigateByUrl(
+      target?.startsWith('/') ? target : this.isAdmin() ? '/admin' : '/credits',
+    );
   }
 }

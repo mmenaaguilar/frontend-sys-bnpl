@@ -9,6 +9,7 @@ import { Login } from './login';
 const account = (role: Account['role']): Account => ({
   id: '1',
   email: 'nora@example.com',
+  name: role === 'newcomer' || role === 'admin' ? undefined : 'Nora Paz',
   role,
   hasPassword: false,
 });
@@ -110,6 +111,18 @@ describe('Login', () => {
     await see(page, 'No pudimos entrar con Google');
 
     expect(page.text()).not.toContain('Continuar con Google');
+  });
+
+  it('el administrador sin datos entra a la gestión, pero no compra', async () => {
+    await open({ getAccount: async () => account('admin') }, { returnTo: '/admin' });
+    await seeUrl('/admin');
+  });
+
+  it('al administrador le pide los datos antes de comprar', async () => {
+    const page = await open({ getAccount: async () => account('admin') });
+
+    await see(page, 'Completa tus datos');
+    expect(page.text()).toContain('Ir al panel de gestión');
   });
 
   it('quien ya tiene sesión sigue de largo', async () => {

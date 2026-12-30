@@ -2,9 +2,11 @@ import { type Type } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import type {
+  Company,
   Credit,
   CreditProfile,
   InstallmentStatus,
+  ManagedMerchant,
   Money,
   Order,
   Quote,
@@ -69,6 +71,25 @@ export const creditWith = (
     status: installments[index],
   })),
 });
+
+export const company: Company = {
+  ruc: '20100070970',
+  legalName: 'Café Rosa S.A.C.',
+  address: 'Av. Bolognesi 123',
+  phone: '952000111',
+};
+
+export const merchant: ManagedMerchant = {
+  access: 'owner',
+  company,
+  id: 'store-1',
+  name: 'Café Rosa',
+  returnOrigins: ['https://cafe.pe'],
+  webhookUrl: 'https://cafe.pe/avisos',
+  keyHint: 'wxyz',
+  status: 'pending',
+  createdAt: '2026-01-10T12:00:00Z',
+};
 
 /** Muestra una pantalla con un backend simulado. */
 export async function render(

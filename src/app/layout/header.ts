@@ -17,7 +17,15 @@ import { Session } from '../core/session/session';
           <span>{{ account.name ?? account.email }}</span>
           @if (session.customer()) {
             <a routerLink="/credits">Mis compras</a>
+            @if (session.managesStores()) {
+              <a routerLink="/business">Mis tiendas</a>
+            } @else {
+              <a routerLink="/business/register">Registrarme como dueño</a>
+            }
             <a routerLink="/account">Mi cuenta</a>
+          }
+          @if (session.admin()) {
+            <a routerLink="/admin">Gestión</a>
           }
           <button type="button" (click)="signOut()">Salir</button>
         </nav>

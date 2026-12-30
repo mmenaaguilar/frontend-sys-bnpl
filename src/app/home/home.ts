@@ -1,7 +1,9 @@
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-home',
+  imports: [RouterLink],
   template: `
     <h1>Compra hoy y paga en 4 cuotas, sin tarjeta de crédito.</h1>
     <p>
@@ -13,6 +15,10 @@ import { Component } from '@angular/core';
       <li><strong>En 30 días</strong>Tercera cuota.</li>
       <li><strong>En 45 días</strong>Última cuota.</li>
     </ol>
+    <p>
+      ¿Tienes una tienda? <a routerLink="/business">Regístrate como dueño</a> y ofrece pagar en
+      cuotas.
+    </p>
   `,
   styles: `
     :host {
