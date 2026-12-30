@@ -3,6 +3,7 @@ import type { Credit } from '@core/models/credit.model';
 import type { Order } from '@core/models/order.model';
 import { MoneyPipe } from '@core/pipes/money.pipe';
 import { ExternalNavigationService } from '@core/services/external-navigation.service';
+import { MessagesService } from '@core/services/messages.service';
 import { PurchasesService } from '@core/services/purchases.service';
 import { errorMessage } from '@core/utils/api-error';
 import { InstallmentListComponent } from '@shared/components-bnpl/installment-list/installment-list.component';
@@ -108,8 +109,8 @@ export class CreditDetailComponent {
     return last && (this.isConfirming() || methods.includes(last)) ? last : (methods[0] ?? '');
   });
   protected readonly isSending = signal(false);
-  protected readonly problem = signal('');
 
+  private readonly messages = inject(MessagesService);
   private readonly service = inject(CreditDetailService);
   private readonly purchases = inject(PurchasesService);
   private readonly navigation = inject(ExternalNavigationService);
@@ -118,7 +119,7 @@ export class CreditDetailComponent {
   protected async pay(installment: number): Promise<void> {
     if (this.isSending()) return;
     this.isSending.set(true);
-    this.problem.set('');
+    this.messages.clear();
     try {
       const outcome = await this.purchases.startPayment(this.id(), installment, this.method());
       if (outcome.status === 'ready') {
@@ -126,11 +127,11 @@ export class CreditDetailComponent {
         return;
       }
       if (outcome.status === 'uncertain') {
-        this.problem.set('Todavía no sabemos el resultado de tu pago. No lo repitas.');
+        this.messages.error('Todavía no sabemos el resultado de tu pago. No lo repitas.');
       }
       this.view.reload();
     } catch (error) {
-      this.problem.set(errorMessage(error));
+      this.messages.error(errorMessage(error));
     }
     this.isSending.set(false);
   }

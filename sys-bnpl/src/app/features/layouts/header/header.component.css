@@ -83,8 +83,7 @@ header {
   padding: 0 1.25rem;
 }
 
-.menu,
-p {
+.menu {
   font-size: 0.9375rem;
   color: var(--ink-soft);
 }

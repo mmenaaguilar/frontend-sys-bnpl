@@ -40,11 +40,6 @@
   box-shadow: 0 2.5rem 5rem -2.5rem rgb(0 0 0 / 45%);
 }
 
-h1,
-app-feedback-generic {
-  order: -1;
-}
-
 h1 {
   font-size: 2.25rem;
 }
@@ -130,10 +125,6 @@ svg {
   cursor: not-allowed;
 }
 
-app-feedback-generic {
-  overflow-wrap: anywhere;
-}
-
 @media (max-width: 52rem) {
   .page-width {
     grid-template-columns: minmax(0, 28rem);
@@ -144,8 +135,4 @@ app-feedback-generic {
   .slogan {
     font-size: 2.25rem;
   }
-}
-
-app-feedback-generic:empty {
-  display: none;
 }

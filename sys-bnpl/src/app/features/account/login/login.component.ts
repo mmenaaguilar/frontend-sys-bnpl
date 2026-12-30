@@ -8,10 +8,10 @@ import {
   signal,
 } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
+import { MessagesService } from '@core/services/messages.service';
 import { SessionService } from '@core/services/session.service';
 import { errorMessage } from '@core/utils/api-error';
 import { environment } from '@environments/environment';
-import { FeedbackGenericComponent } from '@shared/components-generic/feedback-generic/feedback-generic.component';
 import { FormGenericComponent } from '@shared/components-generic/form-generic/form-generic.component';
 import { CODE_FIELDS, emailFields, passwordFields, PROFILE_FIELDS } from './login.form';
 import { LoginService } from './login.service';
@@ -22,7 +22,7 @@ type Step = 'loading' | 'email' | 'code' | 'password' | 'profile';
 /** Entrada con contraseña, con Google o con un código al correo. La primera vez también pide los datos. */
 @Component({
   selector: 'app-login',
-  imports: [FeedbackGenericComponent, FormGenericComponent, RouterLink],
+  imports: [FormGenericComponent, RouterLink],
   templateUrl: './login.component.html',
   styleUrl: './login.component.css',
   host: { class: 'landing' },
@@ -39,8 +39,6 @@ export class LoginComponent implements OnInit {
     () => environment.apiUrl + LOGIN_ENDPOINTS.google(this.returnTo() ?? ''),
   );
   protected readonly isSending = signal(false);
-  protected readonly notice = signal('');
-  protected readonly problem = signal('');
   protected readonly sentTo = signal('');
   protected readonly emailFields = computed(() => emailFields(this.sentTo()));
   protected readonly passwordFields = computed(() => passwordFields(this.sentTo()));
@@ -52,6 +50,7 @@ export class LoginComponent implements OnInit {
   private readonly entry = linkedSignal<'email' | 'code' | 'password'>(() =>
     this.method() === 'code' ? 'email' : 'password',
   );
+  private readonly messages = inject(MessagesService);
   private readonly service = inject(LoginService);
   private readonly session = inject(SessionService);
   private readonly router = inject(Router);
@@ -62,7 +61,8 @@ export class LoginComponent implements OnInit {
   });
 
   async ngOnInit(): Promise<void> {
-    this.problem.set(GOOGLE_PROBLEMS[this.google() ?? ''] ?? '');
+    const googleProblem = GOOGLE_PROBLEMS[this.google() ?? ''];
+    if (googleProblem) this.messages.error(googleProblem);
     void this.loadMethods();
     await this.session.load();
     this.isReady.set(!this.canLeave());
@@ -80,15 +80,14 @@ export class LoginComponent implements OnInit {
   protected resend(): Promise<void> {
     return this.send(async () => {
       await this.service.requestLoginCode(this.sentTo());
-      this.notice.set('Te enviamos otro código. El anterior ya no sirve.');
+      this.messages.success('Te enviamos otro código. El anterior ya no sirve.');
     });
   }
 
   /** Cambia la forma de entrar y conserva el correo ya escrito. */
   protected choose(entry: 'email' | 'password', email: string): void {
     this.sentTo.set(email.trim());
-    this.problem.set('');
-    this.notice.set('');
+    this.messages.clear();
     this.entry.set(entry);
   }
 
@@ -122,12 +121,11 @@ export class LoginComponent implements OnInit {
   private async send(action: () => Promise<void>): Promise<void> {
     if (this.isSending()) return;
     this.isSending.set(true);
-    this.problem.set('');
-    this.notice.set('');
+    this.messages.clear();
     try {
       await action();
     } catch (error) {
-      this.problem.set(errorMessage(error));
+      this.messages.error(errorMessage(error));
     } finally {
       this.isSending.set(false);
     }

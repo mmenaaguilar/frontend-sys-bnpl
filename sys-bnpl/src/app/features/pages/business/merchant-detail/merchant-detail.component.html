@@ -31,7 +31,6 @@
       >No puede vender por ahora. Tus ventas anteriores se conservan.</app-notice-generic
     >
   }
-  <app-feedback-generic [notice]="notice()" [problem]="problem()" />
   @if (credentials(); as created) {
     <app-new-credentials [credentials]="created" />
   }

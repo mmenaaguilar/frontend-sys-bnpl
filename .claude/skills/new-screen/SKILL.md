@@ -19,6 +19,7 @@ description: Crea o modifica una pantalla del front de sys-bnpl con su ruta, sus
 - **Pagos:** volver de la pasarela no prueba nada. Muestra «en espera» hasta que el backend confirme.
 - **Direcciones externas:** solo redirige a las que devuelve el backend, nunca a una que llegue en la URL.
 - **Errores:** muestra el `message` del backend si responde 422. En otros casos, di qué pasó y qué puede hacer el cliente.
+- **Resultado de una acción:** con `MessagesService` (`success` o `error`), que lo muestra arriba a la derecha. Un estado que dura, como una tienda suspendida, va en la página con `app-notice-generic`.
 - **Botones:** desactívalos mientras envían, para no repetir la acción.
 
 ## Diseño

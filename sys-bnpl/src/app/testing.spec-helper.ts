@@ -8,6 +8,7 @@ import type { Order } from '@core/models/order.model';
 import { AccountService } from '@core/services/account.service';
 import { BusinessService } from '@core/services/business.service';
 import { ExternalNavigationService } from '@core/services/external-navigation.service';
+import { MessagesService } from '@core/services/messages.service';
 import { PurchasesService } from '@core/services/purchases.service';
 import { LoginService } from './features/account/login/login.service';
 import { MyAccountService } from './features/account/my-account/my-account.service';
@@ -159,7 +160,12 @@ export async function render<T>(
       fixture.componentRef.setInput(name, value);
       await fixture.whenStable();
     },
-    text: () => (element.textContent ?? '').replace(/\s+/g, ' '),
+    /** Lo que se lee en la pantalla, con el mensaje flotante si hay uno. */
+    text: () =>
+      [element.textContent, TestBed.inject(MessagesService).message()?.text]
+        .filter(Boolean)
+        .join(' ')
+        .replace(/\s+/g, ' '),
     click: async (label: string) => {
       const target = [...element.querySelectorAll<HTMLElement>('button, a, label')].find((item) =>
         item.textContent?.includes(label),

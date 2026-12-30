@@ -12,9 +12,6 @@
       >{{ reason }} Puedes intentarlo otra vez.</app-notice-generic
     >
   }
-  @if (problem()) {
-    <app-notice-generic type="danger" role="alert">{{ problem() }}</app-notice-generic>
-  }
 
   @if (isNewPurchase()) {
     <app-notice-generic type="success">

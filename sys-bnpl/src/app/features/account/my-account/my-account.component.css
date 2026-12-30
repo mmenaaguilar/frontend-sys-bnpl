@@ -9,7 +9,3 @@
 p {
   color: var(--ink-soft);
 }
-
-app-feedback-generic {
-  overflow-wrap: anywhere;
-}

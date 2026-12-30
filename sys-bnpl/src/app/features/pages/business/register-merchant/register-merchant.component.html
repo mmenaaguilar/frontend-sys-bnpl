@@ -22,9 +22,6 @@
       [isSending]="isSending()"
       (send)="register($event)"
     />
-    @if (problem()) {
-      <app-notice-generic type="danger" role="alert">{{ problem() }}</app-notice-generic>
-    }
     <button class="button secondary" type="button" (click)="company.set(undefined)">
       Corregir los datos de la empresa
     </button>

@@ -5,11 +5,11 @@ import type { Money } from '@core/models/money.model';
 import type { Order } from '@core/models/order.model';
 import { MoneyPipe } from '@core/pipes/money.pipe';
 import { ExternalNavigationService } from '@core/services/external-navigation.service';
+import { MessagesService } from '@core/services/messages.service';
 import { PurchasesService } from '@core/services/purchases.service';
 import { errorMessage } from '@core/utils/api-error';
 import { InstallmentListComponent } from '@shared/components-bnpl/installment-list/installment-list.component';
 import { PaymentMethodPickerComponent } from '@shared/components-bnpl/payment-method-picker/payment-method-picker.component';
-import { NoticeGenericComponent } from '@shared/components-generic/notice-generic/notice-generic.component';
 import { StateGenericComponent } from '@shared/components-generic/state-generic/state-generic.component';
 import { CheckoutService } from './checkout.service';
 import { REJECTIONS } from './checkout.variable';
@@ -39,7 +39,6 @@ type CheckoutView =
 @Component({
   selector: 'app-checkout',
   imports: [
-    NoticeGenericComponent,
     StateGenericComponent,
     InstallmentListComponent,
     MoneyPipe,
@@ -61,8 +60,8 @@ export class CheckoutComponent {
   });
   protected readonly accepted = signal(false);
   protected readonly isSending = signal(false);
-  protected readonly problem = signal('');
 
+  private readonly messages = inject(MessagesService);
   private readonly service = inject(CheckoutService);
   private readonly purchases = inject(PurchasesService);
   private readonly router = inject(Router);
@@ -72,14 +71,14 @@ export class CheckoutComponent {
   protected async pay(): Promise<void> {
     if (this.isSending()) return;
     this.isSending.set(true);
-    this.problem.set('');
+    this.messages.clear();
     try {
       const { creditId } = await this.service.createCredit(this.orderId());
       const outcome = await this.purchases.startPayment(creditId, 1, this.method());
       if (outcome.status === 'ready') this.navigation.go(outcome.paymentUrl);
       else await this.router.navigate(['/credits', creditId]);
     } catch (error) {
-      this.problem.set(errorMessage(error));
+      this.messages.error(errorMessage(error));
       this.isSending.set(false);
     }
   }

@@ -1,6 +1,7 @@
 import { Component, inject, input, resource, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { PeruDatePipe } from '@core/pipes/peru-date.pipe';
+import { MessagesService } from '@core/services/messages.service';
 import { SessionService } from '@core/services/session.service';
 import { errorMessage } from '@core/utils/api-error';
 import { NoticeGenericComponent } from '@shared/components-generic/notice-generic/notice-generic.component';
@@ -16,6 +17,7 @@ import { InvitationService } from './invitation.service';
 })
 export class InvitationComponent {
   readonly id = input.required<string>();
+  private readonly messages = inject(MessagesService);
   private readonly service = inject(InvitationService);
   private readonly router = inject(Router);
   protected readonly session = inject(SessionService);
@@ -24,19 +26,18 @@ export class InvitationComponent {
     loader: ({ params }) => this.service.getInvitation(params),
   });
   protected readonly isSending = signal(false);
-  protected readonly problem = signal('');
   protected readonly errorMessage = errorMessage;
 
   protected async accept(): Promise<void> {
     if (this.isSending()) return;
     this.isSending.set(true);
-    this.problem.set('');
+    this.messages.clear();
     try {
       const { merchantId } = await this.service.acceptInvitation(this.id());
       await this.session.refresh();
       await this.router.navigate(['/business', merchantId]);
     } catch (error) {
-      this.problem.set(errorMessage(error));
+      this.messages.error(errorMessage(error));
     } finally {
       this.isSending.set(false);
     }

@@ -2,6 +2,7 @@ import { Component, computed, inject, resource, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import type { Company, MerchantCredentials, MerchantSettings } from '@core/models/merchant.model';
 import { BusinessService } from '@core/services/business.service';
+import { MessagesService } from '@core/services/messages.service';
 import { SessionService } from '@core/services/session.service';
 import { errorMessage } from '@core/utils/api-error';
 import { CompanyFormComponent } from '@shared/components-bnpl/company-form/company-form.component';
@@ -26,6 +27,7 @@ import { RegisterMerchantService } from './register-merchant.service';
   styleUrl: './register-merchant.component.css',
 })
 export class RegisterMerchantComponent {
+  private readonly messages = inject(MessagesService);
   private readonly service = inject(RegisterMerchantService);
   private readonly business = inject(BusinessService);
   private readonly session = inject(SessionService);
@@ -43,13 +45,12 @@ export class RegisterMerchantComponent {
     undefined,
   );
   protected readonly isSending = signal(false);
-  protected readonly problem = signal('');
 
   protected async register(settings: MerchantSettings): Promise<void> {
     const company = this.company();
     if (this.isSending() || !company) return;
     this.isSending.set(true);
-    this.problem.set('');
+    this.messages.clear();
     try {
       const { merchant, ...credentials } = await this.service.registerMerchant({
         ...settings,
@@ -58,7 +59,7 @@ export class RegisterMerchantComponent {
       this.created.set({ ...credentials, id: merchant.id });
       await this.session.refresh();
     } catch (error) {
-      this.problem.set(errorMessage(error));
+      this.messages.error(errorMessage(error));
     } finally {
       this.isSending.set(false);
     }

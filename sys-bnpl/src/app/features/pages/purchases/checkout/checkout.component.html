@@ -42,10 +42,6 @@
           }
 
           <app-payment-method-picker [methods]="page.methods" [(selected)]="method" />
-
-          @if (problem()) {
-            <app-notice-generic type="danger" role="alert">{{ problem() }}</app-notice-generic>
-          }
           <button
             class="button"
             type="button"
