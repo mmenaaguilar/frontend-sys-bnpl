@@ -5,12 +5,12 @@ import {
   type ElementRef,
   inject,
   input,
-  isDevMode,
   type OnInit,
   signal,
   viewChild,
 } from '@angular/core';
 import { Router } from '@angular/router';
+import { environment } from '../../environments/environment';
 import { errorMessage } from '../core/api/api-error';
 import { BnplApi } from '../core/api/bnpl-api';
 import { Session } from '../core/session/session';
@@ -35,9 +35,9 @@ export class Login implements OnInit {
   readonly google = input<string>();
   protected readonly hasGoogle = signal(false);
   protected readonly googleUrl = computed(
-    () => `/api/auth/google?returnTo=${encodeURIComponent(this.returnTo() ?? '')}`,
+    () => `${environment.apiUrl}/auth/google?returnTo=${encodeURIComponent(this.returnTo() ?? '')}`,
   );
-  protected readonly isDevelopment = isDevMode();
+  protected readonly isDevelopment = !environment.production;
   protected readonly isSending = signal(false);
   protected readonly notice = signal('');
   protected readonly problem = signal('');

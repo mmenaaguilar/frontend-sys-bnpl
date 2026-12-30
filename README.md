@@ -22,9 +22,12 @@ Entra a una tienda y elige un producto:
 - Zapatería Andina: `http://localhost:4300`
 - Tecno Sur: `http://localhost:4301`
 
-Los clientes de prueba tienen un cupo de S/ 300 y una sola compra activa. El producto más caro de cada tienda supera ese cupo, para ver un rechazo. La tienda puede tardar hasta un minuto en recibir la confirmación. Al reiniciar el backend o las tiendas se borran los datos: reinicia los dos a la vez.
+Los clientes de prueba tienen un cupo de S/ 300 y una sola compra activa. El producto más caro de cada tienda supera ese cupo, para ver un rechazo. La tienda recibe la confirmación al momento. Los pedidos que muestra la tienda se borran al reiniciarla; las compras se conservan si el backend usa PostgreSQL.
 
-El front usa el backend en `http://localhost:3000`. Para usar otra dirección, define `BACKEND_URL` en la terminal antes de arrancar.
+## Conexión con el backend
+- `src/environments/environment.ts` (producción) y `environment.development.ts` (desarrollo) dicen a qué dirección llama el front: `apiUrl`, hoy `/api`. Llegan al navegador, así que nunca llevan claves.
+- `proxy.conf.mjs` envía `/api` al backend mientras se desarrolla, por defecto a `http://localhost:3000`. Para usar otro, define `BACKEND_URL` en la terminal antes de arrancar.
+- En producción, el servidor que publique el front debe hacer lo mismo que el proxy. Con una dirección completa en `apiUrl`, el backend tendría que admitir CORS y la cookie de sesión dejaría de ser de la misma dirección.
 
 ## Pantallas
 - `/account`: datos de la cuenta y contraseña opcional.

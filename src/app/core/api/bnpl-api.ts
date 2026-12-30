@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { firstValueFrom, type Observable } from 'rxjs';
+import { environment } from '../../../environments/environment';
 import { ApiError } from './api-error';
 import type {
   Account,
@@ -13,7 +14,7 @@ import type {
 } from './api.models';
 
 const path = (parts: TemplateStringsArray, ...values: (string | number)[]) =>
-  `/api${String.raw({ raw: parts }, ...values.map((value) => encodeURIComponent(value)))}`;
+  `${environment.apiUrl}${String.raw({ raw: parts }, ...values.map((value) => encodeURIComponent(value)))}`;
 
 /** Peticiones al backend. Un fallo llega siempre como `ApiError`. */
 @Injectable({ providedIn: 'root' })

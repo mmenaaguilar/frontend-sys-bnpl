@@ -75,3 +75,11 @@ for (const skill of readdirSync(original)) {
     assert.ok(read(join(root, 'AGENTS.md')).includes(`.agents/skills/${skill}/SKILL.md`));
   });
 }
+
+test('la dirección de la API solo se escribe en environments', () => {
+  const repeated = listFiles(join(root, 'src'))
+    .filter((path) => path.endsWith('.ts') && !path.endsWith('.spec.ts'))
+    .filter((path) => !path.includes('environments') && /['"`]\/api\b/.test(read(path)));
+
+  assert.deepEqual(repeated, []);
+});
