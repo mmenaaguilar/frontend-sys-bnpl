@@ -1,0 +1,101 @@
+<h1>Gestión</h1>
+<section class="card">
+  <h2>Resumen del negocio</h2>
+  @if (portfolio.error(); as error) {
+    <p class="notice danger" role="alert">{{ errorMessage(error) }}</p>
+    <button class="button" type="button" (click)="portfolio.reload()">Reintentar</button>
+  } @else if (portfolio.value(); as data) {
+    <dl>
+      <div>
+        <dt>Compras en curso</dt>
+        <dd>{{ data.activeCredits }}</dd>
+      </div>
+      <div>
+        <dt>Compras atrasadas</dt>
+        <dd>{{ data.overdueCredits }}</dd>
+      </div>
+      <div>
+        <dt>Falta cobrar</dt>
+        <dd>{{ data.outstanding | money }}</dd>
+      </div>
+      <div>
+        <dt>De eso, vencido</dt>
+        <dd>{{ data.overdue | money }}</dd>
+      </div>
+      <div>
+        <dt>Comisiones</dt>
+        <dd>{{ data.commissions | money }}</dd>
+      </div>
+      <div>
+        <dt>Moras cobradas</dt>
+        <dd>{{ data.lateFees | money }}</dd>
+      </div>
+      <div>
+        <dt>Pérdidas</dt>
+        <dd>{{ data.losses | money }}</dd>
+      </div>
+      <div class="result">
+        <dt>{{ data.result.type === 'profit' ? 'Ganancia' : 'Resultado: pérdida' }}</dt>
+        <dd>{{ data.result.amount | money }}</dd>
+      </div>
+    </dl>
+  } @else {
+    <p role="status">Cargando el resumen…</p>
+  }
+</section>
+
+<section class="card">
+  <h2>Tiendas</h2>
+  <div aria-live="polite">
+    @if (problem()) {
+      <p class="notice danger">{{ problem() }}</p>
+    }
+  </div>
+  @if (merchants.error(); as error) {
+    <p class="notice danger" role="alert">{{ errorMessage(error) }}</p>
+    <button class="button" type="button" (click)="merchants.reload()">Reintentar</button>
+  } @else if (merchants.value(); as list) {
+    <ul>
+      @for (merchant of list; track merchant.id) {
+        <li>
+          <strong>{{ merchant.name }}</strong>
+          <span
+            >{{ merchant.status | merchantStatus }}, registrada el
+            {{ merchant.createdAt | peruDate }}</span
+          >
+          @if (merchant.company; as company) {
+            <span>RUC {{ company.ruc }}, {{ company.legalName }}</span>
+            <span>{{ company.address }}. Teléfono {{ company.phone }}</span>
+          } @else {
+            <span>Sin datos de empresa.</span>
+          }
+          <span>Vuelve a: {{ merchant.returnOrigins.join(', ') }}</span>
+          <span>Avisos: {{ merchant.webhookUrl }}</span>
+          @if (merchant.status === 'active') {
+            <button
+              class="button secondary"
+              type="button"
+              [disabled]="isSending()"
+              (click)="change(merchant.id, 'suspend')"
+            >
+              Suspender {{ merchant.name }}
+            </button>
+          } @else if (merchant.status !== 'closed') {
+            <button
+              class="button"
+              type="button"
+              [disabled]="isSending()"
+              (click)="change(merchant.id, 'activate')"
+            >
+              {{ merchant.status === 'pending' ? 'Aprobar' : 'Reactivar' }} {{ merchant.name }}
+            </button>
+          }
+        </li>
+      } @empty {
+        <li>Aún no hay tiendas registradas.</li>
+      }
+    </ul>
+  } @else {
+    <p role="status">Cargando las tiendas…</p>
+  }
+</section>

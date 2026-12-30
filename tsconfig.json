@@ -10,7 +10,12 @@
     "experimentalDecorators": true,
     "importHelpers": true,
     "target": "ES2022",
-    "module": "preserve"
+    "module": "preserve",
+    "paths": {
+      "@core/*": ["./sys-bnpl/src/app/core/*"],
+      "@shared/*": ["./sys-bnpl/src/app/features/shared/*"],
+      "@environments/*": ["./sys-bnpl/src/environments/*"]
+    }
   },
   "angularCompilerOptions": {
     "enableI18nLegacyMessageIdFormat": false,

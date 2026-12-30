@@ -1,18 +1,25 @@
 import { type Type } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import type {
-  Company,
-  Credit,
-  CreditProfile,
-  InstallmentStatus,
-  ManagedMerchant,
-  Money,
-  Order,
-  Quote,
-} from './core/api/api.models';
-import { BnplApi } from './core/api/bnpl-api';
-import { ExternalNavigation } from './core/navigation/external-navigation';
+import type { Credit, CreditProfile, InstallmentStatus, Quote } from '@core/models/credit.model';
+import type { Company, ManagedMerchant } from '@core/models/merchant.model';
+import type { Money } from '@core/models/money.model';
+import type { Order } from '@core/models/order.model';
+import { AccountService } from '@core/services/account.service';
+import { BusinessService } from '@core/services/business.service';
+import { ExternalNavigationService } from '@core/services/external-navigation.service';
+import { PurchasesService } from '@core/services/purchases.service';
+import { LoginService } from './features/account/login/login.service';
+import { MyAccountService } from './features/account/my-account/my-account.service';
+import { AdminService } from './features/pages/admin/admin.service';
+import { InvitationService } from './features/pages/business/invitation/invitation.service';
+import { MerchantDetailService } from './features/pages/business/merchant-detail/merchant-detail.service';
+import { MerchantTeamService } from './features/pages/business/merchant-detail/merchant-team/merchant-team.service';
+import { RegisterMerchantService } from './features/pages/business/register-merchant/register-merchant.service';
+import { CheckoutService } from './features/pages/purchases/checkout/checkout.service';
+import { CreditDetailService } from './features/pages/purchases/credit-detail/credit-detail.service';
+import { CreditsService } from './features/pages/purchases/credits/credits.service';
+import { SimulatedGatewayService } from './features/pages/simulated-gateway/simulated-gateway.service';
 
 export const pen = (cents: number): Money => ({ cents, currency: 'PEN' });
 
@@ -91,18 +98,53 @@ export const merchant: ManagedMerchant = {
   createdAt: '2026-01-10T12:00:00Z',
 };
 
+/** Servicios que hablan con el backend. En las pruebas, todos usan las mismas respuestas. */
+const API_SERVICES = [
+  AccountService,
+  BusinessService,
+  PurchasesService,
+  LoginService,
+  AdminService,
+  SimulatedGatewayService,
+  CheckoutService,
+  CreditsService,
+  CreditDetailService,
+  RegisterMerchantService,
+  InvitationService,
+  MerchantDetailService,
+  MerchantTeamService,
+  MyAccountService,
+];
+
+type Methods<T> = Pick<T, keyof T>;
+
+export type Api = Methods<AccountService> &
+  Methods<BusinessService> &
+  Methods<PurchasesService> &
+  Methods<LoginService> &
+  Methods<AdminService> &
+  Methods<SimulatedGatewayService> &
+  Methods<CheckoutService> &
+  Methods<CreditsService> &
+  Methods<CreditDetailService> &
+  Methods<RegisterMerchantService> &
+  Methods<InvitationService> &
+  Methods<MerchantDetailService> &
+  Methods<MerchantTeamService> &
+  Methods<MyAccountService>;
+
 /** Muestra una pantalla con un backend simulado. */
-export async function render(
-  component: Type<unknown>,
-  inputs: Record<string, string>,
-  api: Partial<BnplApi>,
+export async function render<T>(
+  component: Type<T>,
+  inputs: Record<string, unknown>,
+  api: Partial<Api>,
 ) {
   const go = vi.fn<(url: string) => void>();
   TestBed.configureTestingModule({
     providers: [
       provideRouter([{ path: '**', children: [] }]),
-      { provide: BnplApi, useValue: api },
-      { provide: ExternalNavigation, useValue: { go } },
+      ...API_SERVICES.map((service) => ({ provide: service, useValue: api })),
+      { provide: ExternalNavigationService, useValue: { go } },
     ],
   });
   const fixture = TestBed.createComponent(component);
@@ -110,6 +152,7 @@ export async function render(
   await fixture.whenStable();
   const element = fixture.nativeElement as HTMLElement;
   return {
+    component: fixture.componentInstance,
     go,
     element,
     text: () => (element.textContent ?? '').replace(/\s+/g, ' '),

@@ -1,0 +1,23 @@
+@if (invitation.error(); as error) {
+  <h1>No puedes usar esta invitación</h1>
+  <p class="notice danger" role="alert">{{ errorMessage(error) }}</p>
+  <p>
+    Entraste como {{ session.account()?.email }}. Si te invitaron con otro correo, sal y vuelve a
+    abrir el enlace.
+  </p>
+} @else if (invitation.value(); as data) {
+  <h1>Te invitaron a manejar {{ data.merchantName }}</h1>
+  <p>
+    Verás sus ventas y avisos, y podrás cambiar su nombre y sus direcciones. No podrás comprar en
+    esa tienda con esta cuenta.
+  </p>
+  <p>La invitación vence el {{ data.expiresAt | peruDate }}.</p>
+  @if (problem()) {
+    <p class="notice danger" role="alert">{{ problem() }}</p>
+  }
+  <button class="button" type="button" [disabled]="isSending()" (click)="accept()">
+    Aceptar invitación
+  </button>
+} @else {
+  <p role="status">Cargando la invitación…</p>
+}

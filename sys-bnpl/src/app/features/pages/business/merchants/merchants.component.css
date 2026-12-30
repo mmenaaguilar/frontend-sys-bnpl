@@ -1,0 +1,28 @@
+:host {
+  display: grid;
+  justify-items: start;
+  gap: 1.5rem;
+}
+
+ul {
+  width: 100%;
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li.card {
+  gap: 0.25rem;
+  overflow-wrap: anywhere;
+}
+
+li a {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.notice.danger {
+  background: var(--background);
+}

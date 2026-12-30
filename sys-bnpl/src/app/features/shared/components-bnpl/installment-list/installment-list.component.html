@@ -1,0 +1,15 @@
+<ol>
+  @for (item of installments(); track item.number) {
+    <li [class]="statusOf(item) ?? (item.number === 1 ? 'first' : '')">
+      <span>Cuota {{ item.number }}</span>
+      <strong>{{ item.amount | money }}</strong>
+      <span>{{ !statusOf(item) && item.number === 1 ? 'Hoy' : (item.dueAt | peruDate) }}</span>
+      @if (statusOf(item); as status) {
+        <span class="status">{{ labels[status] }}</span>
+      }
+      @if (lateFeeOf(item); as fee) {
+        <span>Mora: {{ fee | money }}</span>
+      }
+    </li>
+  }
+</ol>

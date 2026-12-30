@@ -1,0 +1,226 @@
+<a routerLink="/business">Mis tiendas</a>
+@if (merchants.error() ?? activity.error(); as error) {
+  <p class="notice danger" role="alert">{{ errorMessage(error) }}</p>
+  <button class="button" type="button" (click)="reload()">Reintentar</button>
+} @else if (merchant(); as merchant) {
+  <h1>{{ merchant.name }}</h1>
+  <p>
+    <strong>{{ merchant.status | merchantStatus }}</strong>
+  </p>
+  @if (merchant.status === 'pending') {
+    <p class="notice">
+      Mientras la revisamos puedes conectar tu tienda y enviar un aviso de prueba. Todavía no puede
+      vender.
+    </p>
+  }
+  @if (merchant.status === 'pending' && !merchant.company) {
+    <p class="notice danger">
+      {{
+        merchant.access === 'owner'
+          ? 'Para aprobarla falta que completes los datos de tu empresa.'
+          : 'Para aprobarla falta que el dueño complete los datos de su empresa.'
+      }}
+    </p>
+  }
+  @if (merchant.status === 'closed') {
+    <p class="notice">Ya no vende con sys-bnpl. Tus ventas anteriores se conservan.</p>
+  }
+  @if (merchant.status === 'suspended') {
+    <p class="notice danger">No puede vender por ahora. Tus ventas anteriores se conservan.</p>
+  }
+  <div aria-live="polite">
+    @if (notice()) {
+      <p class="notice success">{{ notice() }}</p>
+    }
+    @if (problem()) {
+      <p class="notice danger">{{ problem() }}</p>
+    }
+  </div>
+  @if (credentials(); as created) {
+    <app-new-credentials [credentials]="created" />
+  }
+
+  @if (activity.value(); as data) {
+    <section class="card">
+      <h2>Tu dinero</h2>
+      <dl>
+        <div>
+          <dt>Ventas</dt>
+          <dd>{{ data.totals.sales | money }}</dd>
+        </div>
+        <div>
+          <dt>Devoluciones</dt>
+          <dd>{{ data.totals.returns | money }}</dd>
+        </div>
+        <div>
+          <dt>Comisión de sys-bnpl ({{ data.commissionPercent }} %)</dt>
+          <dd>{{ data.totals.commission | money }}</dd>
+        </div>
+        <div>
+          <dt>Recibiste</dt>
+          <dd>{{ data.totals.net | money }}</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="card">
+      <h2>Últimos pedidos</h2>
+      <ul>
+        @for (order of data.orders; track order.id) {
+          <li>
+            <strong>{{ order.description }}</strong>
+            <span>
+              Pedido {{ order.merchantOrderId }}, {{ order.createdAt | peruDate }}.
+              {{ orderLabels[order.status] }}
+            </span>
+            <span>
+              {{ order.amount | money }}, menos {{ order.commission | money }} de comisión:
+              {{ order.net | money }}
+            </span>
+            @if (order.notice; as sent) {
+              <span [class.late]="sent.status === 'failed'">
+                {{ noticeLabels[sent.status] }}
+                @if (sent.failures > 0 && sent.status !== 'delivered') {
+                  Intentos fallidos: {{ sent.failures }}.
+                }
+              </span>
+              @if (sent.status !== 'delivered') {
+                <button
+                  class="button secondary"
+                  type="button"
+                  [disabled]="isSending()"
+                  (click)="resend(sent.id)"
+                >
+                  Reenviar aviso
+                </button>
+              }
+            }
+          </li>
+        } @empty {
+          <li>Aún no hay pedidos.</li>
+        }
+      </ul>
+    </section>
+  } @else {
+    <p role="status">Cargando tus ventas…</p>
+  }
+
+  @if (merchant.status !== 'closed') {
+    <section class="card">
+      <h2>Aviso de prueba</h2>
+      <p>Enviamos un aviso firmado a tu dirección y te contamos cómo respondió.</p>
+      <button class="button" type="button" [disabled]="isSending()" (click)="sendTest()">
+        Enviar aviso de prueba
+      </button>
+    </section>
+
+    @if (merchant.access === 'owner') {
+      <section class="card">
+        <h2>Claves</h2>
+        <p>
+          Tu clave secreta termina en <code>{{ merchant.keyHint }}</code>. Si se filtró o la
+          perdiste, crea otra. La anterior deja de servir al momento.
+        </p>
+        @if (renewing(); as name) {
+          <p class="notice danger">
+            {{
+              name === 'key'
+                ? 'Tu tienda no podrá registrar pedidos hasta que uses la clave nueva.'
+                : 'Tu tienda rechazará los avisos hasta que uses la clave nueva.'
+            }}
+          </p>
+          <div class="actions">
+            <button class="button" type="button" [disabled]="isSending()" (click)="renew(name)">
+              Sí, cambiarla
+            </button>
+            <button class="button secondary" type="button" (click)="renewing.set(undefined)">
+              No cambiar
+            </button>
+          </div>
+        } @else {
+          <div class="actions">
+            <button class="button secondary" type="button" (click)="renewing.set('key')">
+              Cambiar clave secreta
+            </button>
+            <button class="button secondary" type="button" (click)="renewing.set('webhook-secret')">
+              Cambiar clave de firma
+            </button>
+          </div>
+        }
+      </section>
+    }
+
+    <section class="card">
+      <h2>Datos y direcciones</h2>
+      <app-merchant-form
+        action="Guardar cambios"
+        [settings]="merchant"
+        [isSending]="isSending()"
+        (send)="update($event)"
+      />
+    </section>
+
+    @if (merchant.access === 'owner') {
+      <section class="card">
+        <h2>Datos de la empresa</h2>
+        <app-company-form
+          action="Guardar empresa"
+          [company]="merchant.company"
+          [isApproved]="merchant.status !== 'pending' && !!merchant.company"
+          [isSending]="isSending()"
+          (send)="updateCompany($event)"
+        />
+      </section>
+
+      <section class="card">
+        <app-merchant-team [merchantId]="merchant.id" />
+      </section>
+    }
+
+    <section class="card">
+      <app-integration-guide />
+    </section>
+
+    @if (merchant.access === 'owner') {
+      <section class="card">
+        <h2>Desvincular la tienda</h2>
+        <p>Deja de vender con sys-bnpl para siempre. Tus ventas anteriores se conservan.</p>
+        @if (isClosing()) {
+          <p class="notice danger">
+            No se puede deshacer. Para volver a vender tendrás que registrar otra tienda.
+          </p>
+          <div class="actions">
+            <button class="button" type="button" [disabled]="isSending()" (click)="close()">
+              Sí, desvincularla
+            </button>
+            <button class="button secondary" type="button" (click)="isClosing.set(false)">
+              No desvincular
+            </button>
+          </div>
+        } @else {
+          <div class="actions">
+            <button class="button secondary" type="button" (click)="isClosing.set(true)">
+              Desvincular
+            </button>
+          </div>
+        }
+      </section>
+    }
+  }
+  @if (merchant.access === 'collaborator') {
+    <section class="card">
+      <h2>Dejar de colaborar</h2>
+      <p>Perderás el acceso a esta tienda. Para volver, el dueño tendrá que invitarte.</p>
+      <div class="actions">
+        <button class="button secondary" type="button" [disabled]="isSending()" (click)="leave()">
+          Salir de esta tienda
+        </button>
+      </div>
+    </section>
+  }
+} @else if (merchants.hasValue()) {
+  <h1>No encontramos esa tienda</h1>
+  <p>Puede que sea de otra cuenta.</p>
+} @else {
+  <p role="status">Cargando tu tienda…</p>
+}

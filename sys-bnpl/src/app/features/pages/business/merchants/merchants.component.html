@@ -1,0 +1,22 @@
+<h1>Mis tiendas</h1>
+@if (merchants.error(); as error) {
+  <p class="notice danger" role="alert">{{ errorMessage(error) }}</p>
+  <button class="button" type="button" (click)="merchants.reload()">Reintentar</button>
+} @else if (merchants.value(); as list) {
+  <ul>
+    @for (merchant of list; track merchant.id) {
+      <li class="card">
+        <a [routerLink]="['/business', merchant.id]">{{ merchant.name }}</a>
+        <strong>{{ merchant.status | merchantStatus }}</strong>
+        @if (merchant.access === 'collaborator') {
+          <span>Eres colaborador</span>
+        }
+      </li>
+    } @empty {
+      <li>Aún no tienes tiendas.</li>
+    }
+  </ul>
+  <a class="button" routerLink="/business/register">Registrar una tienda</a>
+} @else {
+  <p role="status">Cargando tus tiendas…</p>
+}

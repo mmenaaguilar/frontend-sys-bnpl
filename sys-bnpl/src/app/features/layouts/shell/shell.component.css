@@ -1,0 +1,5 @@
+main {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: clamp(1.5rem, 5vw, 3.5rem) 1rem;
+}

@@ -1,0 +1,20 @@
+@if (methods().length > 1) {
+  <fieldset>
+    <legend>¿Con qué quieres pagar?</legend>
+    @for (method of methods(); track method) {
+      <label>
+        <input
+          type="radio"
+          name="payment-method"
+          [value]="method"
+          [checked]="method === selected()"
+          (change)="selected.set(method)"
+        />
+        <span>
+          <strong>{{ labelOf(method).name }}</strong>
+          <small>{{ labelOf(method).detail }}</small>
+        </span>
+      </label>
+    }
+  </fieldset>
+}

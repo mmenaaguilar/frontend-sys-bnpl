@@ -1,0 +1,30 @@
+import { Component, inject, signal } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
+import { SessionService } from '@core/services/session.service';
+import { errorMessage } from '@core/utils/api-error';
+
+@Component({
+  selector: 'app-header',
+  imports: [RouterLink],
+  templateUrl: './header.component.html',
+  styleUrl: './header.component.css',
+})
+export class HeaderComponent {
+  protected readonly session = inject(SessionService);
+  protected readonly problem = signal('');
+  private readonly router = inject(Router);
+
+  constructor() {
+    void this.session.load();
+  }
+
+  protected async signOut(): Promise<void> {
+    this.problem.set('');
+    try {
+      await this.session.signOut();
+      await this.router.navigateByUrl('/login');
+    } catch (error) {
+      this.problem.set(errorMessage(error));
+    }
+  }
+}

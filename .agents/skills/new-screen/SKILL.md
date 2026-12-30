@@ -6,14 +6,14 @@ description: Crea o modifica una pantalla del front de sys-bnpl con su ruta, sus
 # Crear una pantalla
 
 1. Lee su etapa en la sección 10 de `../plan.md` y sus rutas en `../backend-sys-bnpl/README.md`. Comprueba en el código del backend qué devuelve cada una; no lo supongas.
-2. Crea `sys-bnpl/src/app/<screen>/<screen>.ts` con un componente independiente. Usa archivos `.html` y `.css` aparte si la plantilla pasa de unas 40 líneas.
-3. Agrégala en `sys-bnpl/src/app/app.routes.ts` con `loadComponent` y un `title` en español. Los parámetros de la ruta llegan como `input()`.
+2. Crea su carpeta en el área que le toca, dentro de `sys-bnpl/src/app/features/pages`, con los archivos que describe `AGENTS.md`: componente, html, css, prueba, servicio y variables. El componente es independiente, sin `NgModule`.
+3. Agrégala en las rutas de su área, o en `sys-bnpl/src/app/app.routes.ts` si va suelta, con `loadComponent` y un `title` en español. Los parámetros de la ruta llegan como `input()`.
 4. Diseña todos sus estados: cargando, con datos, vacío, error y, si hay un pago, confirmado, rechazado y en espera.
-5. Escribe `<screen>.spec.ts` y ejecuta `npm test` y `npm run build`.
+5. Escribe su prueba con `render`, de `sys-bnpl/src/app/testing.spec-helper.ts`; si tiene un servicio nuevo, agrégalo allí. Ejecuta `npm test` y `npm run build`.
 
 ## Reglas
 - **Estado:** con `signal` y `computed`. Plantillas con `@if` y `@for`.
-- **Backend:** siempre por `/api`, desde un servicio y no desde el componente.
+- **Backend:** siempre por `ApiService`, desde un servicio y no desde el componente.
 - **Dinero:** llega en céntimos. El front solo le da formato: no suma cuotas, moras ni totales.
 - **Pagos:** volver de la pasarela no prueba nada. Muestra «en espera» hasta que el backend confirme.
 - **Direcciones externas:** solo redirige a las que devuelve el backend, nunca a una que llegue en la URL.
