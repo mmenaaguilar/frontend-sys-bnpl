@@ -1,0 +1,26 @@
+<div class="page-width">
+  <div class="pitch">
+    <h1>Compra hoy y paga en 4 cuotas, sin tarjeta de crédito.</h1>
+    <p>
+      Elige sys-bnpl al pagar en una tienda afiliada. Te traeremos aquí para confirmar tu compra.
+    </p>
+    <div class="actions">
+      <a class="button" routerLink="/" fragment="how-it-works">Ver cómo funciona</a>
+      <a class="button secondary" routerLink="/" fragment="stores">Tengo una tienda</a>
+    </div>
+  </div>
+  <figure>
+    <figcaption>
+      Una compra de <strong>{{ example.total | money }}</strong>
+    </figcaption>
+    <ol>
+      @for (item of example.installments; track item.when) {
+        <li>
+          <span class="bar"></span>
+          <strong>{{ item.amount | money }}</strong>
+          <span>{{ item.when }}</span>
+        </li>
+      }
+    </ol>
+  </figure>
+</div>

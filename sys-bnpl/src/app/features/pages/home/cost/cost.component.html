@@ -1,0 +1,20 @@
+<div class="page-width">
+  <div>
+    <h2 class="section-title">Pagas lo mismo que cuesta</h2>
+    <p>Sin intereses ni comisiones para ti. Solo hay un cargo si te atrasas, y tiene un tope.</p>
+  </div>
+  <dl>
+    <div>
+      <dt>Intereses</dt>
+      <dd>S/ 0.00</dd>
+    </div>
+    <div>
+      <dt>Por cada cuota atrasada</dt>
+      <dd>{{ rules.lateFee | money }}</dd>
+    </div>
+    <div>
+      <dt>Lo máximo por compra</dt>
+      <dd>{{ rules.maxLateFee | money }}</dd>
+    </div>
+  </dl>
+</div>

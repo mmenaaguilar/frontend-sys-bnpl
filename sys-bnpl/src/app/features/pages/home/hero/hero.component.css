@@ -1,0 +1,102 @@
+:host {
+  display: block;
+  padding-block: clamp(2.5rem, 7vw, 6rem);
+}
+
+.page-width {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  align-items: center;
+  gap: clamp(2.5rem, 6vw, 5rem);
+}
+
+.pitch {
+  display: grid;
+  gap: 1.5rem;
+}
+
+h1 {
+  font-size: clamp(2.25rem, 1.6rem + 2.8vw, 3.5rem);
+  line-height: 1.05;
+}
+
+p {
+  max-width: 45ch;
+  font-size: 1.125rem;
+  color: var(--ink-soft);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+figure {
+  margin: 0;
+  padding: clamp(1.5rem, 5vw, 2.5rem);
+  border-radius: 28px;
+  color: var(--on-ink-soft);
+  background: var(--ink);
+}
+
+figcaption strong {
+  color: var(--surface);
+}
+
+ol {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(0.5rem, 2vw, 1rem);
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: grid;
+  font-size: 0.875rem;
+}
+
+li strong {
+  font-size: clamp(0.875rem, 0.6rem + 1vw, 1.0625rem);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--surface);
+}
+
+.bar {
+  height: clamp(8rem, 20vw, 13rem);
+  margin-bottom: 0.875rem;
+  border-radius: 14px;
+  background: var(--ink-line);
+}
+
+li:first-child .bar {
+  background: var(--paid);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bar {
+    transform-origin: bottom;
+    animation: fill 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+
+  li:nth-child(2) .bar {
+    animation-delay: 0.12s;
+  }
+
+  li:nth-child(3) .bar {
+    animation-delay: 0.24s;
+  }
+
+  li:nth-child(4) .bar {
+    animation-delay: 0.36s;
+  }
+
+  @keyframes fill {
+    from {
+      transform: scaleY(0);
+    }
+  }
+}

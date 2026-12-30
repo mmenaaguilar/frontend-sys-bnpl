@@ -1,0 +1,20 @@
+<div class="page-width">
+  <div>
+    <h2 class="section-title">Tu cupo crece si pagas a tiempo</h2>
+    <p>
+      Ganas puntos al terminar de pagar sin atrasos una compra de
+      {{ rules.minimumPurchase | money }} o más. Con ellos sube tu cupo, con
+      {{ rules.limitWaitDays }} días de espera entre cada subida, y puedes tener hasta
+      {{ rules.maxActivePurchases }} compras a la vez.
+    </p>
+  </div>
+  <ol>
+    @for (level of levels; track level.points) {
+      <li>
+        <strong>{{ level.limit | money }}</strong>
+        <span class="bar"></span>
+        <span>{{ level.points }} puntos</span>
+      </li>
+    }
+  </ol>
+</div>

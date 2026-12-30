@@ -3,7 +3,7 @@ import { render } from '../../../testing.spec-helper';
 import { ShellComponent } from './shell.component';
 
 describe('ShellComponent', () => {
-  it('pone la cabecera sobre el contenido', async () => {
+  it('pone el contenido entre la cabecera y el pie', async () => {
     const page = await render(
       ShellComponent,
       {},
@@ -14,6 +14,6 @@ describe('ShellComponent', () => {
       },
     );
 
-    expect(page.element.querySelector('app-header + main')).not.toBeNull();
+    expect(page.element.querySelector('app-header + main + app-footer')).not.toBeNull();
   });
 });

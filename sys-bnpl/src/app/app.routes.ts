@@ -25,6 +25,12 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./features/pages/home/home.component').then((file) => file.HomeComponent),
       },
+      {
+        path: 'docs',
+        title: 'Documentación | sys-bnpl',
+        loadComponent: () =>
+          import('./features/pages/docs/docs.component').then((file) => file.DocsComponent),
+      },
       ...accountRoutes,
       ...purchasesRoutes,
       ...businessRoutes,

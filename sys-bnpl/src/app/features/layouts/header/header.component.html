@@ -1,10 +1,19 @@
 <header>
-  <a class="brand" routerLink="/">
+  <a class="brand" routerLink="/" (click)="isOpen.set(false)">
     <img src="favicon.svg" alt="" width="32" height="32" />
     sys-bnpl
   </a>
-  @if (session.account(); as account) {
-    <nav aria-label="Cuenta">
+  <button
+    class="toggle"
+    type="button"
+    aria-controls="menu"
+    [attr.aria-expanded]="isOpen()"
+    (click)="isOpen.set(!isOpen())"
+  >
+    Menú
+  </button>
+  <nav id="menu" aria-label="Principal" [class.open]="isOpen()" (click)="isOpen.set(false)">
+    @if (session.account(); as account) {
       <span>{{ account.name ?? account.email }}</span>
       @if (session.customer()) {
         <a routerLink="/credits">Mis compras</a>
@@ -18,11 +27,15 @@
       @if (session.admin()) {
         <a routerLink="/admin">Gestión</a>
       }
-      <button type="button" (click)="signOut()">Salir</button>
-    </nav>
-  } @else {
-    <p>Dinero de prueba</p>
-  }
+      <a routerLink="/docs">Documentación</a>
+      <button class="link" type="button" (click)="signOut()">Salir</button>
+    } @else {
+      <a routerLink="/" fragment="how-it-works">Cómo funciona</a>
+      <a routerLink="/" fragment="stores">Para tiendas</a>
+      <a routerLink="/docs">Documentación</a>
+      <a class="button" routerLink="/login">Entrar</a>
+    }
+  </nav>
   @if (problem()) {
     <p role="alert">{{ problem() }}</p>
   }

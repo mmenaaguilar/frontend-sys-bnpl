@@ -9,6 +9,9 @@
   --success: #0b7a51;
   --warning: #8f5600;
   --danger: #b3261e;
+  --paid: #5be0a5;
+  --on-ink-soft: #b9c2d6;
+  --ink-line: #3b4766;
   --radius: 14px;
   --page: 64rem;
   font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
@@ -47,6 +50,19 @@ a {
 :focus-visible {
   outline: 3px solid var(--brand);
   outline-offset: 2px;
+}
+
+.page-width {
+  max-width: var(--page);
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+.section-title {
+  font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
 .button {

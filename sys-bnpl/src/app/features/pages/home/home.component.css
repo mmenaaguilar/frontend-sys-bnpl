@@ -1,37 +1,7 @@
 :host {
-  display: grid;
-  gap: 1.25rem;
-}
-
-h1 {
-  max-width: 20ch;
-}
-
-p {
-  max-width: 55ch;
-  color: var(--ink-soft);
-}
-
-ol {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
-  gap: 1rem;
-  margin: 1.5rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-li {
-  padding-top: 1rem;
-  border-top: 6px solid var(--line);
-  color: var(--ink-soft);
-}
-
-li:first-child {
-  border-color: var(--brand);
-}
-
-strong {
+  --section: clamp(3rem, 7vw, 5.5rem);
   display: block;
-  color: var(--ink);
+  width: 100cqw;
+  margin-block: calc(-1 * var(--page-padding));
+  margin-inline: calc(50% - 50cqw);
 }

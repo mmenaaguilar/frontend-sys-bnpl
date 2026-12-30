@@ -1,0 +1,56 @@
+:host {
+  display: block;
+  padding-block: var(--section);
+  color: var(--on-ink-soft);
+  background: var(--ink);
+}
+
+.page-width {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 2.5rem clamp(2rem, 6vw, 5rem);
+}
+
+.pitch {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 1.25rem;
+}
+
+h2,
+strong {
+  color: var(--surface);
+}
+
+p {
+  max-width: 45ch;
+}
+
+.button {
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.button:hover {
+  background: var(--line);
+}
+
+.button:focus-visible {
+  outline-color: var(--paid);
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--ink-line);
+}
+
+strong {
+  display: block;
+}

@@ -23,6 +23,33 @@ describe('HeaderComponent', () => {
     expect(page.text()).not.toContain('Gestión');
   });
 
+  it('sin sesión ofrece entrar y la documentación', async () => {
+    const page = await render(
+      HeaderComponent,
+      {},
+      {
+        getAccount: async () => {
+          throw new ApiError('Sin sesión.', 401);
+        },
+      },
+    );
+    const paths = [...page.element.querySelectorAll('nav a')].map((link) =>
+      link.getAttribute('href'),
+    );
+
+    expect(paths).toEqual(['/#how-it-works', '/#stores', '/docs', '/login']);
+  });
+
+  it('el botón Menú abre los enlaces y elegir uno los cierra', async () => {
+    const page = await open('customer');
+    const toggle = page.element.querySelector('.toggle');
+    await page.click('Menú');
+    expect(toggle?.getAttribute('aria-expanded')).toBe('true');
+
+    await page.click('Documentación');
+    expect(toggle?.getAttribute('aria-expanded')).toBe('false');
+  });
+
   it('cierra la sesión', async () => {
     const signOut = vi.fn(async () => undefined);
     const page = await open('owner', { signOut });
@@ -30,7 +57,7 @@ describe('HeaderComponent', () => {
     await page.click('Salir');
 
     expect(signOut).toHaveBeenCalled();
-    await vi.waitFor(() => expect(page.text()).toContain('Dinero de prueba'));
+    await vi.waitFor(() => expect(page.text()).toContain('Entrar'));
   });
 
   it('si no se pudo salir, lo dice y conserva la sesión', async () => {

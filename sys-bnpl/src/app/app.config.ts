@@ -1,13 +1,27 @@
+import { ViewportScroller } from '@angular/common';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
-import { type ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
-import { provideRouter, withComponentInputBinding } from '@angular/router';
+import {
+  type ApplicationConfig,
+  inject,
+  provideBrowserGlobalErrorListeners,
+  provideEnvironmentInitializer,
+} from '@angular/core';
+import { provideRouter, withComponentInputBinding, withInMemoryScrolling } from '@angular/router';
 import { sessionInterceptor } from '@core/interceptors/session.interceptor';
 import { routes } from './app.routes';
+
+/** Alto de la cabecera fija, para que no tape la sección a la que lleva un enlace. */
+const HEADER_HEIGHT = 64;
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideRouter(routes, withComponentInputBinding()),
+    provideRouter(
+      routes,
+      withComponentInputBinding(),
+      withInMemoryScrolling({ anchorScrolling: 'enabled', scrollPositionRestoration: 'enabled' }),
+    ),
+    provideEnvironmentInitializer(() => inject(ViewportScroller).setOffset([0, HEADER_HEIGHT])),
     provideHttpClient(withInterceptors([sessionInterceptor])),
   ],
 };

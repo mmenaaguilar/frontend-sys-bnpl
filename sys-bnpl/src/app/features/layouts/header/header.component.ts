@@ -12,6 +12,8 @@ import { errorMessage } from '@core/utils/api-error';
 export class HeaderComponent {
   protected readonly session = inject(SessionService);
   protected readonly problem = signal('');
+  /** En pantallas angostas, los enlaces se abren con un botón. */
+  protected readonly isOpen = signal(false);
   private readonly router = inject(Router);
 
   constructor() {

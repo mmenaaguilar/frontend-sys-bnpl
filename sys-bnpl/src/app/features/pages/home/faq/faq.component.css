@@ -1,0 +1,26 @@
+:host {
+  display: block;
+  padding-block: var(--section);
+}
+
+.page-width {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 1.5rem clamp(2rem, 6vw, 5rem);
+}
+
+details {
+  border-top: 1px solid var(--line);
+}
+
+summary {
+  padding-block: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+p {
+  max-width: 60ch;
+  padding-bottom: 1.25rem;
+  color: var(--ink-soft);
+}
