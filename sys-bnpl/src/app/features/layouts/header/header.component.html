@@ -8,8 +8,8 @@
       @if (world(); as current) {
         <span class="pill" [class.right]="current === 'stores'"></span>
       }
-      <a routerLink="/" [attr.aria-current]="world() === 'client' ? 'page' : null">Clientes</a>
-      <a routerLink="/stores" [attr.aria-current]="world() === 'stores' ? 'page' : null">Tiendas</a>
+      <a routerLink="/" [attr.aria-current]="world() === 'client' ? 'true' : null">Clientes</a>
+      <a routerLink="/stores" [attr.aria-current]="world() === 'stores' ? 'true' : null">Tiendas</a>
     </nav>
   }
   @if (session.account(); as account) {

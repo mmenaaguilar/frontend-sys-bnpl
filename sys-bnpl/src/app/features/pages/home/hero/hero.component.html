@@ -12,7 +12,7 @@
     @if (session.customer()) {
       <a class="button" routerLink="/credits">Ver mis compras</a>
     } @else {
-      <a class="button" routerLink="/login">Crear mi cuenta</a>
+      <a class="button" routerLink="/login" [queryParams]="{ method: 'code' }">Crear mi cuenta</a>
     }
   </div>
   <app-installment-simulator />

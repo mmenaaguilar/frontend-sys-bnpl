@@ -40,6 +40,10 @@ describe('LoginComponent', () => {
     }
     await page.click(button);
   };
+  const askCode = async (page: Page) => {
+    await vi.waitFor(() => page.click('Código por correo'));
+    await fill(page, { email: 'nora@example.com' }, 'Enviar código');
+  };
   const url = () => TestBed.inject(Router).url;
   const see = (page: Page, text: string) => vi.waitFor(() => expect(page.text()).toContain(text));
   const seeUrl = (expected: string) => vi.waitFor(() => expect(url()).toBe(expected));
@@ -47,7 +51,7 @@ describe('LoginComponent', () => {
   it('entra con el código y vuelve a la compra', async () => {
     const signIn = vi.fn(async () => account('customer'));
     const page = await open({ signIn });
-    await fill(page, { email: 'nora@example.com' }, 'Enviar código');
+    await askCode(page);
     await see(page, 'Enviamos 6 números a nora@example.com');
 
     await fill(page, { code: '482 913' }, 'Entrar');
@@ -58,7 +62,7 @@ describe('LoginComponent', () => {
   it('la primera vez pide los datos antes de seguir', async () => {
     const completeProfile = vi.fn(async () => account('customer'));
     const page = await open({ signIn: async () => account('newcomer'), completeProfile });
-    await fill(page, { email: 'nora@example.com' }, 'Enviar código');
+    await askCode(page);
     await fill(page, { code: '482913' }, 'Entrar');
     await see(page, 'Completa tus datos');
     expect(url()).toBe('/');
@@ -76,7 +80,7 @@ describe('LoginComponent', () => {
         throw new ApiError('El código no es correcto.', 422);
       },
     });
-    await fill(page, { email: 'nora@example.com' }, 'Enviar código');
+    await askCode(page);
     await fill(page, { code: '000000' }, 'Entrar');
     await see(page, 'El código no es correcto.');
 
@@ -85,21 +89,44 @@ describe('LoginComponent', () => {
     await see(page, 'El anterior ya no sirve');
   });
 
-  it('entra con contraseña y conserva el correo ya escrito', async () => {
+  it('empieza con correo y contraseña', async () => {
     const signInWithPassword = vi.fn(async () => account('customer'));
     const page = await open({ signInWithPassword });
-    await fill(page, { email: 'nora@example.com' }, 'Entrar con contraseña');
-    await see(page, 'Entra con tu contraseña');
-    expect(page.element.querySelector<HTMLInputElement>('#email')?.value).toBe('nora@example.com');
+    await see(page, 'Inicia sesión');
+    expect(page.text()).not.toContain('Para probar');
 
-    await fill(page, { password: 'cuatro llamas corren' }, 'Entrar');
+    await fill(page, { email: 'nora@example.com', password: 'cuatro llamas corren' }, 'Ingresar');
     expect(signInWithPassword).toHaveBeenCalledWith('nora@example.com', 'cuatro llamas corren');
     await seeUrl('/checkout/order-1');
   });
 
+  it('al cambiar de forma de entrar conserva el correo escrito', async () => {
+    const page = await open();
+    const email = () => page.element.querySelector<HTMLInputElement>('#email')?.value;
+    await fill(page, { email: 'nora@example.com' }, 'Código por correo');
+    await see(page, 'Entra con un código');
+    expect(email()).toBe('nora@example.com');
+
+    await page.click('Contraseña');
+    await see(page, 'Inicia sesión');
+    expect(email()).toBe('nora@example.com');
+  });
+
+  it('para crear una cuenta empieza con el código', async () => {
+    const page = await open({}, { method: 'code' });
+
+    await see(page, 'Si es tu primera vez, así creas tu cuenta');
+  });
+
+  it('a quien viene de una tienda le habla de vender', async () => {
+    const page = await open({}, { returnTo: '/business/register' });
+
+    await see(page, 'Vende en cuotas. Cobra completo.');
+  });
+
   it('ofrece Google solo si está activo y recuerda la compra', async () => {
     const page = await open({ getLoginMethods: async () => ['code', 'google'] });
-    await see(page, 'Continuar con Google');
+    await see(page, 'Google');
 
     const link = page.element.querySelector('a');
     expect(link?.getAttribute('href')).toBe('/api/auth/google?returnTo=%2Fcheckout%2Forder-1');
@@ -109,7 +136,7 @@ describe('LoginComponent', () => {
     const page = await open({}, { google: 'failed' });
     await see(page, 'No pudimos entrar con Google');
 
-    expect(page.text()).not.toContain('Continuar con Google');
+    expect(page.element.querySelector('[href*=google]')).toBeNull();
   });
 
   it('el administrador sin datos entra a la gestión, pero no compra', async () => {

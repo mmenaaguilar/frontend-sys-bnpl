@@ -6,7 +6,9 @@ describe('landingWorld', () => {
   it.each([
     { url: '/', world: 'client' },
     { url: '/stores#integration', world: 'stores' },
-    { url: '/login', world: undefined },
+    { url: '/login', world: 'client' },
+    { url: '/login?returnTo=%2Fbusiness%2Fregister', world: 'stores' },
+    { url: '/credits', world: undefined },
   ])('reconoce $url', async ({ url, world }) => {
     TestBed.configureTestingModule({ providers: [provideRouter([{ path: '**', children: [] }])] });
     const current = TestBed.runInInjectionContext(landingWorld);

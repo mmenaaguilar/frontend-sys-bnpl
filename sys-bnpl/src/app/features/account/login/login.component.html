@@ -1,79 +1,106 @@
-@switch (step()) {
-  @case ('email') {
-    <h1>Entra para pagar en cuotas</h1>
-    <p>Te enviaremos un código a tu correo.</p>
-    <app-form-generic
-      #form
-      [fields]="emailFields()"
-      action="Enviar código"
-      hasFocus
-      isWide
-      [isSending]="isSending()"
-      (send)="sendCode($event['email'])"
-    />
-    <div class="options">
-      <button type="button" class="link" (click)="usePassword(form.values()['email'])">
-        Entrar con contraseña
-      </button>
-    </div>
-    @if (hasGoogle()) {
-      <a class="button secondary" [href]="googleUrl()">Continuar con Google</a>
+<div class="columns" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+<div class="page-width">
+  <p class="slogan figure on-field">
+    @if (isForStore()) {
+      <span>Vende en cuotas.</span>&ngsp;<span>Cobra completo.</span>
+    } @else {
+      <span>Compra hoy.</span>&ngsp;<span>Paga en 4 cuotas.</span>
     }
-    @if (isDevelopment) {
-      <app-notice-generic>
-        Para probar usa ana&#64;example.com, luis&#64;example.com o rosa&#64;example.com. El código
-        aparece en la consola del backend.
-      </app-notice-generic>
+  </p>
+  <section class="panel">
+    @switch (step()) {
+      @case ('password') {
+        <h1>Inicia sesión</h1>
+        <app-form-generic
+          #form
+          [fields]="passwordFields()"
+          action="Ingresar"
+          hasFocus
+          isWide
+          [isSending]="isSending()"
+          (send)="signInWithPassword($event['email'], $event['password'])"
+        />
+        <p class="divider">o inicia sesión con</p>
+        <div class="others">
+          @if (hasGoogle()) {
+            <a class="other" [href]="googleUrl()"
+              ><img src="google.svg" alt="" width="20" height="20" />Google</a
+            >
+          }
+          <button type="button" class="other" (click)="choose('email', form.values()['email'])">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2.5" />
+              <path d="m4 7.5 8 6 8-6" />
+            </svg>
+            Código por correo
+          </button>
+        </div>
+        <p class="hint">¿Es tu primera vez u olvidaste tu contraseña? Entra con un código.</p>
+      }
+      @case ('email') {
+        <h1>Entra con un código</h1>
+        <p>Te lo enviaremos a tu correo. Si es tu primera vez, así creas tu cuenta.</p>
+        <app-form-generic
+          #form
+          [fields]="emailFields()"
+          action="Enviar código"
+          hasFocus
+          isWide
+          [isSending]="isSending()"
+          (send)="sendCode($event['email'])"
+        />
+        <p class="divider">o inicia sesión con</p>
+        <div class="others">
+          @if (hasGoogle()) {
+            <a class="other" [href]="googleUrl()"
+              ><img src="google.svg" alt="" width="20" height="20" />Google</a
+            >
+          }
+          <button type="button" class="other" (click)="choose('password', form.values()['email'])">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <rect x="4" y="10.5" width="16" height="10" rx="2.5" />
+              <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" />
+            </svg>
+            Contraseña
+          </button>
+        </div>
+      }
+      @case ('code') {
+        <h1>Escribe tu código</h1>
+        <p>Enviamos 6 números a {{ sentTo() }}. Vencen en 10 minutos.</p>
+        <app-form-generic
+          [fields]="codeFields"
+          action="Entrar"
+          hasFocus
+          isWide
+          [isSending]="isSending()"
+          (send)="signIn($event['code'])"
+        />
+        <div class="options">
+          <button type="button" class="link" [disabled]="isSending()" (click)="resend()">
+            Enviar otro código
+          </button>
+          <button type="button" class="link" (click)="choose('email', '')">Usar otro correo</button>
+        </div>
+      }
+      @case ('profile') {
+        <h1>Completa tus datos</h1>
+        <p>Solo te los pedimos una vez. Cada DNI puede tener una sola cuenta.</p>
+        <app-form-generic
+          [fields]="profileFields"
+          action="Continuar"
+          hasFocus
+          isWide
+          [isSending]="isSending()"
+          (send)="completeProfile($event['name'], $event['dni'])"
+        />
+        @if (isAdmin()) {
+          <p>Los necesitas para comprar o vender, no para administrar.</p>
+          <a routerLink="/admin">Ir al panel de gestión</a>
+        }
+      }
     }
-  }
-  @case ('code') {
-    <h1>Escribe tu código</h1>
-    <p>Enviamos 6 números a {{ sentTo() }}. Vencen en 10 minutos.</p>
-    <app-form-generic
-      [fields]="codeFields"
-      action="Entrar"
-      hasFocus
-      isWide
-      [isSending]="isSending()"
-      (send)="signIn($event['code'])"
-    />
-    <div class="options">
-      <button type="button" class="link" [disabled]="isSending()" (click)="resend()">
-        Enviar otro código
-      </button>
-      <button type="button" class="link" (click)="useEmail()">Usar otro correo</button>
-    </div>
-  }
-  @case ('password') {
-    <h1>Entra con tu contraseña</h1>
-    <p>Si no creaste una o la olvidaste, entra con un código.</p>
-    <app-form-generic
-      [fields]="passwordFields()"
-      action="Entrar"
-      hasFocus
-      isWide
-      [isSending]="isSending()"
-      (send)="signInWithPassword($event['email'], $event['password'])"
-    />
-    <div class="options">
-      <button type="button" class="link" (click)="useEmail()">Entrar con un código</button>
-    </div>
-  }
-  @case ('profile') {
-    <h1>Completa tus datos</h1>
-    <p>Solo te los pedimos una vez. Cada DNI puede tener una sola cuenta.</p>
-    <app-form-generic
-      [fields]="profileFields"
-      action="Continuar"
-      hasFocus
-      isWide
-      [isSending]="isSending()"
-      (send)="completeProfile($event['name'], $event['dni'])"
-    />
-    @if (isAdmin()) {
-      <p>Los necesitas para comprar o vender, no para administrar.</p>
-      <a routerLink="/admin">Ir al panel de gestión</a>
-    }
-  }
-}
-<app-feedback-generic [notice]="notice()" [problem]="problem()" />
+
+    <app-feedback-generic [notice]="notice()" [problem]="problem()" />
+  </section>
+</div>
