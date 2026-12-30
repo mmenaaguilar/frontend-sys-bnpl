@@ -8,11 +8,14 @@ export const COMMISSION_PERCENT = 8;
 /** Montos del simulador, en soles. */
 export const SALE = { min: 50, max: 600, step: 10, initial: 300 };
 
-/** Pedidos inventados para la ventana de la portada. El primero llega mientras se mira. */
-export const EXAMPLE_ORDERS = [
-  { id: 'A-1042', product: 'Zapatillas de montaña', amount: soles(300) },
-  { id: 'A-1041', product: 'Casaca impermeable', amount: soles(240) },
-  { id: 'A-1040', product: 'Mochila de 30 litros', amount: soles(160) },
+/** Ventas inventadas para el panel de la portada, en orden de llegada. Al terminar, se repiten. */
+export const EXAMPLE_SALES = [
+  { product: 'Mochila de 30 litros', amount: soles(160) },
+  { product: 'Casaca impermeable', amount: soles(240) },
+  { product: 'Zapatillas de montaña', amount: soles(300) },
+  { product: 'Bolsa de dormir', amount: soles(180) },
+  { product: 'Bastones de caminata', amount: soles(120) },
+  { product: 'Carpa para 2 personas', amount: soles(280) },
 ];
 
 /** Pasos de una venta, en orden. */

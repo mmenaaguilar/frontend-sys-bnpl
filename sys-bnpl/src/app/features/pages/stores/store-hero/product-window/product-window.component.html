@@ -1,7 +1,9 @@
 <div
   class="window"
   role="img"
-  aria-label="Ejemplo del panel de una tienda: llega un pedido de S/ 300.00, el cliente lo paga y ya se puede entregar."
+  aria-label="Ejemplo del panel de una tienda: llegan pedidos, los clientes los pagan y ya se pueden entregar."
+  (mouseenter)="isPaused.set(true)"
+  (mouseleave)="isPaused.set(false)"
 >
   <div class="top">
     <strong>Tienda de ejemplo</strong>

@@ -50,6 +50,7 @@
 }
 
 .orders {
+  overflow: hidden;
   min-height: 13.5rem;
 }
 
@@ -116,8 +117,13 @@
 
   @keyframes arrive {
     from {
+      min-height: 0;
+      max-height: 0;
       opacity: 0;
-      transform: translateY(-1.5rem);
+    }
+
+    to {
+      max-height: 8rem;
     }
   }
 
