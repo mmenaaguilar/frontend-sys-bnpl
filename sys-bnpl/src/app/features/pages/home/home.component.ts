@@ -6,7 +6,6 @@ import { ForCustomersComponent } from './for-customers/for-customers.component';
 import { HeroComponent } from './hero/hero.component';
 import { IntegrationComponent } from './integration/integration.component';
 import { PaymentMethodsComponent } from './payment-methods/payment-methods.component';
-import { PricingComponent } from './pricing/pricing.component';
 import { SalePathComponent } from './sale-path/sale-path.component';
 
 /** Página de inicio: ofrece sys-bnpl a las tiendas y explica qué gana su cliente. */
@@ -18,7 +17,6 @@ import { SalePathComponent } from './sale-path/sale-path.component';
     SalePathComponent,
     IntegrationComponent,
     ControlComponent,
-    PricingComponent,
     ForCustomersComponent,
     FaqComponent,
     ClosingComponent,

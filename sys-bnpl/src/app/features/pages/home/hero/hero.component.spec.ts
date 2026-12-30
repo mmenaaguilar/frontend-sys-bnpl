@@ -6,7 +6,7 @@ describe('HeroComponent', () => {
     const page = await render(HeroComponent, {}, {});
 
     expect(page.text()).toContain('Vende en cuotas. Cobra completo.');
-    expect(page.text()).toContain('8 % de comisión');
+    expect(page.text()).toContain('8 % por venta');
     expect(page.element.querySelector('a')?.pathname).toBe('/business/register');
   });
 });

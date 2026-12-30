@@ -3,13 +3,14 @@
     <p class="tag">Entorno de prueba: dinero ficticio</p>
     <h1>Vende en cuotas. <em>Cobra completo.</em></h1>
     <p class="lead">
-      Tu cliente paga en 4 partes, sin tarjeta de crédito. Tú recibes la venta completa, menos
-      {{ rules.commissionPercent }} % de comisión.
+      Tu cliente paga en 4 partes, sin tarjeta de crédito. Tú recibes la venta completa, menos una
+      comisión.
     </p>
     <div class="actions">
       <a class="button" routerLink="/business/register">Registrar mi tienda</a>
       <a class="button secondary" routerLink="/" fragment="integration">Ver la integración</a>
     </div>
   </div>
+  <app-pricing id="pricing" />
   <app-product-window />
 </div>

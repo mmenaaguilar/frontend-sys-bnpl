@@ -1,8 +1,11 @@
 <div class="page-width">
   <p>Tus clientes pagan con sus medios de siempre, en modo de prueba</p>
   <ul>
-    @for (method of methods; track method) {
-      <li>{{ method }}</li>
+    @for (method of methods; track method.name) {
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="method.logo" /></svg>
+        {{ method.name }}
+      </li>
     }
   </ul>
 </div>
