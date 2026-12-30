@@ -1,5 +1,6 @@
 :host {
   position: relative;
+  isolation: isolate;
   display: block;
   padding-block: clamp(3.5rem, 8vw, 6.5rem) var(--section);
   overflow: hidden;
