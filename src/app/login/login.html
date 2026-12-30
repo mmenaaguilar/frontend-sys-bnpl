@@ -107,11 +107,10 @@
       />
       <button class="button" [disabled]="isSending()">Continuar</button>
     </form>
-  }
-  @case ('admin') {
-    <h1>Entraste como administrador</h1>
-    <p>Para comprar o registrar una tienda, sal y entra con otro correo.</p>
-    <a class="button" routerLink="/admin">Ir al panel de gestión</a>
+    @if (isAdmin()) {
+      <p>Los necesitas para comprar o vender, no para administrar.</p>
+      <a routerLink="/admin">Ir al panel de gestión</a>
+    }
   }
 }
 <div aria-live="polite">

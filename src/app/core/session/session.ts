@@ -14,9 +14,15 @@ export class Session {
   private loading: Promise<void> | undefined;
 
   readonly account = this.current.asReadonly();
+  /** Cualquier cuenta con sus datos completos puede comprar. */
   readonly customer = computed(() => {
     const account = this.current();
-    return account?.role === 'customer' ? account : undefined;
+    return account?.name && account.role !== 'newcomer' ? account : undefined;
+  });
+
+  readonly managesStores = computed(() => {
+    const role = this.customer()?.role;
+    return role !== undefined && role !== 'customer';
   });
 
   readonly admin = computed(() => this.current()?.role === 'admin');
@@ -24,6 +30,12 @@ export class Session {
   /** Pregunta una sola vez. Si no hay conexión, la próxima vez reintenta. */
   load(): Promise<void> {
     this.loading ??= this.fetch();
+    return this.loading;
+  }
+
+  /** Vuelve a pedir la cuenta, por si cambió su rol. */
+  refresh(): Promise<void> {
+    this.loading = this.fetch();
     return this.loading;
   }
 

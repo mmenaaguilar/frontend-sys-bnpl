@@ -1,5 +1,5 @@
 import type { Routes } from '@angular/router';
-import { adminGuard, sessionGuard } from './core/session/session.guard';
+import { adminGuard, sessionGuard, storesGuard } from './core/session/session.guard';
 import { Shell } from './layout/shell';
 
 export const routes: Routes = [
@@ -52,13 +52,20 @@ export const routes: Routes = [
       {
         path: 'business',
         title: 'Mis tiendas | sys-bnpl',
-        canActivate: [sessionGuard],
+        canActivate: [storesGuard],
         loadComponent: () => import('./business/business').then((file) => file.Business),
+      },
+      {
+        path: 'business/register',
+        title: 'Registrar una tienda | sys-bnpl',
+        canActivate: [sessionGuard],
+        loadComponent: () =>
+          import('./business/register-merchant').then((file) => file.RegisterMerchant),
       },
       {
         path: 'business/:id',
         title: 'Tu tienda | sys-bnpl',
-        canActivate: [sessionGuard],
+        canActivate: [storesGuard],
         loadComponent: () =>
           import('./merchant-detail/merchant-detail').then((file) => file.MerchantDetail),
       },

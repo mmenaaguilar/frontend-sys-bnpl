@@ -15,7 +15,10 @@ import { RouterLink } from '@angular/router';
       <li><strong>En 30 días</strong>Tercera cuota.</li>
       <li><strong>En 45 días</strong>Última cuota.</li>
     </ol>
-    <p>¿Tienes una tienda? <a routerLink="/business">Regístrala</a> y ofrece pagar en cuotas.</p>
+    <p>
+      ¿Tienes una tienda? <a routerLink="/business">Regístrate como dueño</a> y ofrece pagar en
+      cuotas.
+    </p>
   `,
   styles: `
     :host {

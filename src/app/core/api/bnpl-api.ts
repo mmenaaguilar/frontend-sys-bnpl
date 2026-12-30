@@ -6,6 +6,7 @@ import { ApiError } from './api-error';
 import type {
   Account,
   ChargeOutcome,
+  Company,
   Credit,
   CreditProfile,
   Merchant,
@@ -112,8 +113,9 @@ export class BnplApi {
     return this.send(this.http.get<Merchant[]>(path`/business/merchants`));
   }
 
+  /** Con la primera, un cliente pasa a ser dueño. */
   registerMerchant(
-    settings: MerchantSettings,
+    settings: MerchantSettings & { readonly company: Company },
   ): Promise<MerchantCredentials & { readonly merchant: Merchant }> {
     return this.send(
       this.http.post<MerchantCredentials & { merchant: Merchant }>(
@@ -125,6 +127,15 @@ export class BnplApi {
 
   updateMerchant(id: string, settings: MerchantSettings): Promise<Merchant> {
     return this.send(this.http.put<Merchant>(path`/business/merchants/${id}`, settings));
+  }
+
+  updateCompany(id: string, company: Company): Promise<Merchant> {
+    return this.send(this.http.put<Merchant>(path`/business/merchants/${id}/company`, company));
+  }
+
+  /** Desvincula la tienda para siempre. */
+  closeMerchant(id: string): Promise<Merchant> {
+    return this.send(this.http.post<Merchant>(path`/business/merchants/${id}/close`, {}));
   }
 
   /** Crea otra clave y la anterior deja de servir. */

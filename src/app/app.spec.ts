@@ -66,6 +66,32 @@ describe('App', () => {
     expect(TestBed.inject(Router).url).toBe('/');
   });
 
+  it('un cliente que busca sus tiendas pasa a registrarse como dueño', async () => {
+    const element = await open('/business', {
+      id: '1',
+      name: 'Nora Paz',
+      role: 'customer',
+      hasPassword: false,
+    });
+
+    expect(TestBed.inject(Router).url).toBe('/business/register');
+    await vi.waitFor(() => expect(element.textContent).toContain('Registrarme como dueño'));
+  });
+
+  it('el administrador con sus datos completos también compra y vende', async () => {
+    const element = await open('/business', {
+      id: '1',
+      name: 'Jefa',
+      role: 'admin',
+      hasPassword: false,
+    });
+
+    expect(TestBed.inject(Router).url).toBe('/business');
+    await vi.waitFor(() => expect(element.textContent).toContain('Gestión'));
+    expect(element.textContent).toContain('Mis compras');
+    expect(element.textContent).toContain('Mis tiendas');
+  });
+
   it('el administrador entra a la gestión', async () => {
     const element = await open('/admin', { id: '1', email: 'jefe@example.com', role: 'admin' });
 

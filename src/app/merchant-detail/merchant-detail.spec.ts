@@ -1,6 +1,6 @@
 import type { MerchantActivity, MerchantOrder } from '../core/api/api.models';
 import type { BnplApi } from '../core/api/bnpl-api';
-import { merchant, pen, render } from '../testing.spec-helper';
+import { company, merchant, pen, render } from '../testing.spec-helper';
 import { MerchantDetail } from './merchant-detail';
 
 const sold: MerchantOrder = {
@@ -72,6 +72,48 @@ describe('MerchantDetail', () => {
 
     expect(renewCredential).toHaveBeenCalledWith('store-1', 'key');
     await vi.waitFor(() => expect(page.text()).toContain('nueva'));
+  });
+
+  it('sin los datos de la empresa pide completarlos', async () => {
+    const updateCompany = vi.fn(async () => merchant);
+    const page = await open({
+      getMerchants: async () => [{ ...merchant, company: undefined }],
+      updateCompany,
+    });
+    await vi.waitFor(() => expect(page.text()).toContain('falta que completes los datos'));
+    for (const [id, value] of [
+      ['ruc', company.ruc],
+      ['legal-name', company.legalName],
+      ['address', company.address],
+      ['phone', company.phone],
+    ]) {
+      const field = page.element.querySelector<HTMLInputElement>(`#${id}`);
+      if (field) field.value = value;
+    }
+    await page.click('Guardar empresa');
+
+    expect(updateCompany).toHaveBeenCalledWith('store-1', company);
+    await vi.waitFor(() => expect(page.text()).not.toContain('falta que completes los datos'));
+  });
+
+  it('aprobada, no deja cambiar el RUC', async () => {
+    const page = await open({ getMerchants: async () => [{ ...merchant, status: 'active' }] });
+
+    await vi.waitFor(() =>
+      expect(page.element.querySelector<HTMLInputElement>('#ruc')?.readOnly).toBe(true),
+    );
+    expect(page.element.querySelector<HTMLInputElement>('#phone')?.readOnly).toBe(false);
+  });
+
+  it('desvincula la tienda solo después de confirmarlo', async () => {
+    const closeMerchant = vi.fn(async () => ({ ...merchant, status: 'closed' as const }));
+    const page = await open({ closeMerchant });
+    await vi.waitFor(() => page.click('Desvincular'));
+    expect(closeMerchant).not.toHaveBeenCalled();
+    await page.click('Sí, desvincularla');
+
+    await vi.waitFor(() => expect(page.text()).toContain('Ya no vende con sys-bnpl'));
+    expect(page.text()).not.toContain('Cambiar clave secreta');
   });
 
   it('una tienda ajena no se encuentra', async () => {

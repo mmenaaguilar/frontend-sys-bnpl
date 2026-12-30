@@ -1,10 +1,16 @@
 import { Component, computed, inject, input, resource, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { CompanyForm } from '../business/company-form';
 import { MerchantForm } from '../business/merchant-form';
 import { MERCHANT_STATUS } from '../business/merchant-status';
 import { NewCredentials } from '../business/new-credentials';
 import { errorMessage } from '../core/api/api-error';
-import type { MerchantCredentials, MerchantSettings } from '../core/api/api.models';
+import type {
+  Company,
+  Merchant,
+  MerchantCredentials,
+  MerchantSettings,
+} from '../core/api/api.models';
 import { BnplApi } from '../core/api/bnpl-api';
 import { MoneyPipe } from '../core/format/money.pipe';
 import { PeruDatePipe } from '../core/format/peru-date.pipe';
@@ -13,7 +19,15 @@ import { IntegrationGuide } from './integration-guide';
 /** Ventas, avisos, claves y ajustes de una tienda propia. */
 @Component({
   selector: 'app-merchant-detail',
-  imports: [IntegrationGuide, MerchantForm, MoneyPipe, NewCredentials, PeruDatePipe, RouterLink],
+  imports: [
+    CompanyForm,
+    IntegrationGuide,
+    MerchantForm,
+    MoneyPipe,
+    NewCredentials,
+    PeruDatePipe,
+    RouterLink,
+  ],
   templateUrl: './merchant-detail.html',
   styleUrl: './merchant-detail.css',
 })
@@ -35,6 +49,7 @@ export class MerchantDetail {
   protected readonly problem = signal('');
   protected readonly credentials = signal<MerchantCredentials | undefined>(undefined);
   protected readonly renewing = signal<'key' | 'webhook-secret' | undefined>(undefined);
+  protected readonly isClosing = signal(false);
   protected readonly labels = MERCHANT_STATUS;
   protected readonly orderLabels = {
     pending: 'El cliente aún no paga.',
@@ -56,11 +71,22 @@ export class MerchantDetail {
 
   protected update(settings: MerchantSettings): Promise<void> {
     return this.send(async () => {
-      const updated = await this.api.updateMerchant(this.id(), settings);
-      this.merchants.update((list) =>
-        list?.map((merchant) => (merchant.id === updated.id ? updated : merchant)),
-      );
+      this.replace(await this.api.updateMerchant(this.id(), settings));
       this.notice.set('Cambios guardados.');
+    });
+  }
+
+  protected updateCompany(company: Company): Promise<void> {
+    return this.send(async () => {
+      this.replace(await this.api.updateCompany(this.id(), company));
+      this.notice.set('Datos de la empresa guardados.');
+    });
+  }
+
+  protected close(): Promise<void> {
+    return this.send(async () => {
+      this.replace(await this.api.closeMerchant(this.id()));
+      this.isClosing.set(false);
     });
   }
 
@@ -86,6 +112,14 @@ export class MerchantDetail {
       else if (status) this.problem.set(`Tu tienda respondió con el código ${status}.`);
       else this.problem.set('Tu tienda no respondió. Revisa la dirección de avisos.');
     });
+  }
+
+  private replace(updated: Merchant): void {
+    this.merchants.update((list) =>
+      list?.map((merchant) =>
+        merchant.id === updated.id ? { ...merchant, ...updated } : merchant,
+      ),
+    );
   }
 
   private async send(action: () => Promise<void>): Promise<void> {

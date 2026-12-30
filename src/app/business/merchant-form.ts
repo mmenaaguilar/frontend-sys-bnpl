@@ -39,39 +39,7 @@ import type { MerchantSettings } from '../core/api/api.models';
       <button class="button" [disabled]="isSending()">{{ action() }}</button>
     </form>
   `,
-  styles: `
-    form {
-      display: grid;
-      gap: 0.5rem;
-      max-width: 34rem;
-    }
-
-    label {
-      margin-top: 0.5rem;
-      font-weight: 600;
-    }
-
-    input,
-    textarea {
-      width: 100%;
-      min-height: 3rem;
-      padding: 0.75rem 1rem;
-      border: 1px solid var(--ink-soft);
-      border-radius: 10px;
-      font: inherit;
-      color: var(--ink);
-      background: var(--surface);
-    }
-
-    p {
-      color: var(--ink-soft);
-    }
-
-    .button {
-      margin-top: 0.5rem;
-      justify-self: start;
-    }
-  `,
+  styleUrl: './form.css',
 })
 export class MerchantForm {
   readonly settings = input<MerchantSettings>();

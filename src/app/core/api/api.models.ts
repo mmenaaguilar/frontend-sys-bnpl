@@ -93,7 +93,7 @@ export interface Account {
   readonly email: string;
   readonly name?: string;
   /** `newcomer` aún no completa su nombre y su DNI. */
-  readonly role: 'newcomer' | 'customer' | 'admin';
+  readonly role: 'newcomer' | 'customer' | 'collaborator' | 'owner' | 'admin';
   readonly hasPassword: boolean;
 }
 
@@ -105,13 +105,25 @@ export interface MerchantSettings {
   readonly webhookUrl: string;
 }
 
-export type MerchantStatus = 'pending' | 'active' | 'suspended';
+/** `closed`: su dueño la desvinculó. */
+export type MerchantStatus = 'pending' | 'active' | 'suspended' | 'closed';
+
+export interface Company {
+  readonly ruc: string;
+  /** Razón social. */
+  readonly legalName: string;
+  /** Dirección fiscal. */
+  readonly address: string;
+  readonly phone: string;
+}
 
 export interface Merchant extends MerchantSettings {
   readonly id: string;
   /** Últimos caracteres de la clave secreta. */
   readonly keyHint: string;
   readonly status: MerchantStatus;
+  /** Falta en las tiendas de prueba y en las registradas antes de pedirlo. */
+  readonly company?: Company;
   readonly createdAt: string;
 }
 

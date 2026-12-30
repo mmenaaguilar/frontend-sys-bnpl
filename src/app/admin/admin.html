@@ -62,6 +62,12 @@
           <span
             >{{ labels[merchant.status] }}, registrada el {{ merchant.createdAt | peruDate }}</span
           >
+          @if (merchant.company; as company) {
+            <span>RUC {{ company.ruc }}, {{ company.legalName }}</span>
+            <span>{{ company.address }}. Teléfono {{ company.phone }}</span>
+          } @else {
+            <span>Sin datos de empresa.</span>
+          }
           <span>Vuelve a: {{ merchant.returnOrigins.join(', ') }}</span>
           <span>Avisos: {{ merchant.webhookUrl }}</span>
           @if (merchant.status === 'active') {
@@ -73,7 +79,7 @@
             >
               Suspender {{ merchant.name }}
             </button>
-          } @else {
+          } @else if (merchant.status !== 'closed') {
             <button
               class="button"
               type="button"

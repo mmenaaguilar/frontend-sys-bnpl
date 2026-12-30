@@ -1,0 +1,37 @@
+form {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 34rem;
+}
+
+label {
+  margin-top: 0.5rem;
+  font-weight: 600;
+}
+
+input,
+textarea {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--ink-soft);
+  border-radius: 10px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface);
+}
+
+input[readonly] {
+  border-color: var(--line);
+  color: var(--ink-soft);
+  background: var(--background);
+}
+
+p {
+  color: var(--ink-soft);
+}
+
+.button {
+  margin-top: 0.5rem;
+  justify-self: start;
+}
