@@ -8,9 +8,14 @@ import type {
   ChargeOutcome,
   Credit,
   CreditProfile,
+  Merchant,
+  MerchantActivity,
+  MerchantCredentials,
+  MerchantSettings,
   Order,
   Quote,
   SimulatedCharge,
+  TestDelivery,
 } from './api.models';
 
 const path = (parts: TemplateStringsArray, ...values: (string | number)[]) =>
@@ -99,6 +104,45 @@ export class BnplApi {
   /** Pide al backend que consulte a la pasarela un pago en espera. */
   async verifyPayment(reference: string): Promise<void> {
     await this.send(this.http.post(path`/payments/${reference}/verify`, {}));
+  }
+
+  /** Tiendas de quien inició sesión. */
+  getMerchants(): Promise<Merchant[]> {
+    return this.send(this.http.get<Merchant[]>(path`/business/merchants`));
+  }
+
+  registerMerchant(
+    settings: MerchantSettings,
+  ): Promise<MerchantCredentials & { readonly merchant: Merchant }> {
+    return this.send(
+      this.http.post<MerchantCredentials & { merchant: Merchant }>(
+        path`/business/merchants`,
+        settings,
+      ),
+    );
+  }
+
+  updateMerchant(id: string, settings: MerchantSettings): Promise<Merchant> {
+    return this.send(this.http.put<Merchant>(path`/business/merchants/${id}`, settings));
+  }
+
+  /** Crea otra clave y la anterior deja de servir. */
+  renewCredential(id: string, name: 'key' | 'webhook-secret'): Promise<MerchantCredentials> {
+    return this.send(
+      this.http.post<MerchantCredentials>(path`/business/merchants/${id}/${name}`, {}),
+    );
+  }
+
+  getMerchantActivity(id: string): Promise<MerchantActivity> {
+    return this.send(this.http.get<MerchantActivity>(path`/business/merchants/${id}/activity`));
+  }
+
+  async resendNotice(id: string, noticeId: string): Promise<void> {
+    await this.send(this.http.post(path`/business/merchants/${id}/notices/${noticeId}/resend`, {}));
+  }
+
+  sendTestNotice(id: string): Promise<TestDelivery> {
+    return this.send(this.http.post<TestDelivery>(path`/business/merchants/${id}/test-notice`, {}));
   }
 
   getSimulatedCharge(code: string): Promise<SimulatedCharge> {

@@ -50,6 +50,19 @@ export const routes: Routes = [
           import('./credit-detail/credit-detail').then((file) => file.CreditDetail),
       },
       {
+        path: 'business',
+        title: 'Mis tiendas | sys-bnpl',
+        canActivate: [sessionGuard],
+        loadComponent: () => import('./business/business').then((file) => file.Business),
+      },
+      {
+        path: 'business/:id',
+        title: 'Tu tienda | sys-bnpl',
+        canActivate: [sessionGuard],
+        loadComponent: () =>
+          import('./merchant-detail/merchant-detail').then((file) => file.MerchantDetail),
+      },
+      {
         path: '**',
         title: 'Página no encontrada | sys-bnpl',
         loadComponent: () => import('./not-found/not-found').then((file) => file.NotFound),

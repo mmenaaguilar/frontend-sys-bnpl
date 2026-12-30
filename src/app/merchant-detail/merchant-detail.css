@@ -1,0 +1,51 @@
+:host {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+h1 {
+  overflow-wrap: anywhere;
+}
+
+.card {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.card > .button {
+  justify-self: start;
+}
+
+.card .notice {
+  background: var(--background);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+ul {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: grid;
+  justify-items: start;
+  gap: 0.25rem;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+
+li strong {
+  color: var(--ink);
+}
+
+.late {
+  color: var(--danger);
+}

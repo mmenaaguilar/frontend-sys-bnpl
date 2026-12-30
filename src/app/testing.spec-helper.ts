@@ -5,6 +5,7 @@ import type {
   Credit,
   CreditProfile,
   InstallmentStatus,
+  Merchant,
   Money,
   Order,
   Quote,
@@ -69,6 +70,16 @@ export const creditWith = (
     status: installments[index],
   })),
 });
+
+export const merchant: Merchant = {
+  id: 'store-1',
+  name: 'Café Rosa',
+  returnOrigins: ['https://cafe.pe'],
+  webhookUrl: 'https://cafe.pe/avisos',
+  keyHint: 'wxyz',
+  status: 'pending',
+  createdAt: '2026-01-10T12:00:00Z',
+};
 
 /** Muestra una pantalla con un backend simulado. */
 export async function render(

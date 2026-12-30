@@ -97,6 +97,63 @@ export interface Account {
   readonly hasPassword: boolean;
 }
 
+export interface MerchantSettings {
+  readonly name: string;
+  /** Sitios de la tienda a los que se puede devolver al cliente. */
+  readonly returnOrigins: readonly string[];
+  /** Dirección de la tienda que recibe los avisos. */
+  readonly webhookUrl: string;
+}
+
+export type MerchantStatus = 'pending' | 'active' | 'suspended';
+
+export interface Merchant extends MerchantSettings {
+  readonly id: string;
+  /** Últimos caracteres de la clave secreta. */
+  readonly keyHint: string;
+  readonly status: MerchantStatus;
+  readonly createdAt: string;
+}
+
+/** Claves recién creadas. El backend no las vuelve a mostrar. */
+export interface MerchantCredentials {
+  readonly key?: string;
+  readonly webhookSecret?: string;
+}
+
+export interface MerchantOrder {
+  readonly id: string;
+  readonly merchantOrderId: string;
+  readonly description: string;
+  readonly status: Order['status'];
+  readonly createdAt: string;
+  readonly amount: Money;
+  readonly commission: Money;
+  readonly net: Money;
+  readonly notice?: {
+    readonly id: string;
+    readonly status: 'delivered' | 'waiting' | 'failed';
+    readonly failures: number;
+  };
+}
+
+export interface MerchantActivity {
+  readonly commissionPercent: number;
+  readonly totals: {
+    readonly sales: Money;
+    readonly returns: Money;
+    readonly commission: Money;
+    readonly net: Money;
+  };
+  readonly orders: readonly MerchantOrder[];
+}
+
+export interface TestDelivery {
+  readonly delivered: boolean;
+  /** Código con que respondió la tienda, si respondió. */
+  readonly status?: number;
+}
+
 export type ChargeOutcome =
   | { readonly status: 'ready'; readonly paymentUrl: string }
   | { readonly status: 'rejected'; readonly reason: string }

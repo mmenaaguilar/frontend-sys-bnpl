@@ -34,6 +34,8 @@ Los clientes de prueba tienen un cupo de S/ 300 y una sola compra activa. El pro
 - `/login`: entrar con un código al correo, con contraseña o con Google, si el backend lo tiene activo. La primera vez pide nombre y DNI. En desarrollo, el código aparece en la consola del backend.
 - `/checkout/:orderId`: aceptar las cuotas y pagar la primera. Aquí envía la tienda al cliente.
 - `/credits` y `/credits/:id`: compras del cliente, resultado del pago y cuotas 2 a 4.
+- `/business`: registrar una tienda y ver las propias. Las claves se muestran una sola vez.
+- `/business/:id`: ventas, avisos, direcciones y claves de una tienda, con la guía para conectarla.
 - `/simulated-gateway/charges/:code`: página de pago de la pasarela simulada.
 
 ## Comandos
