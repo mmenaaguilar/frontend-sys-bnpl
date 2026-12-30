@@ -4,12 +4,13 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "stores": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON stores/main.mjs",
+    "zapateria": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON zapateria-andina/main.mjs",
+    "tecno": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON tecno-sur/main.mjs",
     "setup": "node scripts/setup-environments.mjs",
     "build": "ng build",
     "test": "node --test \"test/**/*.test.mjs\" && ng test --watch=false",
-    "format": "prettier --write src test scripts stores proxy.conf.mjs",
-    "format:check": "prettier --check src test scripts stores proxy.conf.mjs",
+    "format": "prettier --write sys-bnpl zapateria-andina tecno-sur scripts test",
+    "format:check": "prettier --check sys-bnpl zapateria-andina tecno-sur scripts test",
     "skills:sync": "node scripts/sync-skills.mjs"
   },
   "private": true,

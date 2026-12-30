@@ -2,9 +2,9 @@ import assert from 'node:assert/strict';
 import { createHmac } from 'node:crypto';
 import { createServer } from 'node:http';
 import { afterEach, beforeEach, test } from 'node:test';
-import { STORES } from '../stores/catalog.mjs';
-import { createStoreServer } from '../stores/store-server.mjs';
-import { isValidSignature } from '../stores/webhook.mjs';
+import { createStoreServer } from '../scripts/store/store-server.mjs';
+import { isValidSignature } from '../scripts/store/webhook.mjs';
+import { store as shop } from '../zapateria-andina/store.mjs';
 
 const listen = (server) =>
   new Promise((resolve) => {
@@ -34,7 +34,7 @@ beforeEach(async () => {
       .end(JSON.stringify({ checkoutUrl: 'http://localhost:4200/checkout/1' }));
   });
   store = createStoreServer({
-    ...STORES[0],
+    ...shop,
     key: 'private-key',
     webhookSecret: 'secret',
     backendUrl: await listen(backend),

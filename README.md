@@ -1,6 +1,11 @@
 # sys-bnpl: front
 
-Checkout alojado para comprar hoy y pagar en 4 cuotas. Hecho con Angular 22. El dinero es siempre de prueba.
+Checkout alojado para comprar hoy y pagar en 4 cuotas. El dinero es siempre de prueba.
+
+Son tres proyectos en un repositorio, con una sola instalación:
+- `sys-bnpl`: la aplicación, hecha con Angular 22. Usa el puerto 4200.
+- `zapateria-andina`: tienda de prueba, en el 4300.
+- `tecno-sur`: tienda de prueba, en el 4301.
 
 ## Probar una compra
 Necesitas Node.js 24.15 o superior, y `../backend-sys-bnpl` instalado y con su `.env`.
@@ -10,15 +15,15 @@ npm ci
 npm run setup
 ```
 
-`setup` crea `environment.ts` y `environment.production.ts` desde el ejemplo, sin tocar los que ya existen.
+`setup` crea los archivos `environment` de cada proyecto desde su ejemplo, sin tocar los que ya existen.
 
-Para usar una tienda de prueba, regístrala en `/business/register`, pide al administrador que la apruebe y copia sus dos claves en el bloque `stores` de `environment.ts`.
+Para usar una tienda de prueba, regístrala en `/business/register`, pide al administrador que la apruebe y copia sus dos claves en `environments/environment.ts` de su carpeta.
 
 Después abre tres terminales:
 
 1. En `../backend-sys-bnpl`: `npm run start:dev`
 2. Aquí: `npm start`
-3. Aquí: `npm run stores`
+3. Aquí: `npm run zapateria` o `npm run tecno`
 
 Entra a una tienda y elige un producto:
 - Zapatería Andina: `http://localhost:4300`
@@ -27,10 +32,9 @@ Entra a una tienda y elige un producto:
 Los clientes de prueba tienen un cupo de S/ 300 y una sola compra activa. El producto más caro de cada tienda supera ese cupo, para ver un rechazo. La tienda recibe la confirmación al momento. Los pedidos que muestra la tienda se borran al reiniciarla; las compras se conservan si el backend usa PostgreSQL.
 
 ## Conexión con el backend
-- `src/environments` es la única configuración: `environment.ts` (desarrollo), `environment.production.ts` (producción) y `environment.example.ts` (muestra). Git ignora los dos primeros.
-- El bloque `environment` dice a qué dirección llama el front: `apiUrl`, hoy `/api`. Llega al navegador, así que nunca lleva claves.
-- El bloque `stores` tiene las claves de las tiendas de prueba. Solo lo lee su servidor, como haría un comercio en el suyo.
-- `proxy.conf.mjs` envía `/api` al backend mientras se desarrolla, por defecto a `http://localhost:3000`. Para usar otro, define `BACKEND_URL` en la terminal antes de arrancar.
+- `sys-bnpl/src/environments` tiene `environment.ts` (desarrollo), `environment.production.ts` (producción) y `environment.example.ts` (muestra). Git ignora los dos primeros. `apiUrl` dice a qué dirección llama la aplicación, hoy `/api`. Llegan al navegador, así que nunca llevan claves.
+- Cada tienda tiene sus claves en su `environments/environment.ts`, que Git ignora. Solo lo lee su servidor, como haría un comercio en el suyo.
+- `sys-bnpl/proxy.conf.mjs` envía `/api` al backend mientras se desarrolla, por defecto a `http://localhost:3000`. Para usar otro, define `BACKEND_URL` en la terminal antes de arrancar.
 - En producción, el servidor que publique el front debe hacer lo mismo que el proxy. Con una dirección completa en `apiUrl`, el backend tendría que admitir CORS y la cookie de sesión dejaría de ser de la misma dirección.
 
 ## Pantallas
@@ -47,7 +51,7 @@ Los clientes de prueba tienen un cupo de S/ 300 y una sola compra activa. El pro
 
 ## Comandos
 - `npm start`: desarrollo, con recarga automática.
-- `npm run stores`: las dos tiendas de prueba.
+- `npm run zapateria` y `npm run tecno`: las tiendas de prueba.
 - `npm test`: pruebas de las pantallas y de las reglas del proyecto.
 - `npm run build`: versión final en `dist/`.
 - `npm run format`: da formato al código.

@@ -6,8 +6,8 @@ description: Crea o modifica una pantalla del front de sys-bnpl con su ruta, sus
 # Crear una pantalla
 
 1. Lee su etapa en la sección 10 de `../plan.md` y sus rutas en `../backend-sys-bnpl/README.md`. Comprueba en el código del backend qué devuelve cada una; no lo supongas.
-2. Crea `src/app/<screen>/<screen>.ts` con un componente independiente. Usa archivos `.html` y `.css` aparte si la plantilla pasa de unas 40 líneas.
-3. Agrégala en `src/app/app.routes.ts` con `loadComponent` y un `title` en español. Los parámetros de la ruta llegan como `input()`.
+2. Crea `sys-bnpl/src/app/<screen>/<screen>.ts` con un componente independiente. Usa archivos `.html` y `.css` aparte si la plantilla pasa de unas 40 líneas.
+3. Agrégala en `sys-bnpl/src/app/app.routes.ts` con `loadComponent` y un `title` en español. Los parámetros de la ruta llegan como `input()`.
 4. Diseña todos sus estados: cargando, con datos, vacío, error y, si hay un pago, confirmado, rechazado y en espera.
 5. Escribe `<screen>.spec.ts` y ejecuta `npm test` y `npm run build`.
 
@@ -21,6 +21,6 @@ description: Crea o modifica una pantalla del front de sys-bnpl con su ruta, sus
 - **Botones:** desactívalos mientras envían, para no repetir la acción.
 
 ## Diseño
-- Usa las variables de `src/styles.css`; no escribas colores sueltos.
+- Usa las variables de `sys-bnpl/src/styles.css`; no escribas colores sueltos.
 - Debe servir desde 360 px de ancho, con teclado y con foco visible. No comuniques un estado solo con color.
 - Textos cortos y en español: un botón dice lo que hace, como «Pagar S/ 75.00».

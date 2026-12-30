@@ -1,25 +1,26 @@
 # sys-bnpl: front
 
-Checkout alojado de sys-bnpl en Angular: la tienda envía aquí al cliente, que acepta las cuotas, paga la primera y vuelve. Proyecto de portafolio: el dinero es siempre de prueba.
+Tres proyectos en un repositorio: la aplicación (`sys-bnpl`, en Angular) y dos tiendas de prueba. La tienda envía a la aplicación al cliente, que acepta las cuotas, paga la primera y vuelve. Proyecto de portafolio: el dinero es siempre de prueba.
 El plan está en `../plan.md`, sección 10. El backend está en `../backend-sys-bnpl`.
 
 ## Idioma
 - Carpetas, archivos y código en inglés. Textos de pantalla, documentación y nombres de pruebas en español sencillo.
 
 ## Estructura
-- `src/app/<screen>`: una carpeta por pantalla, cargada solo al abrirla.
-- `src/app/layout`: lo común a todas las pantallas.
-- `src/app/core`: peticiones al backend, sesión y formatos.
-- `src/environments`: valores que cambian entre desarrollo y producción, como la dirección de la API (`apiUrl`).
-- `stores`: tiendas de simulación con su propio servidor. Sus claves están en el bloque `stores` de `src/environments/environment.ts`, que Git ignora. La aplicación solo importa `environment`.
-- `src/styles.css`: colores, medidas y botones.
-- `proxy.conf.mjs`: envía `/api` al backend mientras se desarrolla.
+- `sys-bnpl/src/app/<screen>`: una carpeta por pantalla, cargada solo al abrirla.
+- `sys-bnpl/src/app/layout`: lo común a todas las pantallas.
+- `sys-bnpl/src/app/core`: peticiones al backend, sesión y formatos.
+- `sys-bnpl/src/environments`: valores que cambian entre desarrollo y producción, como la dirección de la API (`apiUrl`).
+- `zapateria-andina` y `tecno-sur`: tiendas de prueba, mínimas. Cada una tiene sus productos y su `environments/environment.ts` con sus claves, que Git ignora. La aplicación nunca lo importa.
+- `scripts/store`: servidor común de las dos tiendas.
+- `sys-bnpl/src/styles.css`: colores, medidas y botones.
+- `sys-bnpl/proxy.conf.mjs`: envía `/api` al backend mientras se desarrolla.
 
 ## Reglas
 - El backend decide y el front muestra: no calcula montos ni da por bueno un pago.
 - Volver de la pasarela no prueba un pago; solo vale lo que confirma el backend.
 - La sesión va en una cookie que solo lee el backend. No guardes nada de ella en `localStorage` ni `sessionStorage`.
-- Ninguna clave secreta va en el front: todo lo que hay en `src` llega al navegador.
+- Ninguna clave secreta va en el front: todo lo que hay en `sys-bnpl/src` llega al navegador.
 - Solo se redirige a direcciones que devuelve el backend.
 - Sin comentarios de desarrollador. Solo se permite documentación `/** */` breve. `test/repository.test.mjs` lo comprueba.
 - Componentes independientes con `signal`. Sin librerías de diseño.
