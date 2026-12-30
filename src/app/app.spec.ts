@@ -60,6 +60,19 @@ describe('App', () => {
     await vi.waitFor(() => expect(element.textContent).not.toContain('Nora Paz'));
   });
 
+  it('la gestión es solo del administrador', async () => {
+    await open('/admin', { id: '1', name: 'Nora Paz', role: 'customer', hasPassword: false });
+
+    expect(TestBed.inject(Router).url).toBe('/');
+  });
+
+  it('el administrador entra a la gestión', async () => {
+    const element = await open('/admin', { id: '1', email: 'jefe@example.com', role: 'admin' });
+
+    expect(TestBed.inject(Router).url).toBe('/admin');
+    await vi.waitFor(() => expect(element.textContent).toContain('Resumen del negocio'));
+  });
+
   it('muestra el mensaje del backend, pero no el de una caída', async () => {
     const http = TestBed.inject(HttpTestingController);
     const failWith = async (status: number) => {

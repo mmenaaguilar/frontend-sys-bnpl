@@ -1,5 +1,5 @@
 import type { Routes } from '@angular/router';
-import { sessionGuard } from './core/session/session.guard';
+import { adminGuard, sessionGuard } from './core/session/session.guard';
 import { Shell } from './layout/shell';
 
 export const routes: Routes = [
@@ -61,6 +61,12 @@ export const routes: Routes = [
         canActivate: [sessionGuard],
         loadComponent: () =>
           import('./merchant-detail/merchant-detail').then((file) => file.MerchantDetail),
+      },
+      {
+        path: 'admin',
+        title: 'Gestión | sys-bnpl',
+        canActivate: [adminGuard],
+        loadComponent: () => import('./admin/admin').then((file) => file.Admin),
       },
       {
         path: '**',

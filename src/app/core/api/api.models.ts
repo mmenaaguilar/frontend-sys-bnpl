@@ -148,6 +148,18 @@ export interface MerchantActivity {
   readonly orders: readonly MerchantOrder[];
 }
 
+/** Situación del negocio. Solo la ve el administrador. */
+export interface Portfolio {
+  readonly activeCredits: number;
+  readonly overdueCredits: number;
+  readonly outstanding: Money;
+  readonly overdue: Money;
+  readonly commissions: Money;
+  readonly lateFees: Money;
+  readonly losses: Money;
+  readonly result: { readonly type: 'profit' | 'loss'; readonly amount: Money };
+}
+
 export interface TestDelivery {
   readonly delivered: boolean;
   /** Código con que respondió la tienda, si respondió. */

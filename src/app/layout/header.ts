@@ -20,6 +20,9 @@ import { Session } from '../core/session/session';
             <a routerLink="/business">Mis tiendas</a>
             <a routerLink="/account">Mi cuenta</a>
           }
+          @if (session.admin()) {
+            <a routerLink="/admin">Gestión</a>
+          }
           <button type="button" (click)="signOut()">Salir</button>
         </nav>
       } @else {

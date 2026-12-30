@@ -36,6 +36,7 @@ Los clientes de prueba tienen un cupo de S/ 300 y una sola compra activa. El pro
 - `/credits` y `/credits/:id`: compras del cliente, resultado del pago y cuotas 2 a 4.
 - `/business`: registrar una tienda y ver las propias. Las claves se muestran una sola vez.
 - `/business/:id`: ventas, avisos, direcciones y claves de una tienda, con la guía para conectarla.
+- `/admin`: resumen del negocio y aprobación de tiendas. Solo entra el correo de `ADMIN_EMAIL` del backend.
 - `/simulated-gateway/charges/:code`: página de pago de la pasarela simulada.
 
 ## Comandos

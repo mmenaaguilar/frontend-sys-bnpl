@@ -9,7 +9,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { environment } from '../../environments/environment';
 import { errorMessage } from '../core/api/api-error';
 import { BnplApi } from '../core/api/bnpl-api';
@@ -25,6 +25,7 @@ const GOOGLE_PROBLEMS: Record<string, string> = {
 /** Entrada con un código al correo, con contraseña o con Google. La primera vez también pide los datos. */
 @Component({
   selector: 'app-login',
+  imports: [RouterLink],
   templateUrl: './login.html',
   styleUrl: './login.css',
 })

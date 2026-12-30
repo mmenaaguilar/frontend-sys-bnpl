@@ -13,6 +13,7 @@ import type {
   MerchantCredentials,
   MerchantSettings,
   Order,
+  Portfolio,
   Quote,
   SimulatedCharge,
   TestDelivery,
@@ -143,6 +144,20 @@ export class BnplApi {
 
   sendTestNotice(id: string): Promise<TestDelivery> {
     return this.send(this.http.post<TestDelivery>(path`/business/merchants/${id}/test-notice`, {}));
+  }
+
+  getPortfolio(): Promise<Portfolio> {
+    return this.send(this.http.get<Portfolio>(path`/credits/portfolio`));
+  }
+
+  /** Todas las tiendas. Solo para el administrador. */
+  getAllMerchants(): Promise<Merchant[]> {
+    return this.send(this.http.get<Merchant[]>(path`/admin/merchants`));
+  }
+
+  /** `activate` aprueba una tienda nueva o reactiva una suspendida. */
+  changeMerchantStatus(id: string, action: 'activate' | 'suspend'): Promise<Merchant> {
+    return this.send(this.http.post<Merchant>(path`/admin/merchants/${id}/${action}`, {}));
   }
 
   getSimulatedCharge(code: string): Promise<SimulatedCharge> {

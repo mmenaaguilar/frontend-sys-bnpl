@@ -19,6 +19,8 @@ export class Session {
     return account?.role === 'customer' ? account : undefined;
   });
 
+  readonly admin = computed(() => this.current()?.role === 'admin');
+
   /** Pregunta una sola vez. Si no hay conexión, la próxima vez reintenta. */
   load(): Promise<void> {
     this.loading ??= this.fetch();
