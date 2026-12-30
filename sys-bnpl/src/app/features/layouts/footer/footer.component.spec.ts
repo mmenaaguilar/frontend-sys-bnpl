@@ -2,9 +2,11 @@ import { render } from '../../../testing.spec-helper';
 import { FooterComponent } from './footer.component';
 
 describe('FooterComponent', () => {
-  it('aclara que es una demostración', async () => {
+  it('muestra solo los derechos, con el año actual', async () => {
     const page = await render(FooterComponent, {}, {});
 
-    expect(page.text()).toContain('el dinero es de prueba');
+    expect(page.text().trim()).toBe(
+      `© ${new Date().getFullYear()} sys-bnpl. Todos los derechos reservados.`,
+    );
   });
 });
