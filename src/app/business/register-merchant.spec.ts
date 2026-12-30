@@ -64,5 +64,7 @@ describe('RegisterMerchant', () => {
 
     await page.click('Corregir los datos de la empresa');
     expect(page.element.querySelector<HTMLInputElement>('#ruc')?.value).toBe(company.ruc);
+    await page.click('Continuar');
+    expect(page.element.querySelector<HTMLInputElement>('#name')?.value).toBe('Café Rosa');
   });
 });

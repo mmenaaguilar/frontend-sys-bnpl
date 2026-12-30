@@ -30,22 +30,20 @@ import { NewCredentials } from './new-credentials';
         <h2>1 de 2: tu empresa</h2>
         <app-company-form action="Continuar" [company]="known()" (send)="company.set($event)" />
       </section>
-      @if (company()) {
-        <section class="card">
-          <h2>2 de 2: tu tienda</h2>
-          <app-merchant-form
-            action="Registrar tienda"
-            [isSending]="isSending()"
-            (send)="register($event)"
-          />
-          @if (problem()) {
-            <p class="notice danger" role="alert">{{ problem() }}</p>
-          }
-          <button class="button secondary" type="button" (click)="company.set(undefined)">
-            Corregir los datos de la empresa
-          </button>
-        </section>
-      }
+      <section class="card" [hidden]="!company()">
+        <h2>2 de 2: tu tienda</h2>
+        <app-merchant-form
+          action="Registrar tienda"
+          [isSending]="isSending()"
+          (send)="register($event)"
+        />
+        @if (problem()) {
+          <p class="notice danger" role="alert">{{ problem() }}</p>
+        }
+        <button class="button secondary" type="button" (click)="company.set(undefined)">
+          Corregir los datos de la empresa
+        </button>
+      </section>
     }
   `,
   styles: `
