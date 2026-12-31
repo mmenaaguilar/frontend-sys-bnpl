@@ -12,7 +12,8 @@ import { companyFields, toCompany } from './company-form.form';
 })
 export class CompanyFormComponent {
   readonly company = input<Company>();
-  readonly action = input.required<string>();
+  readonly action = input<string>();
+  readonly formId = input<string>();
   readonly isApproved = input(false);
   readonly isSending = input(false);
   readonly send = output<Company>();

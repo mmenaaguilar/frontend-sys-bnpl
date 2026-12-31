@@ -1,5 +1,5 @@
 @if (credentials(); as created) {
-  <app-new-credentials [credentials]="created" />
+  <app-new-credentials class="card" [credentials]="created" />
 }
 @if (merchant().access === 'owner') {
   <section class="card">

@@ -1,0 +1,42 @@
+@if (created(); as result) {
+  <section tabindex="-1" aria-label="Tienda registrada">
+    <app-notice-generic type="success" role="status"
+      >Tienda registrada. Podrá vender cuando la aprobemos.</app-notice-generic
+    >
+    <app-new-credentials [credentials]="result" />
+    @if (hasActions()) {
+      <a
+        class="button"
+        [routerLink]="['/business', result.id]"
+        [queryParams]="{ tab: 'integration' }"
+        >Ir a mi tienda</a
+      >
+    }
+  </section>
+} @else if (previous.isLoading()) {
+  <app-state-generic loading="Cargando…" />
+} @else {
+  <section tabindex="-1" aria-labelledby="company-step" [hidden]="company()">
+    <h3 id="company-step">1 de 2: tu empresa</h3>
+    <app-company-form
+      [formId]="forms.company"
+      [action]="hasActions() ? 'Continuar' : undefined"
+      [company]="known()"
+      (send)="choose($event)"
+    />
+  </section>
+  <section tabindex="-1" aria-labelledby="store-step" [hidden]="!company()">
+    <h3 id="store-step">2 de 2: tu tienda</h3>
+    <app-merchant-form
+      [formId]="forms.store"
+      [action]="hasActions() ? 'Registrar tienda' : undefined"
+      [isSending]="isSending()"
+      (send)="register($event)"
+    />
+    @if (hasActions()) {
+      <button class="button secondary" type="button" (click)="choose()">
+        Corregir los datos de la empresa
+      </button>
+    }
+  </section>
+}

@@ -1,5 +1,5 @@
 import type { Routes } from '@angular/router';
-import { sessionGuard, storesGuard } from '@core/guards/session.guard';
+import { newOwnerGuard, sessionGuard, storesGuard } from '@core/guards/session.guard';
 
 export const businessRoutes: Routes = [
   {
@@ -11,8 +11,8 @@ export const businessRoutes: Routes = [
   },
   {
     path: 'business/register',
-    title: 'Registrar una tienda | sys-bnpl',
-    canActivate: [sessionGuard],
+    title: 'Regístrate como dueño | sys-bnpl',
+    canActivate: [newOwnerGuard],
     loadComponent: () =>
       import('./register-merchant/register-merchant.component').then(
         (file) => file.RegisterMerchantComponent,

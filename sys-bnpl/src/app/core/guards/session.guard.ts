@@ -11,7 +11,7 @@ const requireSession =
     await session.load();
     if (isAllowed(session)) return true;
     return session.customer()
-      ? router.createUrlTree([elsewhere])
+      ? router.parseUrl(elsewhere)
       : router.createUrlTree(['/login'], { queryParams: { returnTo: state.url } });
   };
 
@@ -21,6 +21,12 @@ export const sessionGuard = requireSession((session) => !!session.customer());
 export const storesGuard = requireSession(
   (session) => session.managesStores(),
   '/business/register',
+);
+
+/** Quien ya maneja tiendas registra las demás desde su lista. */
+export const newOwnerGuard = requireSession(
+  (session) => !!session.customer() && !session.managesStores(),
+  '/business?register=true',
 );
 
 /** Los demás vuelven al inicio. El backend comprueba el permiso otra vez. */

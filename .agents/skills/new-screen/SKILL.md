@@ -12,13 +12,14 @@ description: Crea o modifica una pantalla del front de sys-bnpl con su ruta, sus
 5. Escribe su prueba con `render`, de `sys-bnpl/src/app/testing.spec-helper.ts`; si tiene un servicio nuevo, agrégalo allí. Ejecuta `npm test` y `npm run build`.
 
 ## Reglas
-- **Genéricos:** antes de escribir un aviso, un formulario, una confirmación, un estado de carga, un menú, unas pestañas o una etiqueta de estado, usa el de `sys-bnpl/src/app/features/shared/components-generic`.
+- **Genéricos:** antes de escribir un aviso, un formulario, una confirmación, un modal, un estado de carga, un menú, unas pestañas o una etiqueta de estado, usa el de `sys-bnpl/src/app/features/shared/components-generic`.
 - **Estado:** con `signal` y `computed`. Plantillas con `@if` y `@for`.
 - **Backend:** siempre por `ApiService`, desde un servicio y no desde el componente.
 - **Dinero:** llega en céntimos. El front solo le da formato: no suma cuotas, moras ni totales.
 - **Pagos:** volver de la pasarela no prueba nada. Muestra «en espera» hasta que el backend confirme.
 - **Direcciones externas:** solo redirige a las que devuelve el backend, nunca a una que llegue en la URL.
 - **Errores:** muestra el `message` del backend si responde 422. En otros casos, di qué pasó y qué puede hacer el cliente.
+- **Modal:** `app-modal-generic` trae el título, la X, `cancel` y `accept`. Tú pones el contenido y decides cuándo quitarlo. Si el contenido es un formulario, dale un `formId` y pásalo en `form`.
 - **Resultado de una acción:** con `MessagesService` (`success` o `error`), que lo muestra arriba a la derecha. Un estado que dura, como una tienda suspendida, va en la página con `app-notice-generic`.
 - **Botones:** desactívalos mientras envían, para no repetir la acción.
 

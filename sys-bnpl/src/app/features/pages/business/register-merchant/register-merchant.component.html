@@ -1,31 +1,5 @@
-<h1>{{ isFirst ? 'Regístrate como dueño' : 'Registrar una tienda' }}</h1>
-@if (created(); as result) {
-  <app-notice-generic type="success" role="status"
-    >Tienda registrada. Podrá vender cuando la aprobemos.</app-notice-generic
-  >
-  <app-new-credentials [credentials]="result" />
-  <a class="button" [routerLink]="['/business', result.id]" [queryParams]="{ tab: 'integration' }"
-    >Ir a mi tienda</a
-  >
-} @else if (previous.isLoading()) {
-  <app-state-generic loading="Cargando…" />
-} @else {
-  @if (isFirst) {
-    <p>Seguirás comprando con esta misma cuenta.</p>
-  }
-  <section class="card" [hidden]="company()">
-    <h2>1 de 2: tu empresa</h2>
-    <app-company-form action="Continuar" [company]="known()" (send)="company.set($event)" />
-  </section>
-  <section class="card" [hidden]="!company()">
-    <h2>2 de 2: tu tienda</h2>
-    <app-merchant-form
-      action="Registrar tienda"
-      [isSending]="isSending()"
-      (send)="register($event)"
-    />
-    <button class="button secondary" type="button" (click)="company.set(undefined)">
-      Corregir los datos de la empresa
-    </button>
-  </section>
-}
+<h1>Regístrate como dueño</h1>
+<p>Seguirás comprando con esta misma cuenta.</p>
+<section class="card">
+  <app-merchant-registration />
+</section>

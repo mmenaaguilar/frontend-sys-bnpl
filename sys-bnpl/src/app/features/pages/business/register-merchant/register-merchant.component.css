@@ -1,18 +1,12 @@
 :host {
   display: grid;
-  justify-items: start;
-  gap: 1.5rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  max-width: 44rem;
+  margin: 0 auto;
 }
 
-section,
-app-new-credentials {
-  width: 100%;
-}
-
-section[hidden] {
-  display: none;
-}
-
-.button {
-  justify-self: start;
+.card {
+  --notice-background: var(--background);
+  grid-template-columns: minmax(0, 1fr);
 }

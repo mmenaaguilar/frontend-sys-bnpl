@@ -1,3 +1,4 @@
+import './testing.spec-helper';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
@@ -77,6 +78,18 @@ describe('AppComponent', () => {
 
     expect(TestBed.inject(Router).url).toBe('/business/register');
     await vi.waitFor(() => expect(element.textContent).toContain('Registrarme como dueño'));
+  });
+
+  it('un dueño que abre el enlace de registro lo ve sobre su lista', async () => {
+    const element = await open('/business/register', {
+      id: '1',
+      name: 'Nora Paz',
+      role: 'owner',
+      hasPassword: false,
+    });
+
+    expect(TestBed.inject(Router).url).toBe('/business?register=true');
+    await vi.waitFor(() => expect(element.querySelector('dialog')?.open).toBe(true));
   });
 
   it('el administrador con sus datos completos también compra y vende', async () => {

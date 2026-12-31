@@ -6,11 +6,11 @@ import type {
   MerchantSettings,
 } from '@core/models/merchant.model';
 import { ApiService } from '@core/services/api.service';
-import { REGISTER_MERCHANT_ENDPOINTS } from './register-merchant.variable';
+import { MERCHANT_REGISTRATION_ENDPOINTS } from './merchant-registration.variable';
 
 /** Registro de una tienda nueva. */
 @Injectable({ providedIn: 'root' })
-export class RegisterMerchantService {
+export class MerchantRegistrationService {
   private readonly api = inject(ApiService);
 
   /** Con la primera, un cliente pasa a ser dueño. */
@@ -18,7 +18,7 @@ export class RegisterMerchantService {
     settings: MerchantSettings & { readonly company: Company },
   ): Promise<MerchantCredentials & { readonly merchant: Merchant }> {
     return this.api.post<MerchantCredentials & { merchant: Merchant }>(
-      REGISTER_MERCHANT_ENDPOINTS.merchants,
+      MERCHANT_REGISTRATION_ENDPOINTS.merchants,
       settings,
     );
   }

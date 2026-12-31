@@ -1,0 +1,26 @@
+:host {
+  display: block;
+}
+
+section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+section:focus {
+  outline: none;
+}
+
+section[hidden] {
+  display: none;
+}
+
+h3 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.button {
+  justify-self: start;
+}

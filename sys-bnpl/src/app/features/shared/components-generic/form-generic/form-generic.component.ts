@@ -17,8 +17,9 @@ import type { FormField, FormValues } from '@core/models/form-field.model';
 })
 export class FormGenericComponent {
   readonly fields = input.required<readonly FormField[]>();
-  /** Texto del botón. */
-  readonly action = input.required<string>();
+  /** Texto del botón. Sin él no hay botón: lo envía otro, como el de un modal, con `formId`. */
+  readonly action = input<string>();
+  readonly formId = input<string>();
   readonly isSending = input(false);
   /** Pone el cursor en el primer campo al abrirse. */
   readonly hasFocus = input(false, { transform: booleanAttribute });

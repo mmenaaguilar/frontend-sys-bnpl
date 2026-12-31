@@ -16,11 +16,19 @@ import { AdminService } from './features/pages/admin/admin.service';
 import { InvitationService } from './features/pages/business/invitation/invitation.service';
 import { MerchantDetailService } from './features/pages/business/merchant-detail/merchant-detail.service';
 import { MerchantTeamService } from './features/pages/business/merchant-detail/merchant-team/merchant-team.service';
-import { RegisterMerchantService } from './features/pages/business/register-merchant/register-merchant.service';
+import { MerchantRegistrationService } from './features/pages/business/merchant-registration/merchant-registration.service';
 import { CheckoutService } from './features/pages/purchases/checkout/checkout.service';
 import { CreditDetailService } from './features/pages/purchases/credit-detail/credit-detail.service';
 import { CreditsService } from './features/pages/purchases/credits/credits.service';
 import { SimulatedGatewayService } from './features/pages/simulated-gateway/simulated-gateway.service';
+
+/** El navegador de las pruebas no sabe abrir ni cerrar un `dialog`. */
+HTMLDialogElement.prototype.showModal ??= function showModal() {
+  this.open = true;
+};
+HTMLDialogElement.prototype.close ??= function close() {
+  this.open = false;
+};
 
 export const pen = (cents: number): Money => ({ cents, currency: 'PEN' });
 
@@ -110,7 +118,7 @@ const API_SERVICES = [
   CheckoutService,
   CreditsService,
   CreditDetailService,
-  RegisterMerchantService,
+  MerchantRegistrationService,
   InvitationService,
   MerchantDetailService,
   MerchantTeamService,
@@ -128,7 +136,7 @@ export type Api = Methods<AccountService> &
   Methods<CheckoutService> &
   Methods<CreditsService> &
   Methods<CreditDetailService> &
-  Methods<RegisterMerchantService> &
+  Methods<MerchantRegistrationService> &
   Methods<InvitationService> &
   Methods<MerchantDetailService> &
   Methods<MerchantTeamService> &
