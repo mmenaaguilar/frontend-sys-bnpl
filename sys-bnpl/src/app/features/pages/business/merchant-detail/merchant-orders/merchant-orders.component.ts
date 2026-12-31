@@ -23,7 +23,8 @@ import { TableCellDirective } from '@shared/components-generic/table-generic/tab
 import { TableGenericComponent } from '@shared/components-generic/table-generic/table-generic.component';
 import { MerchantDetailService } from '../merchant-detail.service';
 import { NOTICE_STATUS, ORDER_STATUS } from '../merchant-detail.variable';
-import { ALL_DAYS, canResend, columnsFor } from './merchant-orders.variable';
+import { ACTIONS_COLUMN, ORDER_COLUMNS } from './merchant-orders.columns';
+import { ALL_DAYS, canResend } from './merchant-orders.variable';
 
 /** Pedidos de una tienda por páginas y por día, primero los de hoy. Lo elegido queda en la dirección. */
 @Component({
@@ -80,7 +81,9 @@ export class MerchantOrdersComponent {
     computation: (latest, previous) => latest ?? previous?.value,
   });
   protected readonly orders = computed(() => this.shown()?.orders ?? []);
-  protected readonly columns = computed(() => columnsFor(this.orders()));
+  protected readonly columns = computed(() =>
+    this.orders().some(canResend) ? [...ORDER_COLUMNS, ACTIONS_COLUMN] : ORDER_COLUMNS,
+  );
   protected readonly empty = computed(() => {
     if (this.day() === ALL_DAYS) {
       return 'Aún no hay pedidos. Aparecerán aquí cuando un cliente elija sys-bnpl en tu tienda.';

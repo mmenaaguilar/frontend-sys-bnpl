@@ -4,7 +4,6 @@ import type { MerchantOrder, OrderSearch } from '@core/models/merchant.model';
 import { daysBefore, peruDay } from '@core/utils/peru-day';
 import { type Api, openCalendar, pen, render } from '../../../../../testing.spec-helper';
 import { MerchantOrdersComponent } from './merchant-orders.component';
-import { columnsFor } from './merchant-orders.variable';
 
 /** Como lo nombra el calendario: «Lunes 28 de Diciembre de 2026». */
 const calendarName = (day: string): string => {
@@ -132,10 +131,17 @@ describe('MerchantOrdersComponent', () => {
     ]);
   });
 
-  it('solo pone la columna de acciones si hace falta', () => {
-    const titles = (order: MerchantOrder) => columnsFor([order]).map(({ title }) => title);
-    expect(titles(sold)).toContain('Acciones');
-    expect(titles({ ...sold, notice: undefined })).not.toContain('Acciones');
+  it('solo pone la columna de acciones si hace falta', async () => {
+    let orders: MerchantOrder[] = [sold];
+    const page = await open({
+      getMerchantOrders: async () => ({ orders, total: 1 }),
+    });
+    const last = () => page.element.querySelector('th:last-child')?.textContent?.trim();
+    expect(last()).toBe('Acciones');
+
+    orders = [{ ...sold, notice: undefined }];
+    await page.click('Actualizar pedidos');
+    await vi.waitFor(() => expect(last()).toBe('Estado'));
   });
 
   it('si la página ya no existe, muestra la última', async () => {

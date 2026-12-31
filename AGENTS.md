@@ -28,6 +28,7 @@ El plan está en `../plan.md`, sección 10. El backend está en `../backend-sys-
 - `x.component.ts`, `.html`, `.css` y `.spec.ts`: lo que hace, lo que se ve, sus estilos y sus pruebas. Ni html ni estilos dentro del `.ts`.
 - `x.service.ts`: sus peticiones al backend. Lo que piden varias pantallas va en `core/services`.
 - `x.variable.ts`: sus rutas del backend y sus textos por estado.
+- `x.columns.ts`: las columnas de su tabla, si usa `app-table-generic`. Nunca dentro de `x.variable.ts`.
 - `x.form.ts`: los campos de su formulario, que muestra `app-form-generic`.
 - Un archivo se crea solo si tiene contenido. Una parte propia de una pantalla va en una carpeta dentro de la suya.
 - Se importa con `@core`, `@shared` y `@environments`; dentro de la misma área, con ruta relativa.
