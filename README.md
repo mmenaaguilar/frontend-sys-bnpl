@@ -68,6 +68,3 @@ docker compose up --build --watch
 - `npm run build`: versión final en `dist/`.
 - `npm run format`: da formato al código.
 - `npm run skills:sync`: copia las guías de `.claude/skills` a `.agents/skills`.
-
-## Estado
-Etapas 1 a 5 terminadas: el recorrido completo funciona desde una tienda. El inicio de sesión usa un código al correo, una contraseña o Google.
