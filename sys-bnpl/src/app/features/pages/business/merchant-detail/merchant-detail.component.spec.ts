@@ -48,6 +48,17 @@ describe('MerchantDetailComponent', () => {
     await vi.waitFor(() => expect(page.text()).toContain('Guardar empresa'));
   });
 
+  it('sin direcciones lleva a completarlas y no envía avisos de prueba', async () => {
+    const pending = { ...merchant, returnOrigins: [], webhookUrl: '' };
+    const page = await open({ getMerchants: async () => [pending] }, { tab: 'integration' });
+    await vi.waitFor(() => expect(page.text()).toContain('Primero agrega la dirección de avisos'));
+    expect(page.text()).not.toContain('Enviar aviso de prueba');
+
+    await page.click('Completar las direcciones');
+    await vi.waitFor(() => expect(page.text()).toContain('Sitios de retorno'));
+    expect(page.text()).not.toContain('Completar las direcciones');
+  });
+
   it('desvincula la tienda solo después de confirmarlo', async () => {
     const closeMerchant = vi.fn(async () => ({ ...merchant, status: 'closed' as const }));
     const page = await open({ closeMerchant }, { tab: 'settings' });

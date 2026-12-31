@@ -128,11 +128,11 @@
               </div>
               <div>
                 <dt>Vuelve a</dt>
-                <dd>{{ merchant.returnOrigins.join(', ') }}</dd>
+                <dd>{{ merchant.returnOrigins.join(', ') || 'Sin completar' }}</dd>
               </div>
               <div>
                 <dt>Avisos</dt>
-                <dd>{{ merchant.webhookUrl }}</dd>
+                <dd>{{ merchant.webhookUrl || 'Sin completar' }}</dd>
               </div>
             </dl>
           </details>

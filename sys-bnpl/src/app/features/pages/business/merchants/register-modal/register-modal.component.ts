@@ -21,16 +21,11 @@ export class RegisterModalComponent {
   protected readonly step = computed(() => this.content().step());
   protected readonly buttons = computed(() => STEP_BUTTONS[this.step()]);
 
-  /** Lleva a la tienda recién creada. Los pasos con formulario los envía el modal. */
+  /** Lleva a la tienda recién creada. El formulario lo envía el propio modal. */
   protected openStore(): void {
     void this.router.navigate(['/business', this.content().created()?.id], {
-      queryParams: { tab: 'integration' },
+      queryParams: { tab: 'settings' },
     });
-  }
-
-  protected cancel(): void {
-    if (this.step() === 'store') this.content().choose();
-    else this.dismiss();
   }
 
   /** Mientras se registra no se cierra: las claves se ven una sola vez. */

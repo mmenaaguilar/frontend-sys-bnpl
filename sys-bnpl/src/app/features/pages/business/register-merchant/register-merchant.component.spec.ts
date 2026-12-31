@@ -6,6 +6,6 @@ describe('RegisterMerchantComponent', () => {
     const { text } = await render(RegisterMerchantComponent, {}, {});
 
     expect(text()).toContain('Regístrate como dueño');
-    await vi.waitFor(() => expect(text()).toContain('1 de 2'));
+    await vi.waitFor(() => expect(text()).toContain('Nombre de la tienda'));
   });
 });

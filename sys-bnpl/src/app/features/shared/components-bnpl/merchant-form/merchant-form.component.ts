@@ -12,8 +12,7 @@ import { merchantFields, toMerchantSettings } from './merchant-form.form';
 })
 export class MerchantFormComponent {
   readonly settings = input<MerchantSettings>();
-  readonly action = input<string>();
-  readonly formId = input<string>();
+  readonly action = input.required<string>();
   readonly isSending = input(false);
   readonly send = output<MerchantSettings>();
   protected readonly fields = computed(() => merchantFields(this.settings()));

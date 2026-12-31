@@ -1,10 +1,5 @@
 import { inject, Injectable } from '@angular/core';
-import type {
-  Company,
-  Merchant,
-  MerchantCredentials,
-  MerchantSettings,
-} from '@core/models/merchant.model';
+import type { Company, Merchant, MerchantCredentials } from '@core/models/merchant.model';
 import { ApiService } from '@core/services/api.service';
 import { MERCHANT_REGISTRATION_ENDPOINTS } from './merchant-registration.variable';
 
@@ -14,12 +9,13 @@ export class MerchantRegistrationService {
   private readonly api = inject(ApiService);
 
   /** Con la primera, un cliente pasa a ser dueño. */
-  registerMerchant(
-    settings: MerchantSettings & { readonly company: Company },
-  ): Promise<MerchantCredentials & { readonly merchant: Merchant }> {
+  registerMerchant(merchant: {
+    readonly name: string;
+    readonly company: Company;
+  }): Promise<MerchantCredentials & { readonly merchant: Merchant }> {
     return this.api.post<MerchantCredentials & { merchant: Merchant }>(
       MERCHANT_REGISTRATION_ENDPOINTS.merchants,
-      settings,
+      merchant,
     );
   }
 }

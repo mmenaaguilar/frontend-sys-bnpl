@@ -1,4 +1,4 @@
-<form [attr.id]="formId()" [class.wide]="isWide()" (submit)="submit($event)">
+<form [class.wide]="isWide()" (submit)="submit($event)">
   <ng-content />
   @for (field of fields(); track field.id) {
     <label [for]="field.id">{{ field.label }}</label>
@@ -35,7 +35,5 @@
       <p [id]="field.id + '-help'">{{ field.help }}</p>
     }
   }
-  @if (action(); as label) {
-    <button class="button" [disabled]="isSending()">{{ label }}</button>
-  }
+  <button class="button" [disabled]="isSending()">{{ action() }}</button>
 </form>

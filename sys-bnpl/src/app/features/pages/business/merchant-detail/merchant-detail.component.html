@@ -26,7 +26,7 @@
       />
     }
   </div>
-  @if (merchant.status === 'pending') {
+  @if (merchant.status === 'pending' && merchant.webhookUrl) {
     <app-notice-generic>
       Mientras la revisamos puedes conectar tu tienda y enviar un aviso de prueba. Todavía no puede
       vender.
@@ -45,6 +45,14 @@
         Completar los datos
       </button>
     }
+  }
+  @if (merchant.status !== 'closed' && !merchant.webhookUrl && selected() !== 'settings') {
+    <app-notice-generic type="danger">
+      Para vender falta que agregues los sitios de retorno y la dirección de avisos.
+    </app-notice-generic>
+    <button class="button complete" type="button" (click)="choose('settings')">
+      Completar las direcciones
+    </button>
   }
   @if (merchant.status === 'closed') {
     <app-notice-generic

@@ -3,9 +3,9 @@ import type { Order } from './order.model';
 
 export interface MerchantSettings {
   readonly name: string;
-  /** Sitios de la tienda a los que se puede devolver al cliente. */
+  /** Sitios de la tienda a los que se puede devolver al cliente. Vacío hasta que se completan. */
   readonly returnOrigins: readonly string[];
-  /** Dirección de la tienda que recibe los avisos. */
+  /** Dirección de la tienda que recibe los avisos. Vacía hasta que se completa. */
   readonly webhookUrl: string;
 }
 

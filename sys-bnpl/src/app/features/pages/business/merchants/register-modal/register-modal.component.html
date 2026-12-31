@@ -6,7 +6,7 @@
   [isSending]="registration.isSending()"
   [isClosable]="step() !== 'keys'"
   (accepted)="openStore()"
-  (cancelled)="cancel()"
+  (cancelled)="dismiss()"
   (dismissed)="dismiss()"
 >
   <app-merchant-registration #registration [hasActions]="false" (registered)="registered.emit()" />

@@ -38,8 +38,12 @@
 </section>
 <section class="card">
   <h2>Aviso de prueba</h2>
-  <p>Enviamos un aviso firmado a tu dirección y te contamos cómo respondió.</p>
-  <button class="button" type="button" [disabled]="isSending()" (click)="sendTest()">
-    Enviar aviso de prueba
-  </button>
+  @if (merchant().webhookUrl) {
+    <p>Enviamos un aviso firmado a tu dirección y te contamos cómo respondió.</p>
+    <button class="button" type="button" [disabled]="isSending()" (click)="sendTest()">
+      Enviar aviso de prueba
+    </button>
+  } @else {
+    <p>Primero agrega la dirección de avisos en Ajustes.</p>
+  }
 </section>

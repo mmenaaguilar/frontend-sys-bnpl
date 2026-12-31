@@ -12,58 +12,60 @@ const account: Account = {
 };
 
 describe('MerchantRegistrationComponent', () => {
-  const register = async (registerMerchant: Api['registerMerchant']) => {
+  const open = async (registerMerchant: Api['registerMerchant']) => {
     const getAccount = vi.fn(async () => account);
     const page = await render(MerchantRegistrationComponent, {}, { getAccount, registerMerchant });
+    await vi.waitFor(() => expect(page.element.querySelector('#ruc')).not.toBeNull());
     const fill = (values: Record<string, string>) => {
       for (const [id, value] of Object.entries(values)) {
         const field = page.element.querySelector<HTMLInputElement>(`#${id}`);
         if (!field) throw new Error(`No existe el campo ${id}.`);
         field.value = value;
+        field.dispatchEvent(new Event('input'));
       }
     };
-    await vi.waitFor(() => expect(page.text()).toContain('1 de 2'));
-    fill({
-      ruc: company.ruc,
-      'legal-name': company.legalName,
-      address: company.address,
-      phone: company.phone,
-    });
-    await page.click('Continuar');
-    fill({
-      name: 'Café Rosa',
-      origins: 'https://cafe.pe\n  https://www.cafe.pe\n',
-      webhook: 'https://cafe.pe/avisos',
-    });
-    await page.click('Registrar tienda');
-    return { ...page, getAccount };
+    return { ...page, fill, getAccount };
+  };
+  const values = {
+    ruc: company.ruc,
+    'legal-name': company.legalName,
+    address: company.address,
+    phone: company.phone,
+    name: 'Café Rosa',
   };
 
-  it('pide la empresa y la tienda, muestra las claves y actualiza el rol', async () => {
+  it('la crea con la empresa y el nombre, muestra las claves y actualiza el rol', async () => {
     const registerMerchant = vi.fn(async () => ({ merchant, key: 'k-1', webhookSecret: 'w-1' }));
-    const page = await register(registerMerchant);
+    const page = await open(registerMerchant);
+    page.fill(values);
+    await page.click('Registrar tienda');
 
-    expect(registerMerchant).toHaveBeenCalledWith({
-      name: 'Café Rosa',
-      returnOrigins: ['https://cafe.pe', 'https://www.cafe.pe'],
-      webhookUrl: 'https://cafe.pe/avisos',
-      company,
-    });
+    expect(registerMerchant).toHaveBeenCalledWith({ name: 'Café Rosa', company });
     await vi.waitFor(() => expect(page.text()).toContain('k-1'));
     expect(page.text()).toContain('w-1');
+    expect(page.text()).toContain('completa sus direcciones en Ajustes');
     expect(page.getAccount).toHaveBeenCalled();
   });
 
-  it('explica qué dato no sirve y conserva lo escrito', async () => {
-    const page = await register(async () => {
+  it('señala lo que falta antes de enviar', async () => {
+    const registerMerchant = vi.fn();
+    const page = await open(registerMerchant);
+    page.fill({ ...values, ruc: '2010', name: '' });
+    await page.click('Registrar tienda');
+
+    await vi.waitFor(() => expect(page.text()).toContain('Escribe los 11 números del RUC.'));
+    expect(page.text()).toContain('Completa este dato.');
+    expect(registerMerchant).not.toHaveBeenCalled();
+  });
+
+  it('si el backend la rechaza, explica por qué y conserva lo escrito', async () => {
+    const page = await open(async () => {
       throw new ApiError('El RUC no es válido.', 422);
     });
-    await vi.waitFor(() => expect(page.text()).toContain('El RUC no es válido.'));
-    expect(page.element.querySelector<HTMLInputElement>('#name')?.value).toBe('Café Rosa');
+    page.fill(values);
+    await page.click('Registrar tienda');
 
-    await page.click('Corregir los datos de la empresa');
-    expect(page.element.querySelector<HTMLInputElement>('#ruc')?.value).toBe(company.ruc);
-    await page.click('Continuar');
+    await vi.waitFor(() => expect(page.text()).toContain('El RUC no es válido.'));
     expect(page.element.querySelector<HTMLInputElement>('#name')?.value).toBe('Café Rosa');
   });
 });
