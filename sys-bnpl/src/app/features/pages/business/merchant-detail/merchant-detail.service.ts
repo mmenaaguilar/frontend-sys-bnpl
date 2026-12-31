@@ -4,7 +4,9 @@ import type {
   Merchant,
   MerchantActivity,
   MerchantCredentials,
+  MerchantOrderPage,
   MerchantSettings,
+  OrderSearch,
   TestDelivery,
 } from '@core/models/merchant.model';
 import { ApiService } from '@core/services/api.service';
@@ -35,6 +37,10 @@ export class MerchantDetailService {
 
   getMerchantActivity(id: string): Promise<MerchantActivity> {
     return this.api.get<MerchantActivity>(MERCHANT_DETAIL_ENDPOINTS.activity(id));
+  }
+
+  getMerchantOrders(id: string, search: OrderSearch): Promise<MerchantOrderPage> {
+    return this.api.get<MerchantOrderPage>(MERCHANT_DETAIL_ENDPOINTS.orders(id, search));
   }
 
   async resendNotice(id: string, noticeId: string): Promise<void> {

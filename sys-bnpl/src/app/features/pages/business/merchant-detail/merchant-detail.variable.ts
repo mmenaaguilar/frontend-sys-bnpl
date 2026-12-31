@@ -1,4 +1,4 @@
-import type { ManagedMerchant, MerchantOrder } from '@core/models/merchant.model';
+import type { ManagedMerchant, MerchantOrder, OrderSearch } from '@core/models/merchant.model';
 import { path } from '@core/utils/path';
 import type { BadgeTone } from '@shared/components-generic/badge-generic/badge-generic.component';
 import type { Tab } from '@shared/components-generic/tabs-generic/tabs-generic.component';
@@ -9,6 +9,9 @@ export const MERCHANT_DETAIL_ENDPOINTS = {
   close: (id: string) => path`/business/merchants/${id}/close`,
   credential: (id: string, name: string) => path`/business/merchants/${id}/${name}`,
   activity: (id: string) => path`/business/merchants/${id}/activity`,
+  orders: (id: string, { page, size, day }: OrderSearch) =>
+    path`/business/merchants/${id}/orders?page=${page}&size=${size}` +
+    (day ? path`&day=${day}` : ''),
   resend: (id: string, noticeId: string) =>
     path`/business/merchants/${id}/notices/${noticeId}/resend`,
   test: (id: string) => path`/business/merchants/${id}/test-notice`,

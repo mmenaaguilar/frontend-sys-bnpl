@@ -86,7 +86,19 @@ export interface MerchantActivity {
     readonly commission: Money;
     readonly net: Money;
   };
+}
+
+export interface OrderSearch {
+  readonly page: number;
+  readonly size: number;
+  /** Solo los de ese día en Perú, como `2026-12-30`. */
+  readonly day?: string;
+}
+
+export interface MerchantOrderPage {
   readonly orders: readonly MerchantOrder[];
+  /** Cuántos hay en todas las páginas. */
+  readonly total: number;
 }
 
 export interface TestDelivery {

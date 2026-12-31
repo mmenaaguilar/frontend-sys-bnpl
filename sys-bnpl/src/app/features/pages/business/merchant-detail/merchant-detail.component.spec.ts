@@ -7,7 +7,6 @@ import { MerchantDetailComponent } from './merchant-detail.component';
 const activity: MerchantActivity = {
   commissionPercent: 8,
   totals: { sales: pen(300_00), returns: pen(0), commission: pen(24_00), net: pen(276_00) },
-  orders: [],
 };
 
 describe('MerchantDetailComponent', () => {
@@ -18,6 +17,7 @@ describe('MerchantDetailComponent', () => {
       {
         getMerchants: async () => [merchant],
         getMerchantActivity: async () => activity,
+        getMerchantOrders: async () => ({ orders: [], total: 0 }),
         getTeam: async () => ({ collaborators: [], invitations: [] }),
         ...api,
       },

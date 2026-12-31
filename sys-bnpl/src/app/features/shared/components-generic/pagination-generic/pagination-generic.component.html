@@ -1,0 +1,41 @@
+@if (total() > sizes[0]) {
+  <div class="shown">
+    <span role="status">Mostrando {{ from() }} al {{ to() }} de {{ total() }} {{ items() }}</span>
+    <label>
+      Ver
+      <select #choice (change)="sizeChange.emit(+choice.value)">
+        @for (option of sizes; track option) {
+          <option [value]="option" [selected]="option === size()">{{ option }}</option>
+        }
+      </select>
+    </label>
+  </div>
+  @if (last() > 1) {
+    <nav [attr.aria-label]="'Páginas de ' + items()">
+      <button type="button" [attr.aria-disabled]="page() === 1" (click)="go(page() - 1)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg>
+        <span class="visually-hidden">Página anterior</span>
+      </button>
+      @for (number of pages(); track $index) {
+        @if (number) {
+          <button
+            class="number"
+            type="button"
+            [attr.aria-label]="'Página ' + number"
+            [attr.aria-current]="number === page() ? 'page' : null"
+            (click)="go(number)"
+          >
+            {{ number }}
+          </button>
+        } @else {
+          <span class="number" aria-hidden="true">…</span>
+        }
+      }
+      <span class="brief">Página {{ page() }} de {{ last() }}</span>
+      <button type="button" [attr.aria-disabled]="page() === last()" (click)="go(page() + 1)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+        <span class="visually-hidden">Página siguiente</span>
+      </button>
+    </nav>
+  }
+}

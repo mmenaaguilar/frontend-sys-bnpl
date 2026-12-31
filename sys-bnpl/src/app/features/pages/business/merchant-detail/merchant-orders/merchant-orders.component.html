@@ -1,0 +1,77 @@
+<div class="head">
+  <h2>Últimos pedidos</h2>
+  <div class="filter">
+    <label for="day">Día</label>
+    <input #date id="day" type="date" [value]="day()" (change)="choose({ day: date.value })" />
+    @if (day()) {
+      <button class="button secondary" type="button" (click)="choose({ day: '' })">
+        Ver todos
+      </button>
+    }
+  </div>
+</div>
+@if (found.error()) {
+  <app-state-generic
+    [error]="found.error()"
+    loading="Cargando tus pedidos…"
+    (retry)="found.reload()"
+  />
+} @else if (shown(); as page) {
+  <ul [attr.aria-busy]="found.isLoading()">
+    @for (order of page.orders; track order.id) {
+      <li>
+        <div class="order">
+          <strong>{{ order.description }}</strong>
+          <span>Pedido {{ order.merchantOrderId }}, {{ order.createdAt | peruDate }}</span>
+        </div>
+        <div class="money">
+          <strong>{{ order.net | money }}</strong>
+          <span>
+            {{ order.amount | money }}, menos {{ order.commission | money }} de comisión
+          </span>
+        </div>
+        <div class="progress">
+          <app-badge-generic [tone]="orderStatus[order.status].tone">{{
+            orderStatus[order.status].label
+          }}</app-badge-generic>
+          @if (order.notice; as sent) {
+            <span [class.late]="sent.status === 'failed'">
+              {{ noticeLabels[sent.status] }}
+              @if (sent.failures > 0 && sent.status !== 'delivered') {
+                Intentos fallidos: {{ sent.failures }}.
+              }
+            </span>
+            @if (sent.status !== 'delivered') {
+              <button
+                class="button secondary"
+                type="button"
+                [disabled]="isSending()"
+                (click)="resend(sent.id)"
+              >
+                Reenviar aviso
+              </button>
+            }
+          }
+        </div>
+      </li>
+    } @empty {
+      <li>
+        {{
+          day()
+            ? 'No hay pedidos de ese día.'
+            : 'Aún no hay pedidos. Aparecerán aquí cuando un cliente elija sys-bnpl en tu tienda.'
+        }}
+      </li>
+    }
+  </ul>
+  <app-pagination-generic
+    items="pedidos"
+    [page]="page.page"
+    [size]="page.size"
+    [total]="page.total"
+    (pageChange)="choose({ page: $event })"
+    (sizeChange)="choose({ size: $event })"
+  />
+} @else {
+  <app-state-generic loading="Cargando tus pedidos…" />
+}
