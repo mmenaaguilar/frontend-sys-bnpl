@@ -31,25 +31,12 @@ describe('RegisterModalComponent', () => {
     return { ...page, closed, registered, type, send, x };
   };
 
-  it('sin nada escrito se cierra al momento', async () => {
-    const { closed, x } = await open();
+  it('se cierra al momento, aunque ya haya algo escrito', async () => {
+    const { closed, type, x } = await open();
+    type('ruc', '2010');
     x()?.click();
 
     expect(closed).toHaveBeenCalledOnce();
-  });
-
-  it('con algo escrito pregunta antes y lo conserva', async () => {
-    const page = await open();
-    page.type('ruc', '2010');
-    page.x()?.click();
-    await vi.waitFor(() => expect(page.text()).toContain('¿Salir sin registrar la tienda?'));
-    expect(page.closed).not.toHaveBeenCalled();
-
-    await page.click('Seguir registrando');
-    expect(page.element.querySelector<HTMLInputElement>('#ruc')?.value).toBe('2010');
-    page.x()?.click();
-    await vi.waitFor(() => page.click('Sí, salir'));
-    expect(page.closed).toHaveBeenCalledOnce();
   });
 
   it('con las claves en pantalla solo se cierra al confirmar que las guardó', async () => {

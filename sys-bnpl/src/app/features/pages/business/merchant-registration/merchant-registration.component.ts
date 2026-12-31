@@ -37,15 +37,12 @@ import { REGISTRATION_FORMS } from './merchant-registration.variable';
   ],
   templateUrl: './merchant-registration.component.html',
   styleUrl: './merchant-registration.component.css',
-  host: { '(input)': 'isDirty.set(true)' },
 })
 export class MerchantRegistrationComponent {
   /** Falso cuando los botones los pone un modal. */
   readonly hasActions = input(true);
   /** La tienda ya existe y se ven sus claves. */
   readonly registered = output();
-  /** Ya escribió algo. */
-  readonly isDirty = signal(false);
   readonly isSending = signal(false);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly injector = inject(Injector);

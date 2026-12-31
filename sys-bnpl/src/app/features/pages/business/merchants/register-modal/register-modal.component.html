@@ -5,20 +5,10 @@
   [form]="buttons().form"
   [isSending]="registration.isSending()"
   [isClosable]="step() !== 'keys'"
-  (accepted)="accept()"
+  (accepted)="openStore()"
   (cancelled)="cancel()"
   (dismissed)="dismiss()"
 >
-  @if (isLeaving()) {
-    <app-notice-generic type="danger" role="alert"
-      >¿Salir sin registrar la tienda? Perderás lo que escribiste.</app-notice-generic
-    >
-  }
-  <app-merchant-registration
-    #registration
-    [hidden]="isLeaving()"
-    [hasActions]="false"
-    (registered)="registered.emit()"
-  />
+  <app-merchant-registration #registration [hasActions]="false" (registered)="registered.emit()" />
   <app-message-generic [message]="messages.message()" (closed)="messages.clear()" />
 </app-modal-generic>
