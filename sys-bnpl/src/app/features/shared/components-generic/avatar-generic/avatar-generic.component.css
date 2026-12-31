@@ -1,0 +1,13 @@
+:host {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--avatar-size, 2.25rem);
+  height: var(--avatar-size, 2.25rem);
+  border-radius: var(--avatar-radius, 50%);
+  font-size: calc(var(--avatar-size, 2.25rem) * 0.45);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--on-action);
+  background: var(--action);
+}

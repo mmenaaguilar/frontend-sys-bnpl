@@ -59,14 +59,23 @@ describe('HeaderComponent', () => {
     );
   });
 
-  it('el botón Menú abre los enlaces y elegir uno los cierra', async () => {
-    const page = await open('customer');
-    await vi.waitFor(() => page.click('Menú'));
-    const toggle = page.element.querySelector('.toggle');
-    expect(toggle?.getAttribute('aria-expanded')).toBe('true');
+  it('junta el perfil, la cuenta y salir en un solo menú', async () => {
+    const page = await open('admin');
+    const menu = await vi.waitFor(() => {
+      const found = page.element.querySelector('app-menu-generic .panel');
+      if (!found) throw new Error('No hay menú.');
+      return found;
+    });
 
-    await page.click('Mis compras');
-    expect(toggle?.getAttribute('aria-expanded')).toBe('false');
+    for (const text of ['Nora Paz', 'nora@example.com', 'Administrador', 'Mi cuenta', 'Salir']) {
+      expect(menu.textContent).toContain(text);
+    }
+    await TestBed.inject(Router).navigateByUrl('/credits');
+    const pages = () =>
+      [...page.element.querySelectorAll('.pages a')].map((link) => link.textContent);
+    await vi.waitFor(() => expect(pages()).toEqual(['Mis compras', 'Mis tiendas', 'Gestión']));
+    const current = page.element.querySelector('.pages [aria-current=page]');
+    expect(current?.textContent).toBe('Mis compras');
   });
 
   it('cierra la sesión', async () => {

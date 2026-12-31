@@ -1,5 +1,5 @@
 <header>
-  <a class="brand" routerLink="/" (click)="isOpen.set(false)">
+  <a class="brand" routerLink="/">
     <img src="favicon.svg" alt="" width="32" height="32" />
     sys-bnpl
   </a>
@@ -11,41 +11,44 @@
       <a routerLink="/" [attr.aria-current]="world() === 'client' ? 'true' : null">Clientes</a>
       <a routerLink="/stores" [attr.aria-current]="world() === 'stores' ? 'true' : null">Tiendas</a>
     </nav>
-  }
-  @if (session.account(); as account) {
-    <button
-      class="toggle"
-      type="button"
-      aria-controls="menu"
-      [attr.aria-expanded]="isOpen()"
-      (click)="isOpen.set(!isOpen())"
-    >
-      Menú
-    </button>
-    <nav
-      id="menu"
-      class="menu"
-      aria-label="Principal"
-      [class.open]="isOpen()"
-      (click)="isOpen.set(false)"
-    >
-      <span>{{ account.name ?? account.email }}</span>
-      @if (session.customer()) {
-        <a routerLink="/credits">Mis compras</a>
-        @if (session.managesStores()) {
-          <a routerLink="/business">Mis tiendas</a>
-        } @else {
-          <a routerLink="/business/register">Registrarme como dueño</a>
-        }
-        <a routerLink="/account">Mi cuenta</a>
+  } @else {
+    <nav class="pages" aria-label="Principal">
+      @for (link of links(); track link.path) {
+        <a [routerLink]="link.path" routerLinkActive ariaCurrentWhenActive="page">{{
+          link.label
+        }}</a>
       }
-      @if (session.admin()) {
-        <a routerLink="/admin">Gestión</a>
-      }
-      <button class="link" type="button" (click)="signOut()">Salir</button>
     </nav>
+  }
+  <app-theme-toggle />
+  @if (session.account(); as account) {
+    @let name = account.name ?? account.email;
+    <app-menu-generic [label]="'Tu cuenta, ' + name">
+      <span trigger class="who">
+        <app-avatar-generic [name]="name" />
+        <span class="name">{{ name }}</span>
+      </span>
+      <div class="profile">
+        <strong>{{ name }}</strong>
+        @if (account.name) {
+          <span>{{ account.email }}</span>
+        }
+        <span>{{ account.role | accountRole }}</span>
+      </div>
+      <nav class="options" aria-label="Tu cuenta">
+        @for (link of links(); track link.path) {
+          <a class="page" [class.always]="world()" [routerLink]="link.path">{{ link.label }}</a>
+        }
+        @if (session.customer()) {
+          @if (!session.managesStores()) {
+            <a routerLink="/business/register">Registrarme como dueño</a>
+          }
+          <a routerLink="/account">Mi cuenta</a>
+        }
+        <button type="button" (click)="signOut()">Salir</button>
+      </nav>
+    </app-menu-generic>
   } @else {
     <a class="button" routerLink="/login">Ingresar</a>
   }
-  <app-theme-toggle />
 </header>

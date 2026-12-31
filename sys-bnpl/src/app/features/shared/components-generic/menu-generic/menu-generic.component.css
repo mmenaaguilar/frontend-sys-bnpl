@@ -1,0 +1,66 @@
+:host {
+  position: relative;
+  display: block;
+}
+
+button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.1875rem 0.75rem 0.1875rem 0.25rem;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--ink);
+  background: none;
+  cursor: pointer;
+}
+
+button:hover,
+[aria-expanded='true'] {
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+}
+
+svg {
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.panel {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  z-index: 1;
+  width: min(17rem, calc(100vw - 2rem));
+  padding: 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 1.5rem 3rem -1rem rgb(0 0 0 / 40%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .panel {
+    animation: open 0.18s ease-out;
+  }
+
+  svg {
+    transition: transform 0.2s;
+  }
+
+  @keyframes open {
+    from {
+      opacity: 0;
+      transform: translateY(-0.5rem);
+    }
+  }
+}
+
+[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
