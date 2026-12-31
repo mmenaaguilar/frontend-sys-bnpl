@@ -8,40 +8,48 @@
   <ul>
     @for (person of data.collaborators; track person.accountId) {
       <li>
-        <strong>{{ person.name ?? person.email }}</strong>
-        <span>{{ person.email }}, desde el {{ person.addedAt | peruDate }}</span>
+        <app-avatar-generic [name]="person.name ?? person.email" />
+        <div class="who">
+          <strong>{{ person.name ?? person.email }}</strong>
+          <span>{{ person.email }}, desde el {{ person.addedAt | peruDate }}</span>
+        </div>
         <button
           class="button secondary"
           type="button"
           [disabled]="isSending()"
           (click)="remove(person.accountId)"
         >
-          Quitar a {{ person.name ?? person.email }}
+          Quitar&ngsp;<span class="visually-hidden">a {{ person.name ?? person.email }}</span>
         </button>
       </li>
     }
     @for (invitation of data.invitations; track invitation.id) {
       <li>
-        <strong>{{ invitation.email }}</strong>
-        <span>Aún no acepta. La invitación vence el {{ invitation.expiresAt | peruDate }}.</span>
-        <label [for]="invitation.id">Enlace para {{ invitation.email }}</label>
-        <input
-          #link
-          [id]="invitation.id"
-          readonly
-          [value]="linkTo(invitation.id)"
-          (focus)="link.select()"
-        />
-        <div class="actions">
-          <button class="button" type="button" (click)="copy(link.value)">Copiar enlace</button>
-          <button
-            class="button secondary"
-            type="button"
-            [disabled]="isSending()"
-            (click)="cancel(invitation.id)"
-          >
-            Cancelar invitación
-          </button>
+        <app-avatar-generic [name]="invitation.email" />
+        <div class="who">
+          <strong>{{ invitation.email }}</strong>
+          <span>Aún no acepta. La invitación vence el {{ invitation.expiresAt | peruDate }}.</span>
+        </div>
+        <div class="link">
+          <label [for]="invitation.id">Enlace para {{ invitation.email }}</label>
+          <input
+            #link
+            [id]="invitation.id"
+            readonly
+            [value]="linkTo(invitation.id)"
+            (focus)="link.select()"
+          />
+          <div class="actions">
+            <button class="button" type="button" (click)="copy(link.value)">Copiar enlace</button>
+            <button
+              class="button secondary"
+              type="button"
+              [disabled]="isSending()"
+              (click)="cancel(invitation.id)"
+            >
+              Cancelar invitación
+            </button>
+          </div>
         </div>
       </li>
     }

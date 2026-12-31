@@ -3,6 +3,7 @@ import { PeruDatePipe } from '@core/pipes/peru-date.pipe';
 import { BusinessService } from '@core/services/business.service';
 import { MessagesService } from '@core/services/messages.service';
 import { errorMessage } from '@core/utils/api-error';
+import { AvatarGenericComponent } from '@shared/components-generic/avatar-generic/avatar-generic.component';
 import { FormGenericComponent } from '@shared/components-generic/form-generic/form-generic.component';
 import { StateGenericComponent } from '@shared/components-generic/state-generic/state-generic.component';
 import { INVITATION_FIELDS } from './merchant-team.form';
@@ -11,7 +12,7 @@ import { MerchantTeamService } from './merchant-team.service';
 /** Personas que ayudan al dueño a manejar la tienda. */
 @Component({
   selector: 'app-merchant-team',
-  imports: [StateGenericComponent, FormGenericComponent, PeruDatePipe],
+  imports: [AvatarGenericComponent, StateGenericComponent, FormGenericComponent, PeruDatePipe],
   templateUrl: './merchant-team.component.html',
   styleUrl: './merchant-team.component.css',
 })

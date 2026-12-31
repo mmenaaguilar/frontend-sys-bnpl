@@ -1,5 +1,7 @@
-import type { MerchantOrder } from '@core/models/merchant.model';
+import type { ManagedMerchant, MerchantOrder } from '@core/models/merchant.model';
 import { path } from '@core/utils/path';
+import type { BadgeTone } from '@shared/components-generic/badge-generic/badge-generic.component';
+import type { Tab } from '@shared/components-generic/tabs-generic/tabs-generic.component';
 
 export const MERCHANT_DETAIL_ENDPOINTS = {
   merchant: (id: string) => path`/business/merchants/${id}`,
@@ -12,15 +14,30 @@ export const MERCHANT_DETAIL_ENDPOINTS = {
   test: (id: string) => path`/business/merchants/${id}/test-notice`,
 };
 
-export const ORDER_STATUS: Record<MerchantOrder['status'], string> = {
-  pending: 'El cliente aún no paga.',
-  approved: 'Pagado: ya puedes entregarlo.',
-  cancelled: 'Anulado.',
-  returned: 'Devuelto.',
+export const ORDER_STATUS: Record<
+  MerchantOrder['status'],
+  { readonly label: string; readonly tone: BadgeTone }
+> = {
+  pending: { label: 'El cliente aún no paga', tone: 'warning' },
+  approved: { label: 'Pagado: ya puedes entregarlo', tone: 'success' },
+  cancelled: { label: 'Anulado', tone: 'neutral' },
+  returned: { label: 'Devuelto', tone: 'neutral' },
 };
 
 export const NOTICE_STATUS: Record<NonNullable<MerchantOrder['notice']>['status'], string> = {
   delivered: 'Aviso entregado.',
   waiting: 'Aviso en camino: lo reintentamos solos.',
   failed: 'El aviso no llegó y ya no lo reintentamos.',
+};
+
+/** Partes de la página de una tienda, según quién la maneja y si sigue vinculada. */
+export const tabsFor = ({ access, status }: ManagedMerchant): readonly Tab[] => {
+  const isOpen = status !== 'closed';
+  const isOwner = access === 'owner';
+  return [
+    { id: 'sales', label: 'Ventas' },
+    ...(isOpen ? [{ id: 'integration', label: 'Integración' }] : []),
+    ...(isOpen && isOwner ? [{ id: 'team', label: 'Equipo' }] : []),
+    ...(isOpen || !isOwner ? [{ id: 'settings', label: 'Ajustes' }] : []),
+  ];
 };

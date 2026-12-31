@@ -135,4 +135,9 @@ details dd {
     grid-column: 2;
     justify-self: start;
   }
+
+  details dl > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
 }

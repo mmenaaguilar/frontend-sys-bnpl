@@ -4,7 +4,9 @@
     >Tienda registrada. Podrá vender cuando la aprobemos.</app-notice-generic
   >
   <app-new-credentials [credentials]="result" />
-  <a class="button" [routerLink]="['/business', result.id]">Ir a mi tienda</a>
+  <a class="button" [routerLink]="['/business', result.id]" [queryParams]="{ tab: 'integration' }"
+    >Ir a mi tienda</a
+  >
 } @else if (previous.isLoading()) {
   <app-state-generic loading="Cargando…" />
 } @else {

@@ -1,16 +1,33 @@
 @if (account(); as account) {
   <h1>Mi cuenta</h1>
-  <p>{{ account.name }}, {{ account.email }}</p>
-  <h2>{{ action() }}</h2>
-  <p>Es opcional: siempre podrás entrar con un código a tu correo.</p>
-  <app-form-generic
-    #form
-    [fields]="fields"
-    [action]="action()"
-    isWide
-    [isSending]="isSending()"
-    (send)="changePassword($event['password'], form)"
-  >
-    <input type="text" autocomplete="username" [value]="account.email" hidden readonly />
-  </app-form-generic>
+  <section class="card profile">
+    <app-avatar-generic [name]="account.name ?? account.email" />
+    <div>
+      <h2>{{ account.name }}</h2>
+      <p>{{ account.email }}</p>
+      <p>{{ account.role | accountRole }}</p>
+    </div>
+  </section>
+  <section class="card">
+    <div>
+      <h2>{{ action() }}</h2>
+      <p>Es opcional: siempre podrás entrar con un código a tu correo.</p>
+    </div>
+    <app-form-generic
+      #form
+      [fields]="fields"
+      [action]="action()"
+      [isSending]="isSending()"
+      (send)="changePassword($event['password'], form)"
+    >
+      <input type="text" autocomplete="username" [value]="account.email" hidden readonly />
+    </app-form-generic>
+  </section>
+  <section class="card session">
+    <div>
+      <h2>Sesión</h2>
+      <p>Al salir, tendrás que volver a entrar en este dispositivo.</p>
+    </div>
+    <button class="button secondary" type="button" (click)="signOut()">Salir</button>
+  </section>
 }

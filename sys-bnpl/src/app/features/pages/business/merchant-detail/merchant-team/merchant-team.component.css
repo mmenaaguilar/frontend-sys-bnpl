@@ -14,11 +14,30 @@ ul {
 }
 
 li {
+  --avatar-color: var(--ink);
+  --avatar-background: color-mix(in srgb, var(--ink) 9%, transparent);
   display: grid;
-  gap: 0.5rem;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
   padding-top: 1rem;
   border-top: 1px solid var(--line);
   overflow-wrap: anywhere;
+}
+
+.who {
+  display: grid;
+}
+
+.who span {
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+}
+
+.link {
+  display: grid;
+  grid-column: 2 / -1;
+  gap: 0.5rem;
 }
 
 .actions {
@@ -28,7 +47,6 @@ li {
 }
 
 label {
-  margin-top: 0.5rem;
   font-weight: 600;
 }
 
@@ -48,6 +66,17 @@ p {
 }
 
 .button {
-  margin-top: 0.5rem;
-  justify-self: start;
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+}
+
+@media (max-width: 36rem) {
+  li > .button {
+    grid-column: 2 / -1;
+    justify-self: start;
+  }
+
+  .link {
+    grid-column: 1 / -1;
+  }
 }

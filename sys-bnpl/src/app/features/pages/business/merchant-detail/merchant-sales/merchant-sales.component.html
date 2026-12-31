@@ -1,0 +1,74 @@
+@if (activity.hasValue()) {
+  @let data = activity.value();
+  <section class="card summary">
+    <div>
+      <h2>Recibiste</h2>
+      <span class="figure">{{ data.totals.net | money }}</span>
+    </div>
+    <dl>
+      <div>
+        <dt>Ventas</dt>
+        <dd>{{ data.totals.sales | money }}</dd>
+      </div>
+      <div>
+        <dt>Devoluciones</dt>
+        <dd>{{ data.totals.returns | money }}</dd>
+      </div>
+      <div>
+        <dt>Comisión de sys-bnpl ({{ data.commissionPercent }} %)</dt>
+        <dd>{{ data.totals.commission | money }}</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="card">
+    <h2>Últimos pedidos</h2>
+    <ul>
+      @for (order of data.orders; track order.id) {
+        <li>
+          <div class="order">
+            <strong>{{ order.description }}</strong>
+            <span>Pedido {{ order.merchantOrderId }}, {{ order.createdAt | peruDate }}</span>
+          </div>
+          <div class="money">
+            <strong>{{ order.net | money }}</strong>
+            <span>
+              {{ order.amount | money }}, menos {{ order.commission | money }} de comisión
+            </span>
+          </div>
+          <div class="progress">
+            <app-badge-generic [tone]="orderStatus[order.status].tone">{{
+              orderStatus[order.status].label
+            }}</app-badge-generic>
+            @if (order.notice; as sent) {
+              <span [class.late]="sent.status === 'failed'">
+                {{ noticeLabels[sent.status] }}
+                @if (sent.failures > 0 && sent.status !== 'delivered') {
+                  Intentos fallidos: {{ sent.failures }}.
+                }
+              </span>
+              @if (sent.status !== 'delivered') {
+                <button
+                  class="button secondary"
+                  type="button"
+                  [disabled]="isSending()"
+                  (click)="resend(sent.id)"
+                >
+                  Reenviar aviso
+                </button>
+              }
+            }
+          </div>
+        </li>
+      } @empty {
+        <li>Aún no hay pedidos. Aparecerán aquí cuando un cliente elija sys-bnpl en tu tienda.</li>
+      }
+    </ul>
+  </section>
+} @else {
+  <app-state-generic
+    [error]="activity.error()"
+    loading="Cargando tus ventas…"
+    (retry)="activity.reload()"
+  />
+}

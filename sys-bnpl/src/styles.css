@@ -323,6 +323,14 @@ h3,
   letter-spacing: -0.03em;
 }
 
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;

@@ -1,152 +1,73 @@
-import { Component, computed, inject, input, resource, signal } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
-import type {
-  Company,
-  Merchant,
-  MerchantCredentials,
-  MerchantSettings,
-} from '@core/models/merchant.model';
-import { MerchantStatusPipe } from '@core/pipes/merchant-status.pipe';
-import { MoneyPipe } from '@core/pipes/money.pipe';
-import { PeruDatePipe } from '@core/pipes/peru-date.pipe';
+import { Component, computed, inject, input, linkedSignal, resource } from '@angular/core';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import type { Merchant } from '@core/models/merchant.model';
 import { BusinessService } from '@core/services/business.service';
-import { MessagesService } from '@core/services/messages.service';
-import { SessionService } from '@core/services/session.service';
-import { errorMessage } from '@core/utils/api-error';
-import { CompanyFormComponent } from '@shared/components-bnpl/company-form/company-form.component';
-import { MerchantFormComponent } from '@shared/components-bnpl/merchant-form/merchant-form.component';
-import { NewCredentialsComponent } from '@shared/components-bnpl/new-credentials/new-credentials.component';
-import { ConfirmGenericComponent } from '@shared/components-generic/confirm-generic/confirm-generic.component';
+import { MerchantStatusComponent } from '@shared/components-bnpl/merchant-status/merchant-status.component';
+import { AvatarGenericComponent } from '@shared/components-generic/avatar-generic/avatar-generic.component';
 import { NoticeGenericComponent } from '@shared/components-generic/notice-generic/notice-generic.component';
 import { StateGenericComponent } from '@shared/components-generic/state-generic/state-generic.component';
-import { IntegrationGuideComponent } from './integration-guide/integration-guide.component';
-import { MerchantDetailService } from './merchant-detail.service';
-import { NOTICE_STATUS, ORDER_STATUS } from './merchant-detail.variable';
+import { TabsGenericComponent } from '@shared/components-generic/tabs-generic/tabs-generic.component';
+import { tabsFor } from './merchant-detail.variable';
+import { MerchantIntegrationComponent } from './merchant-integration/merchant-integration.component';
+import { MerchantSalesComponent } from './merchant-sales/merchant-sales.component';
+import { MerchantSettingsComponent } from './merchant-settings/merchant-settings.component';
 import { MerchantTeamComponent } from './merchant-team/merchant-team.component';
 
-/** Ventas, avisos y ajustes de una tienda. El dueño ve además claves, empresa y colaboradores. */
+/** Una tienda, repartida en ventas, integración, equipo y ajustes. */
 @Component({
   selector: 'app-merchant-detail',
   imports: [
-    NoticeGenericComponent,
-    StateGenericComponent,
-    ConfirmGenericComponent,
-    MerchantStatusPipe,
-    CompanyFormComponent,
-    IntegrationGuideComponent,
-    MerchantFormComponent,
+    AvatarGenericComponent,
+    MerchantIntegrationComponent,
+    MerchantSalesComponent,
+    MerchantSettingsComponent,
+    MerchantStatusComponent,
     MerchantTeamComponent,
-    MoneyPipe,
-    NewCredentialsComponent,
-    PeruDatePipe,
+    NoticeGenericComponent,
     RouterLink,
+    StateGenericComponent,
+    TabsGenericComponent,
   ],
   templateUrl: './merchant-detail.component.html',
   styleUrl: './merchant-detail.component.css',
 })
 export class MerchantDetailComponent {
   readonly id = input.required<string>();
-  private readonly messages = inject(MessagesService);
-  private readonly service = inject(MerchantDetailService);
+  /** Parte que se ve. Va en la dirección, para volver a ella al recargar. */
+  readonly tab = input<string>();
   private readonly business = inject(BusinessService);
+  private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
-  private readonly session = inject(SessionService);
   protected readonly merchants = resource({ loader: () => this.business.getMerchants() });
   protected readonly merchant = computed(() =>
     this.merchants.hasValue()
       ? this.merchants.value().find(({ id }) => id === this.id())
       : undefined,
   );
-  protected readonly activity = resource({
-    params: () => this.merchant()?.id,
-    loader: ({ params }) => this.service.getMerchantActivity(params),
+  protected readonly tabs = computed(() => {
+    const merchant = this.merchant();
+    return merchant ? tabsFor(merchant) : [];
   });
-  protected readonly isSending = signal(false);
-  protected readonly credentials = signal<MerchantCredentials | undefined>(undefined);
-  protected readonly renewing = signal<'key' | 'webhook-secret' | undefined>(undefined);
-  protected readonly isClosing = signal(false);
-  protected readonly orderLabels = ORDER_STATUS;
-  protected readonly noticeLabels = NOTICE_STATUS;
+  private readonly chosen = linkedSignal(() => this.tab());
+  protected readonly selected = computed(
+    () => this.tabs().find(({ id }) => id === this.chosen())?.id ?? 'sales',
+  );
 
-  protected reload(): void {
-    this.merchants.reload();
-    this.activity.reload();
-  }
-
-  protected update(settings: MerchantSettings): Promise<void> {
-    return this.send(async () => {
-      this.replace(await this.service.updateMerchant(this.id(), settings));
-      this.messages.success('Cambios guardados.');
+  protected choose(tab: string): void {
+    this.chosen.set(tab);
+    void this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { tab },
+      replaceUrl: true,
+      scroll: 'manual',
     });
   }
 
-  protected updateCompany(company: Company): Promise<void> {
-    return this.send(async () => {
-      this.replace(await this.service.updateCompany(this.id(), company));
-      this.messages.success('Datos de la empresa guardados.');
-    });
-  }
-
-  protected close(): Promise<void> {
-    return this.send(async () => {
-      this.replace(await this.service.closeMerchant(this.id()));
-      this.isClosing.set(false);
-    });
-  }
-
-  protected renew(name: 'key' | 'webhook-secret'): Promise<void> {
-    return this.send(async () => {
-      this.credentials.set(await this.service.renewCredential(this.id(), name));
-      this.renewing.set(undefined);
-      this.merchants.reload();
-    });
-  }
-
-  protected resend(noticeId: string): Promise<void> {
-    return this.send(async () => {
-      await this.service.resendNotice(this.id(), noticeId);
-      this.messages.success('Lo estamos enviando. Actualiza la página para ver si llegó.');
-    });
-  }
-
-  protected sendTest(): Promise<void> {
-    return this.send(async () => {
-      const { delivered, status } = await this.service.sendTestNotice(this.id());
-      if (delivered) this.messages.success('Tu tienda recibió el aviso de prueba.');
-      else if (status) this.messages.error(`Tu tienda respondió con el código ${status}.`);
-      else this.messages.error('Tu tienda no respondió. Revisa la dirección de avisos.');
-    });
-  }
-
-  protected leave(): Promise<void> {
-    return this.send(async () => {
-      const account = this.session.account();
-      if (!account) return;
-      await this.business.removeCollaborator(this.id(), account.id);
-      await this.session.refresh();
-      await this.router.navigateByUrl(this.session.managesStores() ? '/business' : '/');
-    });
-  }
-
-  private replace(updated: Merchant): void {
+  protected replace(updated: Merchant): void {
     this.merchants.update((list) =>
       list?.map((merchant) =>
         merchant.id === updated.id ? { ...merchant, ...updated } : merchant,
       ),
     );
-  }
-
-  private async send(action: () => Promise<void>): Promise<void> {
-    if (this.isSending()) return;
-    this.isSending.set(true);
-    this.messages.clear();
-    this.credentials.set(undefined);
-    try {
-      await action();
-    } catch (error) {
-      this.messages.error(errorMessage(error));
-    } finally {
-      this.isSending.set(false);
-    }
   }
 }
