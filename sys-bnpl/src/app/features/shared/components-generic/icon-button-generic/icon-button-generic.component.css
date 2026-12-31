@@ -7,18 +7,22 @@ button {
   padding: 0;
   border: 0;
   border-radius: 10px;
-  color: var(--ink-soft);
+  color: var(--tone);
   background: none;
   cursor: pointer;
 }
 
 .danger {
   --tone: var(--danger);
+  color: var(--ink-soft);
+}
+
+.warning {
+  --tone: var(--warning);
 }
 
 .success {
   --tone: var(--success);
-  color: var(--tone);
 }
 
 button:hover {

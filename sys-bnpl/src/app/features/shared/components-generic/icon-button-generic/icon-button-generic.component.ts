@@ -13,8 +13,8 @@ export class IconButtonGenericComponent {
   readonly hint = input.required<string>();
   /** Qué hace exactamente, para un lector de pantalla. */
   readonly label = input.required<string>();
-  /** `danger` se pone rojo al pasar el mouse. `success` siempre es verde. */
-  readonly tone = input<'neutral' | 'danger' | 'success'>('neutral');
+  /** Su color. `danger` es gris y se pone rojo al pasar el mouse. */
+  readonly tone = input<'primary' | 'success' | 'warning' | 'danger'>('primary');
   readonly isSending = input(false);
   readonly pressed = output();
   protected readonly path = computed(() => ICONS[this.icon()]);

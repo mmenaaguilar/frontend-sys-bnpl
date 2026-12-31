@@ -65,7 +65,7 @@
       @if (merchant.status === 'active') {
         <app-icon-button-generic
           icon="pause"
-          tone="danger"
+          tone="warning"
           hint="Suspender"
           [label]="'Suspender ' + merchant.name"
           [isSending]="isSending()"
@@ -83,6 +83,7 @@
       } @else if (merchant.status === 'suspended') {
         <app-icon-button-generic
           icon="play"
+          tone="success"
           hint="Reactivar"
           [label]="'Reactivar ' + merchant.name"
           [isSending]="isSending()"
