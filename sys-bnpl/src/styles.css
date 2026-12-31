@@ -27,6 +27,9 @@
   --warning: #8f5600;
   --danger: #b3261e;
   --paid: #5be0a5;
+  --mercado-pago: #009ee3;
+  --stripe: #635bff;
+  --paypal: #003087;
   --stage: #17213b;
   --on-stage: #ffffff;
   --on-stage-soft: #b9c2d6;
@@ -65,6 +68,9 @@
   --warning: #efc07a;
   --danger: #ff9f97;
   --paid: #7fdcb4;
+  --mercado-pago: #35b9f1;
+  --stripe: #958fff;
+  --paypal: #6aaeff;
   --stage: #1a1d20;
   --on-stage-soft: #b3b9c0;
   --stage-line: #3a4046;
@@ -304,6 +310,15 @@ h3,
 .button.secondary:hover {
   border-color: var(--brand-dark);
   color: var(--brand-dark);
+}
+
+.button.secondary.danger {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.button.secondary.danger:hover {
+  background: color-mix(in srgb, var(--danger) 12%, transparent);
 }
 
 .card {

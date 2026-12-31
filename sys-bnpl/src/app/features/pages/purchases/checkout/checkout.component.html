@@ -68,11 +68,22 @@
               <dd>{{ page.order.amount | money }}</dd>
             </div>
           </dl>
-          <a class="button secondary" [href]="page.order.returnUrl"
-            ><span>Cancelar y volver a {{ page.order.merchantName }}</span></a
-          >
+          <button class="button secondary danger" type="button" (click)="isLeaving.set(true)">
+            Cancelar compra
+          </button>
         </aside>
       </div>
+      @if (isLeaving()) {
+        <app-confirm-generic
+          title="¿Cancelar la compra?"
+          accept="Sí, cancelar"
+          reject="Seguir comprando"
+          (accepted)="leave(page.order.returnUrl)"
+          (rejected)="isLeaving.set(false)"
+        >
+          Volverás a {{ page.order.merchantName }} sin pagar. No te haremos ningún cobro.
+        </app-confirm-generic>
+      }
     }
   }
 } @else {

@@ -16,8 +16,10 @@ export class ConfirmGenericComponent {
   readonly title = input.required<string>();
   /** Texto del botón que confirma. */
   readonly accept = input.required<string>();
+  /** Texto del botón que cierra sin hacer nada. */
+  readonly reject = input('Cancelar');
   readonly isSending = input(false);
   readonly accepted = output();
-  /** Pulsó «Cancelar», la X o Escape. */
+  /** Cerró sin confirmar: con el botón, la X o Escape. */
   readonly rejected = output();
 }

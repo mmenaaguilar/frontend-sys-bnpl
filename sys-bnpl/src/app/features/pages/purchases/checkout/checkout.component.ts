@@ -10,6 +10,7 @@ import { PurchasesService } from '@core/services/purchases.service';
 import { errorMessage } from '@core/utils/api-error';
 import { InstallmentListComponent } from '@shared/components-bnpl/installment-list/installment-list.component';
 import { PaymentMethodPickerComponent } from '@shared/components-bnpl/payment-method-picker/payment-method-picker.component';
+import { ConfirmGenericComponent } from '@shared/components-generic/confirm-generic/confirm-generic.component';
 import { StateGenericComponent } from '@shared/components-generic/state-generic/state-generic.component';
 import { CheckoutService } from './checkout.service';
 import { REJECTIONS } from './checkout.variable';
@@ -39,6 +40,7 @@ type CheckoutView =
 @Component({
   selector: 'app-checkout',
   imports: [
+    ConfirmGenericComponent,
     StateGenericComponent,
     InstallmentListComponent,
     MoneyPipe,
@@ -60,6 +62,8 @@ export class CheckoutComponent {
   });
   protected readonly accepted = signal(false);
   protected readonly isSending = signal(false);
+  /** Se pregunta si quiere cancelar. */
+  protected readonly isLeaving = signal(false);
 
   private readonly messages = inject(MessagesService);
   private readonly service = inject(CheckoutService);
@@ -81,6 +85,11 @@ export class CheckoutComponent {
       this.messages.error(errorMessage(error));
       this.isSending.set(false);
     }
+  }
+
+  /** Vuelve a la tienda sin pagar. El pedido sigue pendiente. */
+  protected leave(returnUrl: string): void {
+    this.navigation.go(returnUrl);
   }
 
   private async load(orderId: string): Promise<CheckoutView | undefined> {

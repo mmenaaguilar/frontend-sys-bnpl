@@ -33,12 +33,6 @@ input {
   accent-color: var(--brand);
 }
 
-aside .button {
-  padding: 0.625rem 1rem;
-  text-align: center;
-  text-wrap: balance;
-}
-
 p {
   color: var(--ink-soft);
 }

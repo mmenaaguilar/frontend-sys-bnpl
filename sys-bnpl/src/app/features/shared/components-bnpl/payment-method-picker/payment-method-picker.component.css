@@ -30,13 +30,26 @@ label:has(:checked) {
 
 svg {
   flex: none;
-  width: 2.75rem;
-  height: 2.75rem;
-  padding: 0.625rem;
-  border-radius: 10px;
+  width: 2rem;
+  height: 2rem;
   fill: currentcolor;
-  color: var(--on-selected);
-  background: var(--selected);
+  color: var(--ink-soft);
+}
+
+.simulated {
+  color: var(--success);
+}
+
+.mercado-pago {
+  color: var(--mercado-pago);
+}
+
+.stripe {
+  color: var(--stripe);
+}
+
+.paypal {
+  color: var(--paypal);
 }
 
 span {

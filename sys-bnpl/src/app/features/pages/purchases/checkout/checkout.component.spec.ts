@@ -51,6 +51,23 @@ describe('CheckoutComponent', () => {
     expect(startPayment).toHaveBeenCalledWith('credit-1', 1, 'mercado-pago');
   });
 
+  it('antes de volver a la tienda pregunta si quiere cancelar', async () => {
+    const page = await open();
+    await page.click('Mercado Pago');
+    await page.click('Cancelar compra');
+    expect(page.text()).toContain('No te haremos ningún cobro.');
+    await page.click('Seguir comprando');
+    expect(page.element.querySelector('dialog')).toBeNull();
+    expect(page.go).not.toHaveBeenCalled();
+    expect(page.element.querySelector<HTMLInputElement>('[value=mercado-pago]')?.checked).toBe(
+      true,
+    );
+
+    await page.click('Cancelar compra');
+    await page.click('Sí, cancelar');
+    expect(page.go).toHaveBeenCalledWith(order.returnUrl);
+  });
+
   it('explica un rechazo y ofrece volver a la tienda', async () => {
     const page = await open({
       getQuote: async () => ({

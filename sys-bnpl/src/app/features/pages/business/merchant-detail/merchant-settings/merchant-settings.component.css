@@ -17,16 +17,6 @@
   color: var(--ink-soft);
 }
 
-.danger,
-.danger:hover {
-  border-color: var(--danger);
-  color: var(--danger);
-}
-
-.danger:hover {
-  background: color-mix(in srgb, var(--danger) 12%, transparent);
-}
-
 @media (min-width: 48rem) {
   .leave {
     grid-template-columns: minmax(0, 1fr) auto;

@@ -11,7 +11,9 @@
           [checked]="method === selected()"
           (change)="selected.set(method)"
         />
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="data.logo" /></svg>
+        <svg [class]="method" viewBox="0 0 24 24" aria-hidden="true">
+          <path [attr.d]="data.logo" />
+        </svg>
         <span>
           <strong>{{ data.name }}</strong>
           <small>{{ data.detail }}</small>
