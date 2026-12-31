@@ -103,11 +103,6 @@ p {
 }
 
 @media (max-width: 36rem) {
-  li > .button {
-    grid-column: 2 / -1;
-    justify-self: start;
-  }
-
   .link {
     grid-column: 1 / -1;
   }
