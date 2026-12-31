@@ -93,11 +93,10 @@ export class CheckoutComponent {
   }
 
   private async load(orderId: string): Promise<CheckoutView | undefined> {
-    const [order, credits] = await Promise.all([
+    const [order, credit] = await Promise.all([
       this.purchases.getOrder(orderId),
-      this.purchases.getCredits(),
+      this.service.findCredit(orderId),
     ]);
-    const credit = credits.find((item) => item.orderId === orderId);
     if (credit?.status === 'pending' && !(await this.hasOpenPayment(credit.id))) {
       return {
         kind: 'resume',

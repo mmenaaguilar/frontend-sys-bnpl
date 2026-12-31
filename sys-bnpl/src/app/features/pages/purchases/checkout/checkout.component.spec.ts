@@ -13,7 +13,7 @@ describe('CheckoutComponent', () => {
       { orderId: order.id },
       {
         getOrder: async () => order,
-        getCredits: async () => [],
+        findCredit: async () => undefined,
         getQuote: async () => quote,
         getCredit: async () => pendingCredit,
         getPaymentMethods: async () => ['simulated', 'mercado-pago'],
@@ -83,7 +83,7 @@ describe('CheckoutComponent', () => {
 
   it('retoma una compra aceptada sin pedir aceptar otra vez', async () => {
     const page = await open({
-      getCredits: async () => [pendingCredit],
+      findCredit: async () => pendingCredit,
     });
 
     expect(page.element.querySelector('input[type=checkbox]')).toBeNull();
@@ -92,7 +92,7 @@ describe('CheckoutComponent', () => {
 
   it('si ya hay un pago abierto, lleva a la compra', async () => {
     await open({
-      getCredits: async () => [pendingCredit],
+      findCredit: async () => pendingCredit,
       getCredit: async () => ({
         ...pendingCredit,
         nextPayment: {
@@ -109,7 +109,7 @@ describe('CheckoutComponent', () => {
 
   it('lleva a la compra si ya se pagó la primera cuota', async () => {
     const page = await open({
-      getCredits: async () => [creditWith('active', ['paid', 'pending', 'pending', 'pending'])],
+      findCredit: async () => creditWith('active', ['paid', 'pending', 'pending', 'pending']),
     });
 
     expect(page.text()).not.toContain('Pagar');

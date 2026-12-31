@@ -56,7 +56,7 @@ describe('AppComponent', () => {
     expect(router.url).toBe('/credits');
     await vi.waitFor(() => expect(element.textContent).toContain('Nora Paz'));
 
-    const request = await vi.waitFor(() => http.expectOne('/api/credits'));
+    const request = await vi.waitFor(() => http.expectOne('/api/credits?page=1&size=4'));
     request.flush({}, { status: 401, statusText: 'x' });
     await vi.waitFor(() => expect(router.url).toBe('/login?returnTo=%2Fcredits'));
     await vi.waitFor(() => expect(element.textContent).not.toContain('Nora Paz'));
@@ -116,8 +116,10 @@ describe('AppComponent', () => {
   it('muestra el mensaje del backend, pero no el de una caída', async () => {
     const http = TestBed.inject(HttpTestingController);
     const failWith = async (status: number) => {
-      const result = TestBed.inject(PurchasesService).getCredits().catch(errorMessage);
-      http.expectOne('/api/credits').flush({ message: 'Detalle.' }, { status, statusText: 'x' });
+      const result = TestBed.inject(PurchasesService).getPaymentMethods().catch(errorMessage);
+      http
+        .expectOne('/api/payments/methods')
+        .flush({ message: 'Detalle.' }, { status, statusText: 'x' });
       return result;
     };
 

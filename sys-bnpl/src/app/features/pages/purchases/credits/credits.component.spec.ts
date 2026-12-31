@@ -10,7 +10,10 @@ describe('CreditsComponent', () => {
       {},
       {
         getCreditProfile: async () => newProfile,
-        getCredits: async () => [creditWith('active', ['paid', 'pending', 'pending', 'pending'])],
+        getCreditPage: async () => ({
+          credits: [creditWith('active', ['paid', 'pending', 'pending', 'pending'])],
+          total: 1,
+        }),
       },
     );
 
@@ -19,34 +22,61 @@ describe('CreditsComponent', () => {
     expect(page.element.querySelector('a')?.pathname).toBe('/credits/credit-1');
   });
 
-  it('muestra 4 compras por página, las recientes primero, y no pasa de la última', async () => {
-    const list = Array.from({ length: 6 }, (_, index) => ({
-      ...creditWith('paid', ['paid', 'paid', 'paid', 'paid']),
-      id: `credit-${index + 1}`,
+  it('pide cada página al backend y no pasa de la última', async () => {
+    const getCreditPage = vi.fn(async (page: number) => ({
+      credits: page > 2 ? [] : [{ ...creditWith('paid', []), id: `credit-${page}` }],
+      total: 6,
     }));
     const page = await render(
       CreditsComponent,
       {},
-      { getCreditProfile: async () => newProfile, getCredits: async () => list },
+      { getCreditProfile: async () => newProfile, getCreditPage },
     );
-    const paths = () =>
-      [...page.element.querySelectorAll<HTMLAnchorElement>('.card a')].map((link) => link.pathname);
-    expect(paths()).toEqual([6, 5, 4, 3].map((id) => `/credits/credit-${id}`));
+    expect(getCreditPage).toHaveBeenCalledExactlyOnceWith(1);
     await page.click('Página siguiente');
     expect(TestBed.inject(Router).url).toBe('/credits?page=2#purchases');
 
     await page.set('page', '9');
-    expect(paths()).toEqual(['/credits/credit-2', '/credits/credit-1']);
+    expect(getCreditPage.mock.calls).toEqual([[1], [9], [2]]);
+    expect(page.element.querySelector<HTMLAnchorElement>('.card a')?.pathname).toBe(
+      '/credits/credit-2',
+    );
     expect(page.text()).toContain('Mostrando 5 al 6 de 6 compras');
     await page.set('page', 'x');
-    expect(paths()[0]).toBe('/credits/credit-6');
+    expect(getCreditPage).toHaveBeenLastCalledWith(1);
+  });
+
+  it('nombra las compras de los movimientos, aunque estén en otra página', async () => {
+    const getCreditNames = vi.fn(async () => new Map([['credit-9', 'Botines']]));
+    const date = '2026-01-10T15:00:00Z';
+    const page = await render(
+      CreditsComponent,
+      {},
+      {
+        getCreditProfile: async () => ({
+          ...newProfile,
+          movements: [
+            { type: 'completed' as const, purchaseId: 'credit-9', points: 10, date },
+            { type: 'late' as const, purchaseId: 'credit-9', installment: 2, points: -5, date },
+          ],
+        }),
+        getCreditPage: async () => ({ credits: [], total: 0 }),
+        getCreditNames,
+      },
+    );
+
+    expect(getCreditNames).toHaveBeenCalledExactlyOnceWith(['credit-9']);
+    expect(page.text()).toContain('Terminaste de pagar: Botines');
   });
 
   it('explica qué hacer cuando no hay compras', async () => {
     const page = await render(
       CreditsComponent,
       {},
-      { getCreditProfile: async () => newProfile, getCredits: async () => [] },
+      {
+        getCreditProfile: async () => newProfile,
+        getCreditPage: async () => ({ credits: [], total: 0 }),
+      },
     );
 
     expect(page.text()).toContain('Tus puntos: 0');
@@ -59,7 +89,10 @@ describe('CreditsComponent', () => {
       {},
       {
         getCreditProfile: () => Promise.reject(new Error('fallo')),
-        getCredits: async () => [creditWith('active', ['paid', 'pending', 'pending', 'pending'])],
+        getCreditPage: async () => ({
+          credits: [creditWith('active', ['paid', 'pending', 'pending', 'pending'])],
+          total: 1,
+        }),
       },
     );
 

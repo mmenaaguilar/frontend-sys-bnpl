@@ -4,15 +4,11 @@
     No pudimos mostrar tus puntos. Actualiza la página para intentarlo otra vez.
   </app-notice-generic>
 } @else if (profile.value(); as summary) {
-  <app-profile-summary
-    [profile]="summary"
-    [credits]="credits.error() ? [] : (credits.value() ?? [])"
-  />
+  <app-profile-summary [profile]="summary" [names]="names.hasValue() ? names.value() : undefined" />
 }
-@if (credits.hasValue()) {
-  @let list = credits.value();
+@if (!credits.error() && shown(); as list) {
   <ul id="purchases">
-    @for (credit of shown(); track credit.id) {
+    @for (credit of list.credits; track credit.id) {
       <li class="card">
         <a [routerLink]="['/credits', credit.id]">{{ credit.description }}</a>
         <span>{{ credit.merchantName }}</span>
@@ -27,13 +23,13 @@
       <li>Aún no tienes compras. Elige sys-bnpl al pagar en una tienda afiliada.</li>
     }
   </ul>
-  @if (list.length > 0) {
+  @if (list.total > 0) {
     <app-pagination-generic
       items="compras"
       isSimple
-      [page]="current()"
+      [page]="list.page"
       [size]="size"
-      [total]="list.length"
+      [total]="list.total"
       (pageChange)="goTo($event)"
     />
   }

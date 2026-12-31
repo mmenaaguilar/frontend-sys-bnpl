@@ -1,12 +1,12 @@
 import { TestBed } from '@angular/core/testing';
 import type { CreditProfile } from '@core/models/credit.model';
-import { creditWith, newProfile, pen } from '../../../../../testing.spec-helper';
+import { newProfile, pen } from '../../../../../testing.spec-helper';
 import { ProfileSummaryComponent } from './profile-summary.component';
 
 const show = async (changes: Partial<CreditProfile>) => {
   const fixture = TestBed.createComponent(ProfileSummaryComponent);
   fixture.componentRef.setInput('profile', { ...newProfile, ...changes });
-  fixture.componentRef.setInput('credits', [creditWith('paid', ['paid', 'paid', 'paid', 'paid'])]);
+  fixture.componentRef.setInput('names', new Map([['credit-1', 'Zapatillas']]));
   await fixture.whenStable();
   return (fixture.nativeElement as HTMLElement).textContent?.replace(/\s+/g, ' ') ?? '';
 };

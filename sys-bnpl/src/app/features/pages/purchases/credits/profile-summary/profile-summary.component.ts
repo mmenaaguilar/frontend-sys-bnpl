@@ -1,5 +1,5 @@
 import { Component, computed, input } from '@angular/core';
-import type { Credit, CreditProfile, ScoreMovement } from '@core/models/credit.model';
+import type { CreditProfile, ScoreMovement } from '@core/models/credit.model';
 import { MoneyPipe } from '@core/pipes/money.pipe';
 import { PeruDatePipe } from '@core/pipes/peru-date.pipe';
 import { NoticeGenericComponent } from '@shared/components-generic/notice-generic/notice-generic.component';
@@ -30,8 +30,8 @@ function describe({ type, installment }: ScoreMovement, purchase: string): strin
 })
 export class ProfileSummaryComponent {
   readonly profile = input.required<CreditProfile>();
-  /** Compras del cliente, para nombrarlas en los movimientos. */
-  readonly credits = input<readonly Credit[]>([]);
+  /** Qué se compró en cada compra de los movimientos, según su `id`. */
+  readonly names = input<ReadonlyMap<string, string>>();
 
   protected readonly restriction = computed(() => {
     const { restriction, maxActivePurchases } = this.profile();
@@ -59,12 +59,12 @@ export class ProfileSummaryComponent {
   });
 
   protected readonly movements = computed(() => {
-    const names = new Map(this.credits().map(({ id, description }) => [id, description]));
+    const names = this.names();
     return this.profile()
       .movements.slice(0, VISIBLE_MOVEMENTS)
       .map((movement) => ({
         key: `${movement.type}:${movement.purchaseId}:${movement.installment}`,
-        text: describe(movement, names.get(movement.purchaseId) ?? 'una compra'),
+        text: describe(movement, names?.get(movement.purchaseId) ?? 'una compra'),
         points:
           movement.points > 0 ? `+${movement.points}` : `${movement.points}`.replace('-', '−'),
         date: movement.date,

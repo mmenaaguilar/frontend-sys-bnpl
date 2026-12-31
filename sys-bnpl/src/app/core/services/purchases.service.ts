@@ -14,10 +14,6 @@ export class PurchasesService {
     return this.api.get<Order>(path`/orders/${orderId}`);
   }
 
-  getCredits(): Promise<Credit[]> {
-    return this.api.get<Credit[]>(path`/credits`);
-  }
-
   getCredit(creditId: string): Promise<Credit> {
     return this.api.get<Credit>(path`/credits/${creditId}`);
   }

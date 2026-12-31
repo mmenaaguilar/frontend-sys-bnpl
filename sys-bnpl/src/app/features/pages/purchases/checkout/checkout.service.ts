@@ -1,5 +1,5 @@
 import { inject, Injectable } from '@angular/core';
-import type { Quote } from '@core/models/credit.model';
+import type { Credit, CreditPage, Quote } from '@core/models/credit.model';
 import { ApiService } from '@core/services/api.service';
 import { CHECKOUT_ENDPOINTS } from './checkout.variable';
 
@@ -10,6 +10,12 @@ export class CheckoutService {
 
   getQuote(orderId: string): Promise<Quote> {
     return this.api.get<Quote>(CHECKOUT_ENDPOINTS.quote(orderId));
+  }
+
+  /** La compra que ya se creó para un pedido, si la hay. */
+  async findCredit(orderId: string): Promise<Credit | undefined> {
+    const { credits } = await this.api.get<CreditPage>(CHECKOUT_ENDPOINTS.creditOf(orderId));
+    return credits.at(0);
   }
 
   /** Acepta las condiciones. Repetirlo devuelve el mismo crédito. */

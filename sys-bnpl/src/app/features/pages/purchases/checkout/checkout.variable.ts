@@ -4,6 +4,7 @@ import { path } from '@core/utils/path';
 export const CHECKOUT_ENDPOINTS = {
   quote: (orderId: string) => path`/orders/${orderId}/quote`,
   credits: path`/credits`,
+  creditOf: (orderId: string) => path`/credits?orderId=${orderId}`,
 };
 
 /** Por qué no se aprueba una compra. */

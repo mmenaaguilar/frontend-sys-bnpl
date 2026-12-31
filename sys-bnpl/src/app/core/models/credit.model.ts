@@ -74,3 +74,10 @@ export interface Credit {
   /** Pago de la siguiente cuota, si ya se intentó. Solo al pedir una compra. */
   readonly nextPayment?: PaymentHistory;
 }
+
+/** Una parte de las compras, primero la más reciente. */
+export interface CreditPage {
+  readonly credits: readonly Credit[];
+  /** Cuántas hay en todas las páginas. */
+  readonly total: number;
+}
