@@ -1,0 +1,90 @@
+<app-table-generic
+  title="Tiendas"
+  items="tiendas"
+  [columns]="columns"
+  [rows]="merchants.hasValue() ? shown() : undefined"
+  [empty]="empty()"
+  [isLoading]="merchants.isLoading()"
+  [error]="merchants.error()"
+  [page]="page()"
+  [size]="size()"
+  [total]="chosen().length"
+  (pageChange)="goTo($event)"
+  (sizeChange)="size.set($event)"
+  (refresh)="merchants.reload()"
+>
+  <div class="search">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+      <path d="m20 20-4.5-4.5M17.5 11a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z" />
+    </svg>
+    <input
+      #text
+      type="search"
+      aria-label="Buscar tiendas por nombre o RUC"
+      placeholder="Nombre o RUC"
+      autocomplete="off"
+      [value]="search()"
+      (input)="search.set(text.value)"
+    />
+  </div>
+  <app-tabs-generic label="Filtrar tiendas" [tabs]="filters()" [(selected)]="filter" />
+  <ng-template appTableCell="name" [appTableCellOf]="shown()" let-merchant>
+    <div class="store">
+      <app-avatar-generic [name]="merchant.name" />
+      <strong>{{ merchant.name }}</strong>
+    </div>
+  </ng-template>
+  <ng-template appTableCell="ruc" [appTableCellOf]="shown()" let-merchant>
+    {{ merchant.company?.ruc ?? '—' }}
+  </ng-template>
+  <ng-template appTableCell="date" [appTableCellOf]="shown()" let-merchant>
+    {{ merchant.createdAt | peruDate }}
+  </ng-template>
+  <ng-template appTableCell="status" [appTableCellOf]="shown()" let-merchant>
+    <app-merchant-status [status]="merchant.status" />
+  </ng-template>
+  <ng-template appTableCell="actions" [appTableCellOf]="shown()" let-merchant>
+    <div class="actions">
+      <button class="button secondary" type="button" (click)="viewing.set(merchant)">
+        Ver datos&ngsp;<span class="visually-hidden">de {{ merchant.name }}</span>
+      </button>
+      @if (merchant.status === 'active') {
+        <button
+          class="button secondary"
+          type="button"
+          [disabled]="isSending()"
+          (click)="suspending.set(merchant)"
+        >
+          Suspender&ngsp;<span class="visually-hidden">{{ merchant.name }}</span>
+        </button>
+      } @else if (merchant.status !== 'closed') {
+        <button
+          class="button"
+          type="button"
+          [disabled]="isSending()"
+          (click)="change(merchant, 'activate')"
+        >
+          {{ merchant.status === 'pending' ? 'Aprobar' : 'Reactivar' }}&ngsp;<span
+            class="visually-hidden"
+            >{{ merchant.name }}</span
+          >
+        </button>
+      }
+    </div>
+  </ng-template>
+</app-table-generic>
+@if (viewing(); as merchant) {
+  <app-merchant-data-modal [merchant]="merchant" (closed)="viewing.set(undefined)" />
+}
+@if (suspending(); as merchant) {
+  <app-confirm-generic
+    [title]="'¿Suspender ' + merchant.name + '?'"
+    accept="Sí, suspenderla"
+    [isSending]="isSending()"
+    (accepted)="change(merchant, 'suspend')"
+    (rejected)="suspending.set(undefined)"
+  >
+    No podrá vender hasta que la reactives.
+    <app-message-generic [message]="messages.message()" (closed)="messages.clear()" />
+  </app-confirm-generic>
+}

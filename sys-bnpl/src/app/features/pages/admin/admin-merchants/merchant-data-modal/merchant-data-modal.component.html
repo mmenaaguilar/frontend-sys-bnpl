@@ -1,0 +1,39 @@
+@let store = merchant();
+<app-modal-generic [title]="store.name" (cancelled)="closed.emit()" (dismissed)="closed.emit()">
+  <dl>
+    <div>
+      <dt>RUC</dt>
+      <dd>{{ store.company?.ruc ?? 'Sin completar' }}</dd>
+    </div>
+    <div>
+      <dt>Razón social</dt>
+      <dd>{{ store.company?.legalName ?? 'Sin completar' }}</dd>
+    </div>
+    <div>
+      <dt>Dirección fiscal</dt>
+      <dd>{{ store.company?.address ?? 'Sin completar' }}</dd>
+    </div>
+    <div>
+      <dt>Teléfono</dt>
+      <dd>{{ store.company?.phone ?? 'Sin completar' }}</dd>
+    </div>
+    <div>
+      <dt>Registrada</dt>
+      <dd>{{ store.createdAt | peruDate }}</dd>
+    </div>
+    <div>
+      <dt>Sitios de retorno</dt>
+      <dd>
+        @for (origin of store.returnOrigins; track origin) {
+          <span>{{ origin }}</span>
+        } @empty {
+          Sin completar
+        }
+      </dd>
+    </div>
+    <div>
+      <dt>Dirección de avisos</dt>
+      <dd>{{ store.webhookUrl || 'Sin completar' }}</dd>
+    </div>
+  </dl>
+</app-modal-generic>
