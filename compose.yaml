@@ -1,0 +1,58 @@
+name: frontend-sys-bnpl
+
+x-project: &project
+  build: .
+  init: true
+  environment:
+    BACKEND_URL: ${BACKEND_URL:-http://host.docker.internal:3000}
+  cap_drop: [ALL]
+  security_opt:
+    - no-new-privileges:true
+
+services:
+  sys-bnpl:
+    <<: *project
+    command: sh -c "npm run setup && exec npm start -- --host 0.0.0.0"
+    ports:
+      - '127.0.0.1:4200:4200'
+    volumes:
+      - ./sys-bnpl/src/environments:/app/sys-bnpl/src/environments
+    develop:
+      watch:
+        - action: sync
+          path: ./sys-bnpl
+          target: /app/sys-bnpl
+        - action: rebuild
+          path: ./package-lock.json
+
+  zapateria-andina:
+    <<: *project
+    command: sh -c "npm run setup && exec npm run zapateria"
+    ports:
+      - '127.0.0.1:4300:4300'
+    volumes:
+      - ./zapateria-andina/environments:/app/zapateria-andina/environments
+    develop:
+      watch:
+        - action: sync+restart
+          path: ./zapateria-andina
+          target: /app/zapateria-andina
+        - action: sync+restart
+          path: ./scripts
+          target: /app/scripts
+
+  tecno-sur:
+    <<: *project
+    command: sh -c "npm run setup && exec npm run tecno"
+    ports:
+      - '127.0.0.1:4301:4301'
+    volumes:
+      - ./tecno-sur/environments:/app/tecno-sur/environments
+    develop:
+      watch:
+        - action: sync+restart
+          path: ./tecno-sur
+          target: /app/tecno-sur
+        - action: sync+restart
+          path: ./scripts
+          target: /app/scripts

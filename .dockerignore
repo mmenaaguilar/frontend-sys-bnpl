@@ -1,0 +1,16 @@
+.git
+.angular
+.claude
+.agents
+.vscode
+.env
+.env.*
+**/environments/*
+!**/environments/environment.example.ts
+node_modules
+dist
+coverage
+*.log
+Dockerfile
+compose.yaml
+.dockerignore
