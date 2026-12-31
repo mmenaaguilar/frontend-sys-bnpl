@@ -42,11 +42,9 @@
     <app-badge-generic [tone]="orderStatus[order.status].tone">{{
       orderStatus[order.status].label
     }}</app-badge-generic>
-    @if (order.notice; as sent) {
-      <span class="detail" [class.late]="sent.status === 'failed'">
-        {{ noticeLabels[sent.status] }}
-      </span>
-    }
+  </ng-template>
+  <ng-template appTableCell="notice" [appTableCellOf]="orders()" let-order>
+    {{ order.notice ? noticeLabels[order.notice.status] : '—' }}
   </ng-template>
   <ng-template appTableCell="actions" [appTableCellOf]="orders()" let-order>
     @if (canResend(order)) {

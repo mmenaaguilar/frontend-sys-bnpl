@@ -62,7 +62,7 @@ describe('MerchantOrdersComponent', () => {
 
   it('cambia de página y la recuerda en la dirección', async () => {
     const page = await open();
-    expect(page.text()).toContain('Pagado');
+    expect(page.text()).toContain('Aprobado');
     await page.click('Página siguiente');
 
     await vi.waitFor(() => expect(page.text()).toContain('Mostrando 6 al 9 de 9 pedidos'));
@@ -114,6 +114,24 @@ describe('MerchantOrdersComponent', () => {
     );
   });
 
+  it('muestra el estado del pedido y el del aviso, cada uno en su columna', async () => {
+    const orders: MerchantOrder[] = [
+      { ...sold, id: '1', notice: { id: 'n', status: 'delivered', failures: 0 } },
+      { ...sold, id: '2', status: 'returned', notice: { id: 'n', status: 'waiting', failures: 1 } },
+      { ...sold, id: '3', status: 'pending', notice: undefined },
+    ];
+    const { element } = await open({ getMerchantOrders: async () => ({ orders, total: 3 }) });
+    const cells = [...element.querySelectorAll('tbody tr')].map((row) =>
+      [...row.querySelectorAll('.value')].slice(5, 7).map((cell) => cell.textContent?.trim()),
+    );
+
+    expect(cells).toEqual([
+      ['Aprobado', 'Entregado'],
+      ['Devuelto', 'En espera'],
+      ['Pendiente', '—'],
+    ]);
+  });
+
   it('solo pone la columna de acciones si hace falta', () => {
     const titles = (order: MerchantOrder) => columnsFor([order]).map(({ title }) => title);
     expect(titles(sold)).toContain('Acciones');
@@ -130,7 +148,7 @@ describe('MerchantOrdersComponent', () => {
   it('reenvía un aviso que no llegó', async () => {
     const resendNotice = vi.fn(async () => undefined);
     const page = await open({ resendNotice });
-    await vi.waitFor(() => expect(page.text()).toContain('Aviso no entregado'));
+    await vi.waitFor(() => expect(page.text()).toContain('Fallido'));
     await page.click('Reenviar aviso');
 
     expect(resendNotice).toHaveBeenCalledWith('store-1', 'notice-1');
