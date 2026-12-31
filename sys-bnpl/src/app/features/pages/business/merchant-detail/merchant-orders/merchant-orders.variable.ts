@@ -15,7 +15,7 @@ export const columnsFor = (orders: readonly MerchantOrder[]): TableColumn[] => [
   { id: 'amount', title: 'Venta', align: 'end' },
   { id: 'commission', title: 'Comisión', align: 'end' },
   { id: 'net', title: 'Recibes', align: 'end' },
-  { id: 'status', title: 'Estado' },
   { id: 'notice', title: 'Aviso' },
+  { id: 'status', title: 'Estado' },
   ...(orders.some(canResend) ? [{ id: 'actions', title: 'Acciones' }] : []),
 ];

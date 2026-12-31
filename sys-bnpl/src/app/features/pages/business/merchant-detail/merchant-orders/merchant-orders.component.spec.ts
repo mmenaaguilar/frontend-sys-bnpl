@@ -126,9 +126,9 @@ describe('MerchantOrdersComponent', () => {
     );
 
     expect(cells).toEqual([
-      ['Aprobado', 'Entregado'],
-      ['Devuelto', 'En espera'],
-      ['Pendiente', '—'],
+      ['Entregado', 'Aprobado'],
+      ['En espera', 'Devuelto'],
+      ['—', 'Pendiente'],
     ]);
   });
 
