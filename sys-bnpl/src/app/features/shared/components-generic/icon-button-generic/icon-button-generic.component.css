@@ -12,6 +12,10 @@ button {
   cursor: pointer;
 }
 
+.neutral {
+  --tone: var(--ink-soft);
+}
+
 .danger {
   --tone: var(--danger);
   color: var(--ink-soft);

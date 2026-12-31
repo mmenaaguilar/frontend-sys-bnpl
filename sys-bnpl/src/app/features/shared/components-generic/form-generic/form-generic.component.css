@@ -21,6 +21,25 @@ textarea {
   background: var(--surface);
 }
 
+.control {
+  position: relative;
+}
+
+.control input.secret {
+  padding-right: 3.5rem;
+}
+
+.secret::-ms-reveal {
+  display: none;
+}
+
+app-icon-button-generic {
+  position: absolute;
+  top: 50%;
+  right: 0.25rem;
+  transform: translateY(-50%);
+}
+
 input[readonly] {
   border-color: var(--line);
   color: var(--ink-soft);

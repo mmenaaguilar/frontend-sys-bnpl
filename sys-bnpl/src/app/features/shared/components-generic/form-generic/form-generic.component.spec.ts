@@ -34,6 +34,24 @@ describe('FormGenericComponent', () => {
     expect(page.component.values()).toEqual({ name: '', notes: '' });
   });
 
+  it('muestra y oculta la contraseña sin enviarla ni perderla', async () => {
+    const page = await open({
+      fields: [{ id: 'password', label: 'Contraseña', type: 'password', value: 'secreta' }],
+    });
+    const send = vi.fn();
+    page.component.send.subscribe(send);
+    const type = () => page.element.querySelector('input')?.type;
+    expect(type()).toBe('password');
+
+    await page.click('Mostrar contraseña');
+    expect(type()).toBe('text');
+    expect(page.component.values()).toEqual({ password: 'secreta' });
+
+    await page.click('Ocultar contraseña');
+    expect(type()).toBe('password');
+    expect(send).not.toHaveBeenCalled();
+  });
+
   it('no se envía con un campo vacío ni mientras se envía', async () => {
     const page = await open({ fields: [{ id: 'name', label: 'Nombre' }] });
     const send = vi.fn();

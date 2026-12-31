@@ -13,23 +13,35 @@
         [attr.aria-describedby]="field.help && field.id + '-help'"
       ></textarea>
     } @else {
-      <input
-        #control
-        required
-        [id]="field.id"
-        [type]="field.type ?? 'text'"
-        [class.code]="field.isCode"
-        [value]="field.value ?? ''"
-        [readonly]="field.isReadonly"
-        [attr.autocomplete]="field.autocomplete"
-        [attr.inputmode]="field.inputmode"
-        [attr.pattern]="field.pattern"
-        [attr.title]="field.title"
-        [attr.placeholder]="field.placeholder"
-        [attr.minlength]="field.minlength"
-        [attr.maxlength]="field.maxlength"
-        [attr.aria-describedby]="field.help && field.id + '-help'"
-      />
+      <div class="control">
+        <input
+          #control
+          required
+          [id]="field.id"
+          [type]="typeOf(field)"
+          [class.secret]="field.type === 'password'"
+          [class.code]="field.isCode"
+          [value]="field.value ?? ''"
+          [readonly]="field.isReadonly"
+          [attr.autocomplete]="field.autocomplete"
+          [attr.inputmode]="field.inputmode"
+          [attr.pattern]="field.pattern"
+          [attr.title]="field.title"
+          [attr.placeholder]="field.placeholder"
+          [attr.minlength]="field.minlength"
+          [attr.maxlength]="field.maxlength"
+          [attr.aria-describedby]="field.help && field.id + '-help'"
+        />
+        @if (field.type === 'password') {
+          <app-icon-button-generic
+            [icon]="isRevealed() ? 'eye-off' : 'eye'"
+            tone="neutral"
+            [hint]="isRevealed() ? 'Ocultar' : 'Mostrar'"
+            [label]="isRevealed() ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+            (pressed)="isRevealed.set(!isRevealed())"
+          />
+        }
+      </div>
     }
     @if (field.help) {
       <p [id]="field.id + '-help'">{{ field.help }}</p>
