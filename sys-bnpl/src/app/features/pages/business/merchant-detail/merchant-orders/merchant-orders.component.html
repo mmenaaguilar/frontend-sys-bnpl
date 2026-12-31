@@ -45,9 +45,6 @@
     @if (order.notice; as sent) {
       <span class="detail" [class.late]="sent.status === 'failed'">
         {{ noticeLabels[sent.status] }}
-        @if (sent.failures > 0 && sent.status !== 'delivered') {
-          Intentos fallidos: {{ sent.failures }}.
-        }
       </span>
     }
   </ng-template>

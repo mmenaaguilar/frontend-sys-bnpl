@@ -21,16 +21,16 @@ export const ORDER_STATUS: Record<
   MerchantOrder['status'],
   { readonly label: string; readonly tone: BadgeTone }
 > = {
-  pending: { label: 'El cliente aún no paga', tone: 'warning' },
-  approved: { label: 'Pagado: ya puedes entregarlo', tone: 'success' },
+  pending: { label: 'Pendiente', tone: 'warning' },
+  approved: { label: 'Pagado', tone: 'success' },
   cancelled: { label: 'Anulado', tone: 'neutral' },
   returned: { label: 'Devuelto', tone: 'neutral' },
 };
 
 export const NOTICE_STATUS: Record<NonNullable<MerchantOrder['notice']>['status'], string> = {
-  delivered: 'Aviso entregado.',
-  waiting: 'Aviso en camino: lo reintentamos solos.',
-  failed: 'El aviso no llegó y ya no lo reintentamos.',
+  delivered: 'Aviso entregado',
+  waiting: 'Aviso en camino',
+  failed: 'Aviso no entregado',
 };
 
 /** Partes de la página de una tienda, según quién la maneja y si sigue vinculada. */

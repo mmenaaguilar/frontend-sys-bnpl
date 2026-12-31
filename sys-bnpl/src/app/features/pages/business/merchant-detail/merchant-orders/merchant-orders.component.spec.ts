@@ -62,7 +62,7 @@ describe('MerchantOrdersComponent', () => {
 
   it('cambia de página y la recuerda en la dirección', async () => {
     const page = await open();
-    expect(page.text()).toContain('Pagado: ya puedes entregarlo');
+    expect(page.text()).toContain('Pagado');
     await page.click('Página siguiente');
 
     await vi.waitFor(() => expect(page.text()).toContain('Mostrando 6 al 9 de 9 pedidos'));
@@ -130,7 +130,7 @@ describe('MerchantOrdersComponent', () => {
   it('reenvía un aviso que no llegó', async () => {
     const resendNotice = vi.fn(async () => undefined);
     const page = await open({ resendNotice });
-    await vi.waitFor(() => expect(page.text()).toContain('Intentos fallidos: 10'));
+    await vi.waitFor(() => expect(page.text()).toContain('Aviso no entregado'));
     await page.click('Reenviar aviso');
 
     expect(resendNotice).toHaveBeenCalledWith('store-1', 'notice-1');
