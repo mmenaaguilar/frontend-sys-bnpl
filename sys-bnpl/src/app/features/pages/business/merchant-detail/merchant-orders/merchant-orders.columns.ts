@@ -9,7 +9,5 @@ export const ORDER_COLUMNS: readonly TableColumn[] = [
   { id: 'net', title: 'Recibes', align: 'end' },
   { id: 'notice', title: 'Aviso' },
   { id: 'status', title: 'Estado' },
+  { id: 'actions', title: 'Acciones' },
 ];
-
-/** Va al final, solo si algún pedido la necesita. */
-export const ACTIONS_COLUMN: TableColumn = { id: 'actions', title: 'Acciones' };

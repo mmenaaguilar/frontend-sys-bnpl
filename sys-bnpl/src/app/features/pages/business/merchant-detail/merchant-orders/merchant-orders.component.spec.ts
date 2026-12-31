@@ -131,17 +131,17 @@ describe('MerchantOrdersComponent', () => {
     ]);
   });
 
-  it('solo pone la columna de acciones si hace falta', async () => {
-    let orders: MerchantOrder[] = [sold];
-    const page = await open({
-      getMerchantOrders: async () => ({ orders, total: 1 }),
-    });
-    const last = () => page.element.querySelector('th:last-child')?.textContent?.trim();
-    expect(last()).toBe('Acciones');
+  it('solo ofrece reenviar el aviso si no llegó', async () => {
+    const orders: MerchantOrder[] = [
+      sold,
+      { ...sold, id: '2', notice: { id: 'n', status: 'delivered', failures: 0 } },
+      { ...sold, id: '3', notice: undefined },
+    ];
+    const { element } = await open({ getMerchantOrders: async () => ({ orders, total: 3 }) });
+    const actions = [...element.querySelectorAll('td:last-child .value')];
 
-    orders = [{ ...sold, notice: undefined }];
-    await page.click('Actualizar pedidos');
-    await vi.waitFor(() => expect(last()).toBe('Estado'));
+    expect(element.querySelector('th:last-child')?.textContent?.trim()).toBe('Acciones');
+    expect(actions.map((cell) => cell.textContent?.trim())).toEqual(['Reenviar aviso', '—', '—']);
   });
 
   it('si la página ya no existe, muestra la última', async () => {
