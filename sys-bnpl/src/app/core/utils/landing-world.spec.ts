@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
-import { landingWorld } from './landing-world';
+import { headerWorld, landingWorld } from './landing-world';
 
 describe('landingWorld', () => {
   it.each([
@@ -15,5 +15,18 @@ describe('landingWorld', () => {
     await TestBed.inject(Router).navigateByUrl(url);
 
     expect(current()).toBe(world);
+  });
+});
+
+describe('headerWorld', () => {
+  it('pone la barra verde al pagar y la devuelve al salir', async () => {
+    TestBed.configureTestingModule({ providers: [provideRouter([{ path: '**', children: [] }])] });
+    const current = TestBed.runInInjectionContext(headerWorld);
+    const router = TestBed.inject(Router);
+    await router.navigateByUrl('/checkout/order-1');
+    expect(current()).toBe('client');
+
+    await router.navigateByUrl('/credits');
+    expect(current()).toBeUndefined();
   });
 });

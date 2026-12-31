@@ -177,7 +177,8 @@ h3,
   --accent: #7fdcb4;
 }
 
-.on-field {
+.on-field,
+.on-field[data-world] {
   --ink: var(--field-ink);
   --ink-soft: var(--field-soft);
   --line: color-mix(in srgb, var(--field-ink) 28%, transparent);
