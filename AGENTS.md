@@ -13,7 +13,7 @@ El plan está en `../plan.md`, sección 10. El backend está en `../backend-sys-
 - `sys-bnpl/src/app/features/account`: entrar y cuenta propia.
 - `sys-bnpl/src/app/features/layouts`: marco, cabecera y pie.
 - `sys-bnpl/src/app/features/pages`: las demás pantallas, por área: `purchases`, `business` y `admin`, más las sueltas. Cada área con varias pantallas tiene sus rutas.
-- `sys-bnpl/src/app/features/shared/components-generic`: piezas sin tema, que no conocen compras ni tiendas: aviso, mensaje flotante, carga o error, confirmación, modal, formulario, campo, menú, pestañas, tabla, paginador, calendario, etiqueta de estado e inicial de un nombre.
+- `sys-bnpl/src/app/features/shared/components-generic`: piezas sin tema, que no conocen compras ni tiendas, como la tabla, el paginador, el modal o el selector. Cómo elegirlas y usarlas está en la guía `use-generics`.
 - `sys-bnpl/src/app/features/shared/directives`: comportamientos reutilizables, como `appReveal`, que muestra algo al entrar en pantalla.
 - Colores: solo variables de `sys-bnpl/src/styles.css`, con su valor para el modo noche y el modo luz.
 - `sys-bnpl/src/app/features/shared/components-bnpl`: piezas del negocio que usan varias pantallas.
@@ -42,8 +42,16 @@ El plan está en `../plan.md`, sección 10. El backend está en `../backend-sys-
 - Ninguna clave secreta va en el front: todo lo que hay en `sys-bnpl/src` llega al navegador.
 - Solo se redirige a direcciones que devuelve el backend.
 - Sin comentarios de desarrollador. Solo se permite documentación `/** */` breve. `test/repository.test.mjs` lo comprueba.
-- Componentes independientes con `signal`. Sin librerías de diseño, salvo `flatpickr`, que solo se usa dentro de `app-date-generic`.
+- Componentes independientes con `signal`. Sin librerías de diseño, salvo dos, cada una dentro de su genérico: `flatpickr` en `app-date-generic` y `ng-select` en `app-select-generic`.
+- Una lista que puede crecer va por páginas, y el backend entrega solo la que se ve.
 - Accesible: teclado, foco visible, etiquetas y contraste suficiente. Desde 360 px de ancho.
+
+## Levantar el proyecto
+
+- Sin Docker: `npm start` (4200), `npm run zapateria` (4300) y `npm run tecno` (4301).
+- Con Docker: `docker compose up --build --watch` abre los tres. El backend tiene el suyo en su repositorio.
+- No uses las dos formas a la vez: comparten los puertos. Los pasos completos están en `README.md`.
+- Los `environment.ts` nunca entran en Git ni en una imagen.
 
 ## Dependencias
 
@@ -52,13 +60,14 @@ El plan está en `../plan.md`, sección 10. El backend está en `../backend-sys-
 
 ## Etapas
 
-Una rama por etapa, desde `main`. Solo se integra con las pruebas pasando y con la aprobación del usuario. No envíes nada a GitHub sin preguntar antes.
+Trabaja en la rama actual; crea otra solo si el usuario lo pide. Solo se integra en `main` con las pruebas pasando y con la aprobación del usuario. No envíes nada a GitHub sin preguntar antes.
 
 ## Guías por tarea (skills)
 
 Lee la guía completa antes de empezar la tarea:
 
 - `.agents/skills/new-screen/SKILL.md`: crear una pantalla.
+- `.agents/skills/use-generics/SKILL.md`: elegir, usar o crear una pieza genérica.
 - `.agents/skills/add-dependency/SKILL.md`: agregar o actualizar un paquete.
 - `.agents/skills/close-phase/SKILL.md`: terminar una etapa.
 

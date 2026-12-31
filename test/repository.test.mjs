@@ -75,6 +75,17 @@ for (const skill of readdirSync(original)) {
   });
 }
 
+test('la guía use-generics nombra todas las piezas genéricas', () => {
+  const guide = read(join(original, 'use-generics/SKILL.md'));
+  const pieces = readdirSync(join(root, 'sys-bnpl/src/app/features/shared/components-generic'));
+
+  assert.ok(pieces.length > 0);
+  assert.deepEqual(
+    pieces.filter((piece) => !guide.includes(`\`app-${piece}\``)),
+    [],
+  );
+});
+
 test('la dirección de la API solo se escribe en environments', () => {
   const repeated = listFiles(join(root, 'sys-bnpl/src'))
     .filter((path) => path.endsWith('.ts') && !path.endsWith('.spec.ts'))
