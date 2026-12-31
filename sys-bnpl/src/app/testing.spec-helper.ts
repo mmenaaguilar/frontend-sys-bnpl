@@ -142,6 +142,22 @@ export type Api = Methods<AccountService> &
   Methods<MerchantTeamService> &
   Methods<MyAccountService>;
 
+/** Abre el calendario de `app-date-generic`, que se dibuja fuera de la pantalla. */
+export function openCalendar(element: HTMLElement) {
+  element.querySelector<HTMLElement>('app-date-generic input, .date-field input')?.click();
+  const find = <T extends HTMLElement>(selector: string) => [
+    ...document.querySelectorAll<T>(`.flatpickr-calendar ${selector}`),
+  ];
+  return {
+    selected: () => find('.selected')[0]?.getAttribute('aria-label'),
+    pick: (day: string) => find(`.flatpickr-day[aria-label="${day}"]`)[0]?.click(),
+    press: (label: string) =>
+      find('button')
+        .find(({ textContent }) => textContent?.includes(label))
+        ?.click(),
+  };
+}
+
 /** Muestra una pantalla con un backend simulado. */
 export async function render<T>(
   component: Type<T>,
@@ -182,18 +198,6 @@ export async function render<T>(
       target.click();
       await fixture.whenStable();
     },
-    /** Elige una opción de `app-select-generic`. */
-    choose: async (label: string) => {
-      element
-        .querySelector('.ng-select-container')
-        ?.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
-      await fixture.whenStable();
-      const option = [...document.querySelectorAll<HTMLElement>('.ng-option')].find((item) =>
-        item.textContent?.includes(label),
-      );
-      if (!option) throw new Error(`No existe la opción «${label}».`);
-      option.click();
-      await fixture.whenStable();
-    },
+    destroy: () => fixture.destroy(),
   };
 }

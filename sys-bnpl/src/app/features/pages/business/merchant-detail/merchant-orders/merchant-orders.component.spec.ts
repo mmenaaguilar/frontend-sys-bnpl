@@ -2,10 +2,20 @@ import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import type { MerchantOrder, OrderSearch } from '@core/models/merchant.model';
 import { daysBefore, peruDay } from '@core/utils/peru-day';
-import { type Api, pen, render } from '../../../../../testing.spec-helper';
+import { type Api, openCalendar, pen, render } from '../../../../../testing.spec-helper';
 import { MerchantOrdersComponent } from './merchant-orders.component';
-import { columnsFor, dayOptions } from './merchant-orders.variable';
+import { columnsFor } from './merchant-orders.variable';
 
+/** Como lo nombra el calendario: «Lunes 28 de Diciembre de 2026». */
+const calendarName = (day: string): string => {
+  const [weekday, rest] = new Intl.DateTimeFormat('es', { dateStyle: 'full', timeZone: 'UTC' })
+    .format(new Date(day))
+    .replace('septiembre', 'setiembre')
+    .split(', ');
+  const capital = (word: string) => word[0].toUpperCase() + word.slice(1);
+  const [date, , month, , year] = rest.split(' ');
+  return `${capital(weekday)} ${date} de ${capital(month)} de ${year}`;
+};
 const sold: MerchantOrder = {
   id: 'order-1',
   merchantOrderId: 'A-1',
@@ -44,7 +54,10 @@ describe('MerchantOrdersComponent', () => {
       size: 5,
       day: today,
     });
-    expect(page.element.querySelector('.ng-value')?.textContent).toContain('Hoy');
+    const [year, month, date] = today.split('-');
+    expect(page.element.querySelector<HTMLInputElement>('#day')?.value).toBe(
+      `${date}/${month}/${year}`,
+    );
   });
 
   it('cambia de página y la recuerda en la dirección', async () => {
@@ -65,14 +78,16 @@ describe('MerchantOrdersComponent', () => {
     const page = await open();
     await page.click('Página siguiente');
     await vi.waitFor(() => expect(page.url()).toBe('/?page=2'));
-    await page.choose('Ayer');
+    const calendar = openCalendar(page.element);
+    const yesterday = daysBefore(today, 1);
+    calendar.pick(calendarName(yesterday));
 
     await vi.waitFor(() => expect(page.text()).toContain('No hay pedidos de ese día.'));
-    expect(page.url()).toBe(`/?day=${daysBefore(today, 1)}`);
-    await page.choose('Todos los días');
+    expect(page.url()).toBe(`/?day=${yesterday}`);
+    calendar.press('Todos los días');
     await vi.waitFor(() => expect(page.text()).toContain('Mostrando 1 al 5 de 9 pedidos'));
     expect(page.getMerchantOrders).toHaveBeenLastCalledWith('store-1', { page: 1, size: 5 });
-    await page.choose('Hoy');
+    calendar.press('Hoy');
     await vi.waitFor(() => expect(page.url()).toBe('/'));
   });
 
@@ -86,15 +101,17 @@ describe('MerchantOrdersComponent', () => {
     expect(refreshed).toHaveBeenCalledOnce();
   });
 
-  it('ofrece los últimos días y también uno más antiguo si se eligió', () => {
-    const options = dayOptions('2026-12-30', '2025-01-05');
-    expect(options.slice(0, 4).map(({ label }) => label)).toEqual([
-      'Todos los días',
-      'Hoy, 30 de diciembre',
-      'Ayer, 29 de diciembre',
-      'lunes, 28 de diciembre',
-    ]);
-    expect(options.at(-1)).toEqual({ value: '2025-01-05', label: '5 de enero de 2025' });
+  it('un día futuro en la dirección se toma como hoy', async () => {
+    const page = await open();
+    await TestBed.inject(Router).navigateByUrl(`/?page=2&day=${daysBefore(today, -1)}`);
+
+    await vi.waitFor(() =>
+      expect(page.getMerchantOrders).toHaveBeenLastCalledWith('store-1', {
+        page: 2,
+        size: 5,
+        day: today,
+      }),
+    );
   });
 
   it('solo pone la columna de acciones si hace falta', () => {

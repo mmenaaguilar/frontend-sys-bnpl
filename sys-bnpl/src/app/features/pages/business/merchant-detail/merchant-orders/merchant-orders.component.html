@@ -14,12 +14,13 @@
   (sizeChange)="choose({ size: $event })"
   (refresh)="refresh()"
 >
-  <app-select-generic
-    selectId="day"
+  <app-date-generic
+    dateId="day"
     label="Día"
-    [options]="days()"
-    [value]="day()"
-    (valueChange)="choose({ day: $event })"
+    emptyLabel="Todos los días"
+    [today]="today()"
+    [value]="day() === allDays ? '' : day()"
+    (valueChange)="choose({ day: $event || allDays })"
   />
   <ng-template appTableCell="order" [appTableCellOf]="orders()" let-order>
     <strong>{{ order.description }}</strong>

@@ -17,22 +17,22 @@ import { MessagesService } from '@core/services/messages.service';
 import { isDay, peruDay } from '@core/utils/peru-day';
 import { createSender } from '@core/utils/sender';
 import { BadgeGenericComponent } from '@shared/components-generic/badge-generic/badge-generic.component';
+import { DateGenericComponent } from '@shared/components-generic/date-generic/date-generic.component';
 import { PAGE_SIZES } from '@shared/components-generic/pagination-generic/pagination-generic.variable';
-import { SelectGenericComponent } from '@shared/components-generic/select-generic/select-generic.component';
 import { TableCellDirective } from '@shared/components-generic/table-generic/table-cell.directive';
 import { TableGenericComponent } from '@shared/components-generic/table-generic/table-generic.component';
 import { MerchantDetailService } from '../merchant-detail.service';
 import { NOTICE_STATUS, ORDER_STATUS } from '../merchant-detail.variable';
-import { ALL_DAYS, canResend, columnsFor, dayOptions } from './merchant-orders.variable';
+import { ALL_DAYS, canResend, columnsFor } from './merchant-orders.variable';
 
 /** Pedidos de una tienda por páginas y por día, primero los de hoy. Lo elegido queda en la dirección. */
 @Component({
   selector: 'app-merchant-orders',
   imports: [
     BadgeGenericComponent,
+    DateGenericComponent,
     MoneyPipe,
     PeruDatePipe,
-    SelectGenericComponent,
     TableCellDirective,
     TableGenericComponent,
   ],
@@ -49,12 +49,11 @@ export class MerchantOrdersComponent {
   private readonly sender = createSender();
   private readonly query = toSignal(this.route.queryParamMap, { requireSync: true });
   protected readonly isSending = this.sender.isSending;
-  private readonly today = signal(peruDay(new Date()));
+  protected readonly today = signal(peruDay(new Date()));
   protected readonly day = computed(() => {
     const day = this.query().get('day') ?? '';
-    return day === ALL_DAYS || isDay(day) ? day : this.today();
+    return day === ALL_DAYS || (isDay(day) && day <= this.today()) ? day : this.today();
   });
-  protected readonly days = computed(() => dayOptions(this.today(), this.day()));
   protected readonly size = computed(() => {
     const size = Number(this.query().get('size'));
     return PAGE_SIZES.includes(size) ? size : PAGE_SIZES[0];
@@ -90,6 +89,7 @@ export class MerchantOrdersComponent {
       ? 'Hoy todavía no hay pedidos. Para ver los anteriores, elige otro día.'
       : 'No hay pedidos de ese día.';
   });
+  protected readonly allDays = ALL_DAYS;
   protected readonly canResend = canResend;
   protected readonly orderStatus = ORDER_STATUS;
   protected readonly noticeLabels = NOTICE_STATUS;
