@@ -19,9 +19,9 @@
   place-items: center;
   width: 2.75rem;
   height: 2.75rem;
-  border: 1px solid var(--ink-soft);
-  border-radius: 10px;
-  color: var(--ink);
+  border: 1px solid var(--brand);
+  border-radius: 50%;
+  color: var(--brand);
   background: none;
   cursor: pointer;
 }

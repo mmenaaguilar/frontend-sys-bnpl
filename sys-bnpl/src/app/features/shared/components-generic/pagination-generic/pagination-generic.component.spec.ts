@@ -35,16 +35,20 @@ describe('PaginationGenericComponent', () => {
     expect(sizeChanged).toHaveBeenCalledWith(10);
   });
 
-  it('sin más páginas no pone botones, y con pocos solo dice cuántos hay', async () => {
-    const page = await open({ size: 10 });
-    expect(page.element.querySelector('nav')).toBeNull();
-    expect(page.element.querySelector('select')).not.toBeNull();
+  it('con una sola página muestra el 1 y las flechas no hacen nada', async () => {
+    const page = await open({ total: 3 });
+    const numbers = () =>
+      [...page.element.querySelectorAll('button.number')].map((item) => item.textContent?.trim());
+    expect(numbers()).toEqual(['1']);
+    expect(page.element.querySelectorAll('[aria-disabled=true]')).toHaveLength(2);
+    expect(page.text()).toContain('Mostrando 1 al 3 de 3 pedidos');
+    await page.click('Página siguiente');
+    await page.click('Página anterior');
+    expect(page.changed).not.toHaveBeenCalled();
 
-    await page.set('total', 5);
-    expect(page.text().trim()).toBe('Mostrando 1 al 5 de 5 pedidos');
-    expect(page.element.querySelector('select')).toBeNull();
     await page.set('total', 0);
-    expect(page.text().trim()).toBe('');
+    expect(numbers()).toEqual(['1']);
+    expect(page.text()).toContain('Mostrando 0 de 0 pedidos');
   });
 
   it('resume las páginas lejanas', () => {

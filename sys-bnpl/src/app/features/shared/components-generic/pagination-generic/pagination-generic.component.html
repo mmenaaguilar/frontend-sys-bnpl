@@ -1,23 +1,26 @@
-<div class="shown">
-  <span role="status">
-    @if (total()) {
-      Mostrando {{ from() }} al {{ to() }} de {{ total() }} {{ items() }}
-    }
-  </span>
-  @if (total() > sizes[0]) {
-    <label class="size">
-      <span class="visually-hidden">Cuántos {{ items() }} ver</span>
+<div class="tools">
+  <label>
+    Mostrar
+    <span class="size">
       <select #choice (change)="sizeChange.emit(+choice.value)">
         @for (option of sizes; track option) {
-          <option [value]="option" [selected]="option === size()">{{ option }} por página</option>
+          <option [value]="option" [selected]="option === size()">{{ option }}</option>
         }
       </select>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
-    </label>
-  }
+    </span>
+    por página
+  </label>
   <ng-content />
 </div>
-@if (last() > 1) {
+<div class="pages">
+  <span role="status">
+    @if (total()) {
+      Mostrando {{ from() }} al {{ to() }} de {{ total() }} {{ items() }}
+    } @else {
+      Mostrando 0 de 0 {{ items() }}
+    }
+  </span>
   <nav [attr.aria-label]="'Páginas de ' + items()">
     <button type="button" [attr.aria-disabled]="page() === 1" (click)="go(page() - 1)">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg>
@@ -44,4 +47,4 @@
       <span class="visually-hidden">Página siguiente</span>
     </button>
   </nav>
-}
+</div>
