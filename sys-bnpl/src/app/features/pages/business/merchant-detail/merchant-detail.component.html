@@ -10,7 +10,7 @@
   <ng-container [ngTemplateOutlet]="back" />
   <app-state-generic [error]="error" loading="Cargando tu tienda…" (retry)="merchants.reload()" />
 } @else if (merchant(); as merchant) {
-  <div class="page-top on-field">
+  <div class="top">
     <ng-container [ngTemplateOutlet]="back" />
     <div class="title">
       <app-avatar-generic [name]="merchant.name" />
@@ -74,7 +74,7 @@
     }
   }
 } @else if (merchants.hasValue()) {
-  <div class="page-top on-field">
+  <div class="top">
     <ng-container [ngTemplateOutlet]="back" />
     <h1>No encontramos esa tienda</h1>
   </div>

@@ -182,17 +182,7 @@ h3,
   --on-action: var(--on-field-action);
   --selected: var(--action);
   --on-selected: var(--on-action);
-  --badge-base: var(--surface);
   color: var(--ink);
-}
-
-.page-top {
-  justify-self: stretch;
-  margin-block: calc(-1 * var(--page-padding)) 0.5rem;
-  margin-inline: calc(50% - 50cqw);
-  padding-block: clamp(1.5rem, 4vw, 2.75rem);
-  padding-inline: calc(50cqw - 50%);
-  background: var(--bands);
 }
 
 .columns {

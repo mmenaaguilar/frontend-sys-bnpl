@@ -1,7 +1,7 @@
 @if (!error()) {
   <p role="status">{{ loading() }}</p>
 } @else if (title()) {
-  <h1 class="page-top on-field">{{ title() }}</h1>
+  <h1>{{ title() }}</h1>
   <section class="message">
     <p role="alert">{{ message() }}</p>
     <button class="button" type="button" (click)="retry.emit()">Reintentar</button>
