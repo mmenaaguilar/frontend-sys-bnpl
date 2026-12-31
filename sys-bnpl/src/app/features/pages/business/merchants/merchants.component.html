@@ -1,6 +1,10 @@
 <div class="page-head">
   <h1>Mis tiendas</h1>
-  <a class="button" routerLink="/business/register">Registrar una tienda</a>
+  <a class="button" routerLink="/business/register"
+    ><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+      <path d="M12 5v14M5 12h14" /></svg
+    >Registrar&ngsp;<span class="visually-hidden">una tienda</span></a
+  >
 </div>
 @if (merchants.hasValue()) {
   @let list = merchants.value();

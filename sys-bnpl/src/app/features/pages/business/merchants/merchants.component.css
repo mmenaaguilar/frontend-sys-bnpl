@@ -43,3 +43,14 @@ strong {
 app-merchant-status {
   grid-column: 2;
 }
+
+.button {
+  gap: 0.5rem;
+}
+
+svg {
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-width: 2.25;
+}
