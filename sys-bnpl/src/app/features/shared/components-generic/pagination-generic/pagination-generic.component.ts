@@ -1,7 +1,7 @@
 import { Component, computed, input, output } from '@angular/core';
 import { PAGE_SIZES, pagesAround } from './pagination-generic.variable';
 
-/** Botones para recorrer una lista por partes y elegir cuántos se ven. */
+/** Botones para recorrer una lista por partes y elegir cuántos se ven. Admite otros botones al lado. */
 @Component({
   selector: 'app-pagination-generic',
   templateUrl: './pagination-generic.component.html',

@@ -35,13 +35,16 @@ describe('PaginationGenericComponent', () => {
     expect(sizeChanged).toHaveBeenCalledWith(10);
   });
 
-  it('sin más páginas no pone botones, y con pocos no se ve', async () => {
+  it('sin más páginas no pone botones, y con pocos solo dice cuántos hay', async () => {
     const page = await open({ size: 10 });
     expect(page.element.querySelector('nav')).toBeNull();
     expect(page.element.querySelector('select')).not.toBeNull();
 
     await page.set('total', 5);
-    expect(page.text()).toBe('');
+    expect(page.text().trim()).toBe('Mostrando 1 al 5 de 5 pedidos');
+    expect(page.element.querySelector('select')).toBeNull();
+    await page.set('total', 0);
+    expect(page.text().trim()).toBe('');
   });
 
   it('resume las páginas lejanas', () => {

@@ -45,6 +45,7 @@ describe('TableGenericComponent', () => {
     component.rows.set([]);
     await vi.waitFor(() => expect(text()).toContain('No hay frutas.'));
     expect(element.querySelector('table')).toBeNull();
+    expect(text()).toContain('Actualizar frutas');
   });
 
   it('avisa al cambiar de página, al actualizar y al reintentar', async () => {

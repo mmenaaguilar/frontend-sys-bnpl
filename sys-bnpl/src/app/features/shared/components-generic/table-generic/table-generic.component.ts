@@ -12,7 +12,7 @@ export interface TableColumn {
 }
 
 /**
- * Tabla con título, filtros, botón de actualizar y páginas. Quien la usa le da los datos
+ * Tabla con título y filtros arriba, y páginas y botón de actualizar abajo. Quien la usa le da los datos
  * y dibuja cada columna con `appTableCell`. En pantallas angostas, cada fila es una ficha.
  */
 @Component({

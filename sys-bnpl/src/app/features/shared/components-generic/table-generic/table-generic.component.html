@@ -1,14 +1,6 @@
 <div class="head">
   <h2>{{ title() }}</h2>
-  <div class="tools">
-    <ng-content />
-    <button class="refresh" type="button" [disabled]="isLoading()" (click)="refresh.emit()">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6" />
-      </svg>
-      <span class="visually-hidden">Actualizar {{ items() }}</span>
-    </button>
-  </div>
+  <ng-content />
 </div>
 @if (error()) {
   <app-state-generic
@@ -56,7 +48,14 @@
     [total]="total()"
     (pageChange)="pageChange.emit($event)"
     (sizeChange)="sizeChange.emit($event)"
-  />
+  >
+    <button class="refresh" type="button" [disabled]="isLoading()" (click)="refresh.emit()">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6" />
+      </svg>
+      <span class="visually-hidden">Actualizar {{ items() }}</span>
+    </button>
+  </app-pagination-generic>
 } @else {
   <app-state-generic [loading]="'Cargando ' + items() + '…'" />
 }
