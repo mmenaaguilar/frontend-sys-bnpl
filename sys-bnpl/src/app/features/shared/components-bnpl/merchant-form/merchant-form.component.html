@@ -1,6 +1,56 @@
-<app-form-generic
-  [fields]="fields()"
-  [action]="action()"
-  [isSending]="isSending()"
-  (send)="submit($event)"
-/>
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <app-input-generic
+    inputId="name"
+    label="Nombre de la tienda"
+    autocomplete="off"
+    help="El que verán tus clientes al pagar."
+    [maxlength]="60"
+    [control]="form.controls.name"
+  />
+  <app-input-generic
+    inputId="webhook"
+    label="Dirección de avisos"
+    type="url"
+    autocomplete="off"
+    placeholder="https://mitienda.pe/avisos"
+    help="Aquí te avisamos cuando una compra se aprueba o se anula."
+    error="Escribe la dirección completa, como https://mitienda.pe/avisos."
+    [maxlength]="500"
+    [control]="form.controls.webhookUrl"
+  />
+  <fieldset class="wide">
+    <legend>Sitios de retorno</legend>
+    <p>Solo devolveremos a tus clientes a estos sitios. Puedes poner hasta {{ maxOrigins }}.</p>
+    @for (origin of origins.controls; track origin) {
+      <div class="origin">
+        <app-input-generic
+          type="url"
+          autocomplete="off"
+          placeholder="https://mitienda.pe"
+          error="Escribe solo el sitio, como https://mitienda.pe, sin la página."
+          [inputId]="'origin-' + $index"
+          [label]="'Sitio ' + ($index + 1)"
+          [isLabelHidden]="true"
+          [maxlength]="500"
+          [control]="origin"
+        />
+        @if ($count > 1) {
+          <app-remove-generic
+            hint="Quitar sitio"
+            [label]="'Quitar sitio ' + ($index + 1)"
+            [isSending]="isSending()"
+            (removed)="removeOrigin($index)"
+          />
+        }
+      </div>
+    }
+    @if (origins.length < maxOrigins) {
+      <button class="add" type="button" (click)="addOrigin()">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path d="M12 5v14M5 12h14" /></svg
+        >Agregar sitio
+      </button>
+    }
+  </fieldset>
+  <button class="button" [disabled]="isSending() || !isChanged()">{{ action() }}</button>
+</form>

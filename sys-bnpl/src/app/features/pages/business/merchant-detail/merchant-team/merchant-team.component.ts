@@ -4,6 +4,7 @@ import { BusinessService } from '@core/services/business.service';
 import { MessagesService } from '@core/services/messages.service';
 import { errorMessage } from '@core/utils/api-error';
 import { AvatarGenericComponent } from '@shared/components-generic/avatar-generic/avatar-generic.component';
+import { RemoveGenericComponent } from '@shared/components-generic/remove-generic/remove-generic.component';
 import { StateGenericComponent } from '@shared/components-generic/state-generic/state-generic.component';
 import { InviteModalComponent } from './invite-modal/invite-modal.component';
 import { MerchantTeamService } from './merchant-team.service';
@@ -11,7 +12,13 @@ import { MerchantTeamService } from './merchant-team.service';
 /** Personas que ayudan al dueño a manejar la tienda. */
 @Component({
   selector: 'app-merchant-team',
-  imports: [AvatarGenericComponent, InviteModalComponent, PeruDatePipe, StateGenericComponent],
+  imports: [
+    AvatarGenericComponent,
+    InviteModalComponent,
+    PeruDatePipe,
+    RemoveGenericComponent,
+    StateGenericComponent,
+  ],
   templateUrl: './merchant-team.component.html',
   styleUrl: './merchant-team.component.css',
 })

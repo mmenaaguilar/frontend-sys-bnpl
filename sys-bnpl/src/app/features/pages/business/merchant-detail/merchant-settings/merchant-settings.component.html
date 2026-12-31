@@ -19,14 +19,14 @@
         (send)="updateCompany($event)"
       />
     </section>
-    <section class="card">
-      <h2>Desvincular la tienda</h2>
-      <p>Deja de vender con sys-bnpl para siempre. Tus ventas anteriores se conservan.</p>
-      <div class="actions">
-        <button class="button secondary" type="button" (click)="isClosing.set(true)">
-          Desvincular
-        </button>
+    <section class="card leave">
+      <div>
+        <h2>Desvincular la tienda</h2>
+        <p>Deja de vender con sys-bnpl para siempre. Tus ventas anteriores se conservan.</p>
       </div>
+      <button class="button secondary danger" type="button" (click)="isClosing.set(true)">
+        Desvincular
+      </button>
     </section>
     @if (isClosing()) {
       <app-confirm-generic
@@ -43,13 +43,18 @@
   }
 }
 @if (merchant().access === 'collaborator') {
-  <section class="card">
-    <h2>Dejar de colaborar</h2>
-    <p>Perderás el acceso a esta tienda. Para volver, el dueño tendrá que invitarte.</p>
-    <div class="actions">
-      <button class="button secondary" type="button" [disabled]="isSending()" (click)="leave()">
-        Salir de esta tienda
-      </button>
+  <section class="card leave">
+    <div>
+      <h2>Dejar de colaborar</h2>
+      <p>Perderás el acceso a esta tienda. Para volver, el dueño tendrá que invitarte.</p>
     </div>
+    <button
+      class="button secondary danger"
+      type="button"
+      [disabled]="isSending()"
+      (click)="leave()"
+    >
+      Salir de esta tienda
+    </button>
   </section>
 }

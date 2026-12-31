@@ -190,6 +190,16 @@ export async function render<T>(
         .filter(Boolean)
         .join(' ')
         .replace(/\s+/g, ' '),
+    /** Escribe en los campos, según su `id`, como lo haría una persona. */
+    write: async (values: Record<string, string>) => {
+      for (const [id, value] of Object.entries(values)) {
+        const field = element.querySelector<HTMLInputElement>(`#${id}`);
+        if (!field) throw new Error(`No existe el campo «${id}».`);
+        field.value = value;
+        field.dispatchEvent(new Event('input'));
+      }
+      await fixture.whenStable();
+    },
     click: async (label: string) => {
       const target = [...element.querySelectorAll<HTMLElement>('button, a, label')].find((item) =>
         item.textContent?.includes(label),

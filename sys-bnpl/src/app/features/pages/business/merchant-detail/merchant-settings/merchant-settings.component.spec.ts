@@ -8,15 +8,12 @@ describe('MerchantSettingsComponent', () => {
   it('guarda los datos de la empresa', async () => {
     const updateCompany = vi.fn(async () => merchant);
     const page = await open({ updateCompany }, { company: undefined });
-    for (const [id, value] of [
-      ['ruc', company.ruc],
-      ['legal-name', company.legalName],
-      ['address', company.address],
-      ['phone', company.phone],
-    ]) {
-      const field = page.element.querySelector<HTMLInputElement>(`#${id}`);
-      if (field) field.value = value;
-    }
+    await page.write({
+      ruc: company.ruc,
+      'legal-name': company.legalName,
+      address: company.address,
+      phone: company.phone,
+    });
     await page.click('Guardar empresa');
 
     expect(updateCompany).toHaveBeenCalledWith('store-1', company);
@@ -26,8 +23,8 @@ describe('MerchantSettingsComponent', () => {
   it('aprobada, no deja cambiar el RUC', async () => {
     const page = await open({}, { status: 'active' });
 
-    expect(page.element.querySelector<HTMLInputElement>('#ruc')?.readOnly).toBe(true);
-    expect(page.element.querySelector<HTMLInputElement>('#phone')?.readOnly).toBe(false);
+    expect(page.element.querySelector('#ruc')).toBeNull();
+    expect(page.element.querySelector('#phone')).not.toBeNull();
   });
 
   it('desvincula la tienda solo después de confirmarlo', async () => {

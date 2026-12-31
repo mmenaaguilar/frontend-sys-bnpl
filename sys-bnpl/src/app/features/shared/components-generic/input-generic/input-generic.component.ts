@@ -18,7 +18,10 @@ export class InputGenericComponent {
   readonly inputmode = input<'numeric'>();
   readonly autocomplete = input<string>();
   readonly maxlength = input<number>();
+  readonly placeholder = input<string>();
   readonly help = input<string>();
+  /** La etiqueta solo la lee un lector de pantalla. */
+  readonly isLabelHidden = input(false);
   /** Qué debe corregir si lo escrito no cumple el formato. */
   readonly error = input('Revisa este dato.');
   /** Se muestra al salir del campo o al intentar enviar. */

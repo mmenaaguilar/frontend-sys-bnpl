@@ -46,29 +46,6 @@ svg {
   border-top: 1px solid var(--line);
 }
 
-.discard {
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  padding: 0;
-  border: 0;
-  border-radius: 10px;
-  color: var(--ink-soft);
-  background: none;
-  cursor: pointer;
-}
-
-.discard:hover {
-  color: var(--danger);
-  background: color-mix(in srgb, var(--danger) 12%, transparent);
-}
-
-.discard:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
 .link {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
