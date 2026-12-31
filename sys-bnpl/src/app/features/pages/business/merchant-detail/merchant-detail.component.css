@@ -4,6 +4,12 @@
   gap: 1.5rem;
 }
 
+.page-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
 .back {
   display: inline-flex;
   align-items: center;

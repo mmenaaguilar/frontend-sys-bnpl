@@ -2,15 +2,15 @@
   @let page = view.value();
   @switch (page.kind) {
     @case ('unavailable') {
+      <h1 class="page-top on-field">Este pedido ya no está disponible</h1>
       <section class="message">
-        <h1>Este pedido ya no está disponible</h1>
         <p>Vuelve a {{ page.order.merchantName }} y haz un pedido nuevo.</p>
         <a class="button" [href]="page.order.returnUrl">Volver a {{ page.order.merchantName }}</a>
       </section>
     }
     @case ('rejected') {
+      <h1 class="page-top on-field">No podemos aprobar esta compra</h1>
       <section class="message">
-        <h1>No podemos aprobar esta compra</h1>
         <p>{{ page.message }}</p>
         <p>
           Tu pedido es de {{ page.order.amount | money }} y tu cupo disponible es de
@@ -21,8 +21,10 @@
     }
     @default {
       @let installments = page.kind === 'offer' ? page.quote.installments : page.installments;
-      <h1>Paga {{ page.order.amount | money }} en {{ installments.length }} cuotas</h1>
-      <div class="columns">
+      <h1 class="page-top on-field">
+        Paga {{ page.order.amount | money }} en {{ installments.length }} cuotas
+      </h1>
+      <div class="layout">
         <section class="card">
           <h2>Tus cuotas</h2>
           <app-installment-list [installments]="installments" />

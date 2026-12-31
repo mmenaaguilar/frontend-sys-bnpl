@@ -1,16 +1,30 @@
-<a class="back" routerLink="/business">
-  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-    <path d="m15 6-6 6 6 6" />
-  </svg>
-  Mis tiendas
-</a>
+<ng-template #back
+  ><a class="back" routerLink="/business">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+      <path d="m15 6-6 6 6 6" />
+    </svg>
+    Mis tiendas
+  </a>
+</ng-template>
 @if (merchants.error(); as error) {
+  <ng-container [ngTemplateOutlet]="back" />
   <app-state-generic [error]="error" loading="Cargando tu tienda…" (retry)="merchants.reload()" />
 } @else if (merchant(); as merchant) {
-  <div class="title">
-    <app-avatar-generic [name]="merchant.name" />
-    <h1>{{ merchant.name }}</h1>
-    <app-merchant-status [status]="merchant.status" />
+  <div class="page-top on-field">
+    <ng-container [ngTemplateOutlet]="back" />
+    <div class="title">
+      <app-avatar-generic [name]="merchant.name" />
+      <h1>{{ merchant.name }}</h1>
+      <app-merchant-status [status]="merchant.status" />
+    </div>
+    @if (tabs().length > 1) {
+      <app-tabs-generic
+        label="Partes de la tienda"
+        [tabs]="tabs()"
+        [selected]="selected()"
+        (selectedChange)="choose($event)"
+      />
+    }
   </div>
   @if (merchant.status === 'pending') {
     <app-notice-generic>
@@ -43,14 +57,6 @@
     >
   }
 
-  @if (tabs().length > 1) {
-    <app-tabs-generic
-      label="Partes de la tienda"
-      [tabs]="tabs()"
-      [selected]="selected()"
-      (selectedChange)="choose($event)"
-    />
-  }
   @switch (selected()) {
     @case ('sales') {
       <app-merchant-sales [merchantId]="merchant.id" />
@@ -68,7 +74,10 @@
     }
   }
 } @else if (merchants.hasValue()) {
-  <h1>No encontramos esa tienda</h1>
+  <div class="page-top on-field">
+    <ng-container [ngTemplateOutlet]="back" />
+    <h1>No encontramos esa tienda</h1>
+  </div>
   <p>Puede que sea de otra cuenta.</p>
 } @else {
   <app-state-generic loading="Cargando tu tienda…" />

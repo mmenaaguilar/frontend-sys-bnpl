@@ -1,12 +1,12 @@
 @if (invitation.error(); as error) {
-  <h1>No puedes usar esta invitación</h1>
+  <h1 class="page-top on-field">No puedes usar esta invitación</h1>
   <app-notice-generic type="danger" role="alert">{{ errorMessage(error) }}</app-notice-generic>
   <p>
     Entraste como {{ session.account()?.email }}. Si te invitaron con otro correo, sal y vuelve a
     abrir el enlace.
   </p>
 } @else if (invitation.value(); as data) {
-  <h1>Te invitaron a manejar {{ data.merchantName }}</h1>
+  <h1 class="page-top on-field">Te invitaron a manejar {{ data.merchantName }}</h1>
   <p>
     Verás sus ventas y avisos, y podrás cambiar su nombre y sus direcciones. No podrás comprar en
     esa tienda con esta cuenta.

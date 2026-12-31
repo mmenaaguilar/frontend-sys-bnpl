@@ -31,8 +31,8 @@ button:focus-visible {
 }
 
 [aria-pressed='true'] {
-  color: var(--ink);
-  background: color-mix(in srgb, var(--ink) 10%, transparent);
+  color: var(--on-selected);
+  background: var(--selected);
 }
 
 span {

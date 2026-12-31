@@ -1,6 +1,8 @@
 @if (data(); as page) {
-  <h1>{{ title() }}</h1>
-  <p class="lead">{{ page.credit.description }}, de {{ page.credit.merchantName }}</p>
+  <div class="page-top on-field">
+    <h1>{{ title() }}</h1>
+    <p class="lead">{{ page.credit.description }}, de {{ page.credit.merchantName }}</p>
+  </div>
 
   @if (isConfirming()) {
     <app-notice-generic role="status">

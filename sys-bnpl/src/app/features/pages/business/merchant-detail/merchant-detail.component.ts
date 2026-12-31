@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, inject, input, linkedSignal, resource } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import type { Merchant } from '@core/models/merchant.model';
@@ -23,6 +24,7 @@ import { MerchantTeamComponent } from './merchant-team/merchant-team.component';
     MerchantSettingsComponent,
     MerchantStatusComponent,
     MerchantTeamComponent,
+    NgTemplateOutlet,
     NoticeGenericComponent,
     RouterLink,
     StateGenericComponent,

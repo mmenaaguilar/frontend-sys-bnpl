@@ -14,8 +14,6 @@ ul {
 }
 
 li {
-  --avatar-color: var(--ink);
-  --avatar-background: color-mix(in srgb, var(--ink) 9%, transparent);
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;

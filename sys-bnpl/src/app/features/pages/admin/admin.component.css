@@ -61,8 +61,6 @@ ul {
 li {
   --avatar-size: 2.75rem;
   --avatar-radius: 12px;
-  --avatar-color: var(--ink);
-  --avatar-background: color-mix(in srgb, var(--ink) 9%, transparent);
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) 11rem 8.5rem;
   align-items: center;

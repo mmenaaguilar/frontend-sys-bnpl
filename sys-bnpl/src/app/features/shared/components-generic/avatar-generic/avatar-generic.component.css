@@ -8,6 +8,6 @@
   font-size: calc(var(--avatar-size, 2.25rem) * 0.45);
   font-weight: 700;
   line-height: 1;
-  color: var(--avatar-color, var(--on-action));
-  background: var(--avatar-background, var(--action));
+  color: var(--on-selected);
+  background: var(--selected);
 }

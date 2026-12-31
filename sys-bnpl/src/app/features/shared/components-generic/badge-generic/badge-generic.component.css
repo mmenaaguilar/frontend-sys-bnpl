@@ -9,7 +9,7 @@
   font-size: 0.875rem;
   font-weight: 600;
   color: var(--ink);
-  background: color-mix(in srgb, var(--tone) 14%, transparent);
+  background: color-mix(in srgb, var(--tone) 14%, var(--badge-base, transparent));
 }
 
 :host::before {

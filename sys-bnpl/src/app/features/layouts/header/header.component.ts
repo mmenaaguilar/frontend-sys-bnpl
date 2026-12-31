@@ -21,7 +21,7 @@ import { ThemeToggleComponent } from '../theme-toggle/theme-toggle.component';
   ],
   templateUrl: './header.component.html',
   styleUrl: './header.component.css',
-  host: { '[class.on-field]': 'world()' },
+  host: { class: 'on-field' },
 })
 export class HeaderComponent {
   protected readonly session = inject(SessionService);
