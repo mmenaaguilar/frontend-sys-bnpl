@@ -2,6 +2,7 @@
   <fieldset>
     <legend>¿Con qué quieres pagar?</legend>
     @for (method of methods(); track method) {
+      @let data = dataOf(method);
       <label>
         <input
           type="radio"
@@ -10,9 +11,10 @@
           [checked]="method === selected()"
           (change)="selected.set(method)"
         />
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="data.logo" /></svg>
         <span>
-          <strong>{{ labelOf(method).name }}</strong>
-          <small>{{ labelOf(method).detail }}</small>
+          <strong>{{ data.name }}</strong>
+          <small>{{ data.detail }}</small>
         </span>
       </label>
     }

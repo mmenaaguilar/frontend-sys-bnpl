@@ -1,5 +1,5 @@
 import { Component, input, model } from '@angular/core';
-import { PAYMENT_METHODS } from './payment-method-picker.variable';
+import { CARD_LOGO, type PaymentMethod, PAYMENT_METHODS } from './payment-method-picker.variable';
 
 /** Elige con qué pagar. Con un solo medio no hay nada que elegir. */
 @Component({
@@ -11,7 +11,7 @@ export class PaymentMethodPickerComponent {
   readonly methods = input.required<readonly string[]>();
   readonly selected = model.required<string>();
 
-  protected labelOf(method: string) {
-    return PAYMENT_METHODS[method] ?? { name: method, detail: '' };
+  protected dataOf(method: string): PaymentMethod {
+    return PAYMENT_METHODS[method] ?? { name: method, detail: '', logo: CARD_LOGO };
   }
 }

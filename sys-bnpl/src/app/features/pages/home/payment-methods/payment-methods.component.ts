@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { PAYMENT_METHODS } from '../home.variable';
+import { PAYMENT_METHODS } from '@shared/components-bnpl/payment-method-picker/payment-method-picker.variable';
 
 /** Medios con los que paga el cliente. */
 @Component({
@@ -8,5 +8,8 @@ import { PAYMENT_METHODS } from '../home.variable';
   styleUrl: './payment-methods.component.css',
 })
 export class PaymentMethodsComponent {
-  protected readonly methods = PAYMENT_METHODS;
+  /** Los medios reales, sin la pasarela de pruebas. */
+  protected readonly methods = ['mercado-pago', 'stripe', 'paypal'].map(
+    (id) => PAYMENT_METHODS[id],
+  );
 }

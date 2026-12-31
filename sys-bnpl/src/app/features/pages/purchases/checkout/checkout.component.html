@@ -68,7 +68,9 @@
               <dd>{{ page.order.amount | money }}</dd>
             </div>
           </dl>
-          <a [href]="page.order.returnUrl">Cancelar y volver a {{ page.order.merchantName }}</a>
+          <a class="button secondary" [href]="page.order.returnUrl"
+            ><span>Cancelar y volver a {{ page.order.merchantName }}</span></a
+          >
         </aside>
       </div>
     }

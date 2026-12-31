@@ -8,6 +8,7 @@ describe('PaymentMethodPickerComponent', () => {
   it('deja elegir entre varios medios, aunque uno sea nuevo', async () => {
     const page = await open(['paypal', 'otro']);
     expect(page.text()).toContain('Se cobra en dólares');
+    expect(page.element.querySelectorAll('label path[d]')).toHaveLength(2);
     await page.click('otro');
 
     expect(page.element.querySelectorAll<HTMLInputElement>('input')[1].checked).toBe(true);
