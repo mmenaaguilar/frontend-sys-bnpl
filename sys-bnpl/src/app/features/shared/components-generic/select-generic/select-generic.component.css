@@ -1,0 +1,87 @@
+app-select-generic {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+app-select-generic label {
+  font-weight: 600;
+}
+
+app-select-generic .ng-select {
+  flex: 0 1 16rem;
+  width: 16rem;
+  min-width: 0;
+}
+
+app-select-generic .ng-select-container {
+  align-items: center;
+  min-height: 2.75rem;
+  border: 1px solid var(--ink-soft);
+  border-radius: 10px;
+  color: var(--ink);
+  background: var(--surface);
+}
+
+app-select-generic .ng-select-focused > .ng-select-container {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+app-select-generic .ng-value-container {
+  align-items: center;
+  padding-left: 0.75rem;
+}
+
+app-select-generic .ng-select .ng-input {
+  inset: 0 2rem 0 0;
+  display: flex;
+  padding-left: 0.75rem;
+}
+
+app-select-generic .ng-input > input {
+  font: inherit;
+  color: inherit;
+}
+
+app-select-generic .ng-input > input:focus-visible {
+  outline: none;
+}
+
+app-select-generic .ng-select .ng-arrow-wrapper {
+  width: 2rem;
+}
+
+app-select-generic .ng-select .ng-arrow-wrapper .ng-arrow {
+  display: block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border: solid currentcolor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-25%) rotate(45deg);
+}
+
+.ng-dropdown-panel {
+  margin-block: 0.375rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: 0 0.75rem 2rem var(--glow);
+}
+
+.ng-dropdown-panel .ng-option {
+  padding: 0.625rem 0.75rem;
+  color: var(--ink);
+}
+
+.ng-dropdown-panel .ng-option-marked {
+  background: var(--background);
+}
+
+.ng-dropdown-panel .ng-option-selected {
+  font-weight: 600;
+  color: var(--on-selected);
+  background: var(--selected);
+}

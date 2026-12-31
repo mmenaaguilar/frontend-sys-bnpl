@@ -1,77 +1,65 @@
-<div class="head">
-  <h2>Últimos pedidos</h2>
-  <div class="filter">
-    <label for="day">Día</label>
-    <input #date id="day" type="date" [value]="day()" (change)="choose({ day: date.value })" />
-    @if (day()) {
-      <button class="button secondary" type="button" (click)="choose({ day: '' })">
-        Ver todos
+@let page = shown();
+<app-table-generic
+  title="Últimos pedidos"
+  items="pedidos"
+  [columns]="columns()"
+  [rows]="page?.orders"
+  [empty]="empty()"
+  [isLoading]="found.isLoading()"
+  [error]="found.error()"
+  [page]="page?.page ?? 1"
+  [size]="page?.size ?? size()"
+  [total]="page?.total ?? 0"
+  (pageChange)="choose({ page: $event })"
+  (sizeChange)="choose({ size: $event })"
+  (refresh)="refresh()"
+>
+  <app-select-generic
+    selectId="day"
+    label="Día"
+    [options]="days()"
+    [value]="day()"
+    (valueChange)="choose({ day: $event })"
+  />
+  <ng-template appTableCell="order" [appTableCellOf]="orders()" let-order>
+    <strong>{{ order.description }}</strong>
+    <span class="detail">{{ order.merchantOrderId }}</span>
+  </ng-template>
+  <ng-template appTableCell="date" [appTableCellOf]="orders()" let-order>
+    {{ order.createdAt | peruDate }}
+  </ng-template>
+  <ng-template appTableCell="amount" [appTableCellOf]="orders()" let-order>
+    {{ order.amount | money }}
+  </ng-template>
+  <ng-template appTableCell="commission" [appTableCellOf]="orders()" let-order>
+    {{ order.commission | money }}
+  </ng-template>
+  <ng-template appTableCell="net" [appTableCellOf]="orders()" let-order>
+    <strong>{{ order.net | money }}</strong>
+  </ng-template>
+  <ng-template appTableCell="status" [appTableCellOf]="orders()" let-order>
+    <app-badge-generic [tone]="orderStatus[order.status].tone">{{
+      orderStatus[order.status].label
+    }}</app-badge-generic>
+    @if (order.notice; as sent) {
+      <span class="detail" [class.late]="sent.status === 'failed'">
+        {{ noticeLabels[sent.status] }}
+        @if (sent.failures > 0 && sent.status !== 'delivered') {
+          Intentos fallidos: {{ sent.failures }}.
+        }
+      </span>
+    }
+  </ng-template>
+  <ng-template appTableCell="actions" [appTableCellOf]="orders()" let-order>
+    @if (canResend(order)) {
+      <button
+        class="button secondary"
+        type="button"
+        [disabled]="isSending()"
+        (click)="resend(order.notice!.id)"
+      >
+        Reenviar aviso
       </button>
     }
-  </div>
-</div>
-@if (found.error()) {
-  <app-state-generic
-    [error]="found.error()"
-    loading="Cargando tus pedidos…"
-    (retry)="found.reload()"
-  />
-} @else if (shown(); as page) {
-  <ul [attr.aria-busy]="found.isLoading()">
-    @for (order of page.orders; track order.id) {
-      <li>
-        <div class="order">
-          <strong>{{ order.description }}</strong>
-          <span>Pedido {{ order.merchantOrderId }}, {{ order.createdAt | peruDate }}</span>
-        </div>
-        <div class="money">
-          <strong>{{ order.net | money }}</strong>
-          <span>
-            {{ order.amount | money }}, menos {{ order.commission | money }} de comisión
-          </span>
-        </div>
-        <div class="progress">
-          <app-badge-generic [tone]="orderStatus[order.status].tone">{{
-            orderStatus[order.status].label
-          }}</app-badge-generic>
-          @if (order.notice; as sent) {
-            <span [class.late]="sent.status === 'failed'">
-              {{ noticeLabels[sent.status] }}
-              @if (sent.failures > 0 && sent.status !== 'delivered') {
-                Intentos fallidos: {{ sent.failures }}.
-              }
-            </span>
-            @if (sent.status !== 'delivered') {
-              <button
-                class="button secondary"
-                type="button"
-                [disabled]="isSending()"
-                (click)="resend(sent.id)"
-              >
-                Reenviar aviso
-              </button>
-            }
-          }
-        </div>
-      </li>
-    } @empty {
-      <li>
-        {{
-          day()
-            ? 'No hay pedidos de ese día.'
-            : 'Aún no hay pedidos. Aparecerán aquí cuando un cliente elija sys-bnpl en tu tienda.'
-        }}
-      </li>
-    }
-  </ul>
-  <app-pagination-generic
-    items="pedidos"
-    [page]="page.page"
-    [size]="page.size"
-    [total]="page.total"
-    (pageChange)="choose({ page: $event })"
-    (sizeChange)="choose({ size: $event })"
-  />
-} @else {
-  <app-state-generic loading="Cargando tus pedidos…" />
-}
+  </ng-template>
+</app-table-generic>

@@ -1,8 +1,10 @@
 import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import type { MerchantOrder, OrderSearch } from '@core/models/merchant.model';
+import { daysBefore, peruDay } from '@core/utils/peru-day';
 import { type Api, pen, render } from '../../../../../testing.spec-helper';
 import { MerchantOrdersComponent } from './merchant-orders.component';
+import { columnsFor, dayOptions } from './merchant-orders.variable';
 
 const sold: MerchantOrder = {
   id: 'order-1',
@@ -17,19 +19,33 @@ const sold: MerchantOrder = {
 };
 
 describe('MerchantOrdersComponent', () => {
+  const today = peruDay(new Date());
   const open = async (api: Partial<Api> = {}) => {
     const getMerchantOrders = vi.fn(async (_id: string, { page, size, day }: OrderSearch) => ({
-      orders: day || page > 2 ? [] : [{ ...sold, description: `Página ${page} de ${size}` }],
-      total: day ? 0 : 9,
+      orders:
+        (day && day !== today) || page > 2
+          ? []
+          : [{ ...sold, description: `Página ${page} de ${size}` }],
+      total: day && day !== today ? 0 : 9,
     }));
     const page = await render(
       MerchantOrdersComponent,
       { merchantId: 'store-1' },
       { getMerchantOrders, ...api },
     );
-    await vi.waitFor(() => expect(page.element.querySelector('ul, .message')).not.toBeNull());
+    await vi.waitFor(() => expect(page.element.querySelector('table')).not.toBeNull());
     return { ...page, getMerchantOrders, url: () => TestBed.inject(Router).url };
   };
+
+  it('empieza con los pedidos de hoy', async () => {
+    const page = await open();
+    expect(page.getMerchantOrders).toHaveBeenCalledWith('store-1', {
+      page: 1,
+      size: 5,
+      day: today,
+    });
+    expect(page.element.querySelector('.ng-value')?.textContent).toContain('Hoy');
+  });
 
   it('cambia de página y la recuerda en la dirección', async () => {
     const page = await open();
@@ -37,23 +53,54 @@ describe('MerchantOrdersComponent', () => {
     await page.click('Página siguiente');
 
     await vi.waitFor(() => expect(page.text()).toContain('Mostrando 6 al 9 de 9 pedidos'));
-    expect(page.getMerchantOrders).toHaveBeenLastCalledWith('store-1', { page: 2, size: 5 });
+    expect(page.getMerchantOrders).toHaveBeenLastCalledWith('store-1', {
+      page: 2,
+      size: 5,
+      day: today,
+    });
     expect(page.url()).toBe('/?page=2');
   });
 
-  it('filtra por día desde la primera página y permite quitar el filtro', async () => {
+  it('al elegir otro día vuelve a la primera página, y puede mostrar todos', async () => {
     const page = await open();
     await page.click('Página siguiente');
     await vi.waitFor(() => expect(page.url()).toBe('/?page=2'));
-    const day = page.element.querySelector<HTMLInputElement>('#day');
-    if (day) day.value = '2026-12-30';
-    day?.dispatchEvent(new Event('change'));
+    await page.choose('Ayer');
 
     await vi.waitFor(() => expect(page.text()).toContain('No hay pedidos de ese día.'));
-    expect(page.url()).toBe('/?day=2026-12-30');
-    await page.click('Ver todos');
+    expect(page.url()).toBe(`/?day=${daysBefore(today, 1)}`);
+    await page.choose('Todos los días');
     await vi.waitFor(() => expect(page.text()).toContain('Mostrando 1 al 5 de 9 pedidos'));
-    expect(page.url()).toBe('/');
+    expect(page.getMerchantOrders).toHaveBeenLastCalledWith('store-1', { page: 1, size: 5 });
+    await page.choose('Hoy');
+    await vi.waitFor(() => expect(page.url()).toBe('/'));
+  });
+
+  it('actualiza la lista y avisa para actualizar los totales', async () => {
+    const page = await open();
+    const refreshed = vi.fn();
+    page.component.refreshed.subscribe(refreshed);
+    await page.click('Actualizar pedidos');
+
+    await vi.waitFor(() => expect(page.getMerchantOrders).toHaveBeenCalledTimes(2));
+    expect(refreshed).toHaveBeenCalledOnce();
+  });
+
+  it('ofrece los últimos días y también uno más antiguo si se eligió', () => {
+    const options = dayOptions('2026-12-30', '2025-01-05');
+    expect(options.slice(0, 4).map(({ label }) => label)).toEqual([
+      'Todos los días',
+      'Hoy, 30 de diciembre',
+      'Ayer, 29 de diciembre',
+      'lunes, 28 de diciembre',
+    ]);
+    expect(options.at(-1)).toEqual({ value: '2025-01-05', label: '5 de enero de 2025' });
+  });
+
+  it('solo pone la columna de acciones si hace falta', () => {
+    const titles = (order: MerchantOrder) => columnsFor([order]).map(({ title }) => title);
+    expect(titles(sold)).toContain('Acciones');
+    expect(titles({ ...sold, notice: undefined })).not.toContain('Acciones');
   });
 
   it('si la página ya no existe, muestra la última', async () => {

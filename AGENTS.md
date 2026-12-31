@@ -13,7 +13,7 @@ El plan está en `../plan.md`, sección 10. El backend está en `../backend-sys-
 - `sys-bnpl/src/app/features/account`: entrar y cuenta propia.
 - `sys-bnpl/src/app/features/layouts`: marco, cabecera y pie.
 - `sys-bnpl/src/app/features/pages`: las demás pantallas, por área: `purchases`, `business` y `admin`, más las sueltas. Cada área con varias pantallas tiene sus rutas.
-- `sys-bnpl/src/app/features/shared/components-generic`: piezas sin tema, que no conocen compras ni tiendas: aviso, mensaje flotante, carga o error, confirmación, modal, formulario, campo, menú, pestañas, paginador, etiqueta de estado e inicial de un nombre.
+- `sys-bnpl/src/app/features/shared/components-generic`: piezas sin tema, que no conocen compras ni tiendas: aviso, mensaje flotante, carga o error, confirmación, modal, formulario, campo, menú, pestañas, tabla, paginador, lista para elegir, etiqueta de estado e inicial de un nombre.
 - `sys-bnpl/src/app/features/shared/directives`: comportamientos reutilizables, como `appReveal`, que muestra algo al entrar en pantalla.
 - Colores: solo variables de `sys-bnpl/src/styles.css`, con su valor para el modo noche y el modo luz.
 - `sys-bnpl/src/app/features/shared/components-bnpl`: piezas del negocio que usan varias pantallas.
@@ -41,7 +41,7 @@ El plan está en `../plan.md`, sección 10. El backend está en `../backend-sys-
 - Ninguna clave secreta va en el front: todo lo que hay en `sys-bnpl/src` llega al navegador.
 - Solo se redirige a direcciones que devuelve el backend.
 - Sin comentarios de desarrollador. Solo se permite documentación `/** */` breve. `test/repository.test.mjs` lo comprueba.
-- Componentes independientes con `signal`. Sin librerías de diseño.
+- Componentes independientes con `signal`. Sin librerías de diseño, salvo `ng-select`, que solo se usa dentro de `app-select-generic`.
 - Accesible: teclado, foco visible, etiquetas y contraste suficiente. Desde 360 px de ancho.
 
 ## Dependencias

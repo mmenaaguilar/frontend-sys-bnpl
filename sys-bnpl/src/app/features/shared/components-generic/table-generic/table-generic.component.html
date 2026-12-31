@@ -1,0 +1,62 @@
+<div class="head">
+  <h2>{{ title() }}</h2>
+  <div class="tools">
+    <ng-content />
+    <button class="refresh" type="button" [disabled]="isLoading()" (click)="refresh.emit()">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6" />
+      </svg>
+      <span class="visually-hidden">Actualizar {{ items() }}</span>
+    </button>
+  </div>
+</div>
+@if (error()) {
+  <app-state-generic
+    [error]="error()"
+    [loading]="'Cargando ' + items() + '…'"
+    (retry)="refresh.emit()"
+  />
+} @else if (rows(); as list) {
+  @if (list.length) {
+    <table role="table" [attr.aria-label]="title()" [attr.aria-busy]="isLoading()">
+      <thead role="rowgroup">
+        <tr role="row">
+          @for (column of columns(); track column.id) {
+            <th role="columnheader" scope="col" [class.end]="column.align === 'end'">
+              {{ column.title }}
+            </th>
+          }
+        </tr>
+      </thead>
+      <tbody role="rowgroup">
+        @for (row of list; track row.id) {
+          <tr role="row">
+            @for (column of columns(); track column.id) {
+              <td role="cell" [class.end]="column.align === 'end'">
+                <span class="name" aria-hidden="true">{{ column.title }}</span>
+                <div class="value">
+                  <ng-container
+                    [ngTemplateOutlet]="templates().get(column.id) ?? null"
+                    [ngTemplateOutletContext]="{ $implicit: row }"
+                  />
+                </div>
+              </td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  } @else {
+    <p class="empty" role="status" [attr.aria-busy]="isLoading()">{{ empty() }}</p>
+  }
+  <app-pagination-generic
+    [items]="items()"
+    [page]="page()"
+    [size]="size()"
+    [total]="total()"
+    (pageChange)="pageChange.emit($event)"
+    (sizeChange)="sizeChange.emit($event)"
+  />
+} @else {
+  <app-state-generic [loading]="'Cargando ' + items() + '…'" />
+}

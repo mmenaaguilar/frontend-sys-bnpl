@@ -21,7 +21,7 @@
     </dl>
   </section>
 
-  <app-merchant-orders class="card" [merchantId]="merchantId()" />
+  <app-merchant-orders class="card" [merchantId]="merchantId()" (refreshed)="activity.reload()" />
 } @else {
   <app-state-generic
     [error]="activity.error()"

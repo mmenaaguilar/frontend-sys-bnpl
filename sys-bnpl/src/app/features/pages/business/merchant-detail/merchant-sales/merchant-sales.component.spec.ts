@@ -17,6 +17,6 @@ describe('MerchantSalesComponent', () => {
 
     await vi.waitFor(() => expect(text()).toMatch(/Recibiste ?S\/ 276\.00/));
     expect(text()).toContain('(8 %)');
-    await vi.waitFor(() => expect(text()).toContain('Aún no hay pedidos.'));
+    await vi.waitFor(() => expect(text()).toContain('Hoy todavía no hay pedidos.'));
   });
 });

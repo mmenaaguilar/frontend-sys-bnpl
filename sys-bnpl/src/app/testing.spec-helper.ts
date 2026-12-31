@@ -182,5 +182,18 @@ export async function render<T>(
       target.click();
       await fixture.whenStable();
     },
+    /** Elige una opción de `app-select-generic`. */
+    choose: async (label: string) => {
+      element
+        .querySelector('.ng-select-container')
+        ?.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
+      await fixture.whenStable();
+      const option = [...document.querySelectorAll<HTMLElement>('.ng-option')].find((item) =>
+        item.textContent?.includes(label),
+      );
+      if (!option) throw new Error(`No existe la opción «${label}».`);
+      option.click();
+      await fixture.whenStable();
+    },
   };
 }
