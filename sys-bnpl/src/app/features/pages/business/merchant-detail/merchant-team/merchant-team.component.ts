@@ -4,7 +4,6 @@ import { BusinessService } from '@core/services/business.service';
 import { MessagesService } from '@core/services/messages.service';
 import { errorMessage } from '@core/utils/api-error';
 import { AvatarGenericComponent } from '@shared/components-generic/avatar-generic/avatar-generic.component';
-import { BadgeGenericComponent } from '@shared/components-generic/badge-generic/badge-generic.component';
 import { StateGenericComponent } from '@shared/components-generic/state-generic/state-generic.component';
 import { InviteModalComponent } from './invite-modal/invite-modal.component';
 import { MerchantTeamService } from './merchant-team.service';
@@ -12,13 +11,7 @@ import { MerchantTeamService } from './merchant-team.service';
 /** Personas que ayudan al dueño a manejar la tienda. */
 @Component({
   selector: 'app-merchant-team',
-  imports: [
-    AvatarGenericComponent,
-    BadgeGenericComponent,
-    InviteModalComponent,
-    PeruDatePipe,
-    StateGenericComponent,
-  ],
+  imports: [AvatarGenericComponent, InviteModalComponent, PeruDatePipe, StateGenericComponent],
   templateUrl: './merchant-team.component.html',
   styleUrl: './merchant-team.component.css',
 })
@@ -69,7 +62,7 @@ export class MerchantTeamComponent {
       await navigator.clipboard.writeText(link);
       this.messages.success('Enlace copiado.');
     } catch {
-      this.messages.error(`No pudimos copiarlo. Este es el enlace: ${link}`);
+      this.messages.error('No pudimos copiarlo. Selecciona el enlace y cópialo tú.');
     }
   }
 

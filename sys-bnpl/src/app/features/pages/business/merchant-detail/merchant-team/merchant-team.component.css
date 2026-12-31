@@ -32,15 +32,12 @@ li {
   color: var(--ink-soft);
 }
 
-.page-head svg {
+svg {
   fill: none;
   stroke: currentcolor;
   stroke-linecap: round;
+  stroke-linejoin: round;
   stroke-width: 2.25;
-}
-
-.page-head .button {
-  gap: 0.5rem;
 }
 
 .empty {
@@ -48,11 +45,27 @@ li {
   border-top: 1px solid var(--line);
 }
 
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+.link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-column: 2 / -1;
   gap: 0.5rem;
+}
+
+.link label {
+  grid-column: 1 / -1;
+  font-weight: 600;
+}
+
+input {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font: inherit;
+  color: var(--ink-soft);
+  background: var(--background);
 }
 
 p {
@@ -60,14 +73,18 @@ p {
 }
 
 .button {
+  gap: 0.5rem;
   min-height: 2.75rem;
   padding-inline: 1rem;
 }
 
 @media (max-width: 36rem) {
-  li > .button,
-  .actions {
+  li > .button {
     grid-column: 2 / -1;
     justify-self: start;
+  }
+
+  .link {
+    grid-column: 1 / -1;
   }
 }

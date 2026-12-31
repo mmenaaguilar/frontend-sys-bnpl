@@ -23,19 +23,19 @@ describe('MerchantTeamComponent', () => {
       },
     );
 
-  it('copia el enlace de una invitación, y si no puede lo muestra', async () => {
+  it('muestra y copia el enlace de cada invitación', async () => {
+    const page = await open();
+
+    await vi.waitFor(() => expect(page.text()).toContain('ana@example.com'));
+    const link = page.element.querySelector<HTMLInputElement>('input[readonly]');
+    expect(link?.value).toBe(`${location.origin}/invitations/i-1`);
+
     const writeText = vi.fn(async () => undefined);
     vi.stubGlobal('navigator', { clipboard: { writeText } });
-    const link = `${location.origin}/invitations/i-1`;
-    const page = await open();
-    await vi.waitFor(() => page.click('Copiar enlace para ana@example.com'));
-    expect(writeText).toHaveBeenCalledWith(link);
-    await vi.waitFor(() => expect(page.text()).toContain('Enlace copiado.'));
-
-    writeText.mockRejectedValueOnce(new Error('sin permiso'));
-    await page.click('Copiar enlace');
-    await vi.waitFor(() => expect(page.text()).toContain(link));
+    await page.click('Copiar enlace para ana@example.com');
     vi.unstubAllGlobals();
+    expect(writeText).toHaveBeenCalledWith(link?.value);
+    expect(page.text()).toContain('Enlace copiado.');
   });
 
   it('agrega a alguien desde un modal y muestra su enlace', async () => {
@@ -54,7 +54,7 @@ describe('MerchantTeamComponent', () => {
     email.dispatchEvent(new Event('input'));
     await page.click('Crear invitación');
 
-    await vi.waitFor(() => expect(page.text()).toContain('Copiar enlace para nora@example.com'));
+    await vi.waitFor(() => expect(page.text()).toContain('Enlace para nora@example.com'));
     expect(page.element.querySelector('dialog')).toBeNull();
   });
 
