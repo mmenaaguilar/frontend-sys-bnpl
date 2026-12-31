@@ -58,6 +58,15 @@ describe('MerchantTeamComponent', () => {
     expect(page.element.querySelector('dialog')).toBeNull();
   });
 
+  it('cancela una invitación', async () => {
+    const cancelInvitation = vi.fn(async () => undefined);
+    const page = await open({ cancelInvitation });
+    await vi.waitFor(() => page.click('Cancelar invitación de ana@example.com'));
+
+    expect(cancelInvitation).toHaveBeenCalledWith('store-1', 'i-1');
+    await vi.waitFor(() => expect(page.text()).toContain('Invitación cancelada.'));
+  });
+
   it('al quitar a alguien recomienda cambiar las claves', async () => {
     const removeCollaborator = vi.fn(async () => undefined);
     const page = await open({ removeCollaborator });
