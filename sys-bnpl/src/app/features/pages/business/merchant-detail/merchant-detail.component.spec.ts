@@ -35,7 +35,7 @@ describe('MerchantDetailComponent', () => {
     expect(tabs(page)).toEqual(['Ventas', 'Integración', 'Equipo', 'Ajustes']);
 
     await page.click('Equipo');
-    await vi.waitFor(() => expect(page.text()).toContain('Crear invitación'));
+    await vi.waitFor(() => expect(page.text()).toContain('Agregar colaborador'));
     expect(page.text()).not.toContain('Últimos pedidos');
     await vi.waitFor(() => expect(TestBed.inject(Router).url).toBe('/?tab=team'));
   });

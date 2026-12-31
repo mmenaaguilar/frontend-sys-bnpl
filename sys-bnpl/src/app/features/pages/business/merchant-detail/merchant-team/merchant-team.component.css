@@ -32,6 +32,22 @@ li {
   color: var(--ink-soft);
 }
 
+.page-head svg {
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-width: 2.25;
+}
+
+.page-head .button {
+  gap: 0.5rem;
+}
+
+.empty {
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
 .link {
   display: grid;
   grid-column: 2 / -1;

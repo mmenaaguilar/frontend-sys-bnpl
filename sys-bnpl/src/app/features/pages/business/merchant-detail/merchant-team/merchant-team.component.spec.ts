@@ -1,3 +1,4 @@
+import type { Team } from '@core/models/merchant.model';
 import { type Api, render } from '../../../../../testing.spec-helper';
 import { MerchantTeamComponent } from './merchant-team.component';
 
@@ -30,16 +31,24 @@ describe('MerchantTeamComponent', () => {
     expect(link?.value).toBe(`${location.origin}/invitations/i-1`);
   });
 
-  it('invita por correo', async () => {
-    const invite = vi.fn(async () => undefined);
-    const page = await open({ invite });
-    await vi.waitFor(() => expect(page.text()).toContain('Crear invitación'));
+  it('agrega a alguien desde un modal y muestra su enlace', async () => {
+    let invitations: Team['invitations'] = [];
+    const page = await open({
+      getTeam: async () => ({ collaborators: [], invitations }),
+      invite: async (_id, email) => {
+        invitations = [{ id: 'i-2', email, expiresAt: '2026-01-17T12:00:00Z' }];
+      },
+    });
+    await vi.waitFor(() => expect(page.text()).toContain('Aún no hay colaboradores.'));
+    await page.click('Agregar');
     const email = page.element.querySelector<HTMLInputElement>('#collaborator');
-    if (email) email.value = 'nora@example.com';
+    if (!email) throw new Error('No existe el campo del correo.');
+    email.value = 'nora@example.com';
+    email.dispatchEvent(new Event('input'));
     await page.click('Crear invitación');
 
-    expect(invite).toHaveBeenCalledWith('store-1', 'nora@example.com');
-    await vi.waitFor(() => expect(page.text()).toContain('Copia el enlace'));
+    await vi.waitFor(() => expect(page.text()).toContain('Enlace para nora@example.com'));
+    expect(page.element.querySelector('dialog')).toBeNull();
   });
 
   it('al quitar a alguien recomienda cambiar las claves', async () => {

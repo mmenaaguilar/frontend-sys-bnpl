@@ -1,0 +1,24 @@
+<app-modal-generic
+  title="Agregar colaborador"
+  accept="Crear invitación"
+  cancel="Cancelar"
+  [form]="formId"
+  [isSending]="isSending()"
+  [isClosable]="!isSending()"
+  (cancelled)="closed.emit()"
+  (dismissed)="closed.emit()"
+>
+  <form [id]="formId" [formGroup]="form" (ngSubmit)="invite()">
+    <app-input-generic
+      inputId="collaborator"
+      label="Correo de la persona"
+      type="email"
+      autocomplete="off"
+      help="Te daremos un enlace para enviárselo."
+      error="Escribe un correo válido."
+      [maxlength]="254"
+      [control]="form.controls.email"
+    />
+  </form>
+  <app-message-generic [message]="messages.message()" (closed)="messages.clear()" />
+</app-modal-generic>

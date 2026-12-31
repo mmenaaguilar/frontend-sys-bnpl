@@ -1,10 +1,22 @@
-<h2>Colaboradores</h2>
+<div class="page-head">
+  <h2>Colaboradores</h2>
+  @if (team.hasValue()) {
+    <button class="button" type="button" (click)="openInvite()">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+        <path d="M12 5v14M5 12h14" /></svg
+      >Agregar&ngsp;<span class="visually-hidden">colaborador</span>
+    </button>
+  }
+</div>
 <p>
   Ven ventas y avisos, y cambian el nombre y las direcciones. No pueden cambiar las claves ni los
   datos de la empresa, invitar a otros ni desvincular la tienda.
 </p>
 @if (team.hasValue()) {
   @let data = team.value();
+  @if (!data.collaborators.length && !data.invitations.length) {
+    <p class="empty">Aún no hay colaboradores.</p>
+  }
   <ul>
     @for (person of data.collaborators; track person.accountId) {
       <li>
@@ -54,17 +66,17 @@
       </li>
     }
   </ul>
-  <app-form-generic
-    #form
-    [fields]="invitationFields"
-    action="Crear invitación"
-    [isSending]="isSending()"
-    (send)="invite($event['collaborator'], form)"
-  />
 } @else {
   <app-state-generic
     [error]="team.error()"
     loading="Cargando colaboradores…"
     (retry)="team.reload()"
+  />
+}
+@if (isInviting()) {
+  <app-invite-modal
+    [merchantId]="merchantId()"
+    (invited)="showInvitation()"
+    (closed)="isInviting.set(false)"
   />
 }

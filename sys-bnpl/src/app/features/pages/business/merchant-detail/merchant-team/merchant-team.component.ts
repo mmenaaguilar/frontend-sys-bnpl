@@ -4,15 +4,14 @@ import { BusinessService } from '@core/services/business.service';
 import { MessagesService } from '@core/services/messages.service';
 import { errorMessage } from '@core/utils/api-error';
 import { AvatarGenericComponent } from '@shared/components-generic/avatar-generic/avatar-generic.component';
-import { FormGenericComponent } from '@shared/components-generic/form-generic/form-generic.component';
 import { StateGenericComponent } from '@shared/components-generic/state-generic/state-generic.component';
-import { INVITATION_FIELDS } from './merchant-team.form';
+import { InviteModalComponent } from './invite-modal/invite-modal.component';
 import { MerchantTeamService } from './merchant-team.service';
 
 /** Personas que ayudan al dueño a manejar la tienda. */
 @Component({
   selector: 'app-merchant-team',
-  imports: [AvatarGenericComponent, StateGenericComponent, FormGenericComponent, PeruDatePipe],
+  imports: [AvatarGenericComponent, InviteModalComponent, PeruDatePipe, StateGenericComponent],
   templateUrl: './merchant-team.component.html',
   styleUrl: './merchant-team.component.css',
 })
@@ -25,19 +24,22 @@ export class MerchantTeamComponent {
     params: () => this.merchantId(),
     loader: ({ params }) => this.service.getTeam(params),
   });
-  protected readonly invitationFields = INVITATION_FIELDS;
+  protected readonly isInviting = signal(false);
   protected readonly isSending = signal(false);
 
   protected linkTo(invitationId: string): string {
     return `${location.origin}/invitations/${invitationId}`;
   }
 
-  protected invite(email: string, form: FormGenericComponent): Promise<void> {
-    return this.send(async () => {
-      await this.service.invite(this.merchantId(), email);
-      form.clear();
-      return 'Invitación creada. Copia el enlace y envíaselo: solo sirve con su correo.';
-    });
+  protected openInvite(): void {
+    this.messages.clear();
+    this.isInviting.set(true);
+  }
+
+  /** Cierra el modal y trae la lista, donde está el enlace para copiar. */
+  protected showInvitation(): void {
+    this.isInviting.set(false);
+    this.team.reload();
   }
 
   protected cancel(invitationId: string): Promise<void> {
