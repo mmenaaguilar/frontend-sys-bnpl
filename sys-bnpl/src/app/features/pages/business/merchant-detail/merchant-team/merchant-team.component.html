@@ -40,28 +40,21 @@
         <app-avatar-generic [name]="invitation.email" />
         <div class="who">
           <strong>{{ invitation.email }}</strong>
-          <span>Aún no acepta. La invitación vence el {{ invitation.expiresAt | peruDate }}.</span>
+          <span>Invitación hasta el {{ invitation.expiresAt | peruDate }}</span>
         </div>
-        <div class="link">
-          <label [for]="invitation.id">Enlace para {{ invitation.email }}</label>
-          <input
-            #link
-            [id]="invitation.id"
-            readonly
-            [value]="linkTo(invitation.id)"
-            (focus)="link.select()"
-          />
-          <div class="actions">
-            <button class="button" type="button" (click)="copy(link.value)">Copiar enlace</button>
-            <button
-              class="button secondary"
-              type="button"
-              [disabled]="isSending()"
-              (click)="cancel(invitation.id)"
-            >
-              Cancelar invitación
-            </button>
-          </div>
+        <div class="actions">
+          <app-badge-generic tone="warning">Pendiente</app-badge-generic>
+          <button class="button secondary" type="button" (click)="copy(linkTo(invitation.id))">
+            Copiar enlace&ngsp;<span class="visually-hidden">para {{ invitation.email }}</span>
+          </button>
+          <button
+            class="button secondary"
+            type="button"
+            [disabled]="isSending()"
+            (click)="cancel(invitation.id)"
+          >
+            Cancelar&ngsp;<span class="visually-hidden">invitación de {{ invitation.email }}</span>
+          </button>
         </div>
       </li>
     }

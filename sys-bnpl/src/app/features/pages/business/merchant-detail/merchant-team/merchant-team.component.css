@@ -48,31 +48,11 @@ li {
   border-top: 1px solid var(--line);
 }
 
-.link {
-  display: grid;
-  grid-column: 2 / -1;
-  gap: 0.5rem;
-}
-
 .actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.5rem;
-}
-
-label {
-  font-weight: 600;
-}
-
-input {
-  width: 100%;
-  min-height: 3rem;
-  padding: 0.75rem 1rem;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  font: inherit;
-  color: var(--ink-soft);
-  background: var(--background);
 }
 
 p {
@@ -85,12 +65,9 @@ p {
 }
 
 @media (max-width: 36rem) {
-  li > .button {
+  li > .button,
+  .actions {
     grid-column: 2 / -1;
     justify-self: start;
-  }
-
-  .link {
-    grid-column: 1 / -1;
   }
 }
