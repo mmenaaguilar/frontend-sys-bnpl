@@ -116,6 +116,15 @@ svg {
   stroke-linejoin: round;
 }
 
+:host(.simple) {
+  justify-content: center;
+}
+
+:host(.simple) .pages {
+  flex-direction: column-reverse;
+  margin: 0;
+}
+
 .brief {
   display: none;
 }

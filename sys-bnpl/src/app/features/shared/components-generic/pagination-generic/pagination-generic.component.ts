@@ -1,4 +1,4 @@
-import { Component, computed, input, output } from '@angular/core';
+import { booleanAttribute, Component, computed, input, output } from '@angular/core';
 import { PAGE_SIZES, pagesAround } from './pagination-generic.variable';
 
 /** Pie de una lista por partes: cuántos se ven, qué parte es y sus páginas. Admite otros botones al lado del selector. */
@@ -6,6 +6,7 @@ import { PAGE_SIZES, pagesAround } from './pagination-generic.variable';
   selector: 'app-pagination-generic',
   templateUrl: './pagination-generic.component.html',
   styleUrl: './pagination-generic.component.css',
+  host: { '[class.simple]': 'isSimple()' },
 })
 export class PaginationGenericComponent {
   /** Qué se cuenta, en plural, como «pedidos». */
@@ -13,6 +14,8 @@ export class PaginationGenericComponent {
   readonly page = input.required<number>();
   readonly size = input.required<number>();
   readonly total = input.required<number>();
+  /** Solo las páginas, al centro, para una lista de tamaño fijo. */
+  readonly isSimple = input(false, { transform: booleanAttribute });
   readonly pageChange = output<number>();
   readonly sizeChange = output<number>();
   protected readonly sizes = PAGE_SIZES;

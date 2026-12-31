@@ -51,6 +51,14 @@ describe('PaginationGenericComponent', () => {
     expect(page.text()).toContain('Mostrando 0 de 0 pedidos');
   });
 
+  it('en su versión simple solo muestra las páginas', async () => {
+    const page = await open({ isSimple: true });
+    expect(page.element.querySelector('select')).toBeNull();
+
+    await page.click('Página siguiente');
+    expect(page.changed).toHaveBeenCalledExactlyOnceWith(2);
+  });
+
   it('resume las páginas lejanas', () => {
     expect(pagesAround(1, 1)).toEqual([1]);
     expect(pagesAround(1, 3)).toEqual([1, 2, 3]);

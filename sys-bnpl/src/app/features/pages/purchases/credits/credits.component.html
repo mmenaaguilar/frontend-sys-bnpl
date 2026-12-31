@@ -11,8 +11,8 @@
 }
 @if (credits.hasValue()) {
   @let list = credits.value();
-  <ul>
-    @for (credit of list; track credit.id) {
+  <ul id="purchases">
+    @for (credit of shown(); track credit.id) {
       <li class="card">
         <a [routerLink]="['/credits', credit.id]">{{ credit.description }}</a>
         <span>{{ credit.merchantName }}</span>
@@ -27,6 +27,16 @@
       <li>Aún no tienes compras. Elige sys-bnpl al pagar en una tienda afiliada.</li>
     }
   </ul>
+  @if (list.length > 0) {
+    <app-pagination-generic
+      items="compras"
+      isSimple
+      [page]="current()"
+      [size]="size"
+      [total]="list.length"
+      (pageChange)="goTo($event)"
+    />
+  }
 } @else {
   <app-state-generic
     [error]="credits.error()"

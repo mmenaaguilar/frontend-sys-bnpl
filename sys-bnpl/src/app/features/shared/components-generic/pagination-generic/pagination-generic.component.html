@@ -1,18 +1,20 @@
-<div class="tools">
-  <label>
-    Mostrar
-    <span class="size">
-      <select #choice (change)="sizeChange.emit(+choice.value)">
-        @for (option of sizes; track option) {
-          <option [value]="option" [selected]="option === size()">{{ option }}</option>
-        }
-      </select>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
-    </span>
-    por página
-  </label>
-  <ng-content />
-</div>
+@if (!isSimple()) {
+  <div class="tools">
+    <label>
+      Mostrar
+      <span class="size">
+        <select #choice (change)="sizeChange.emit(+choice.value)">
+          @for (option of sizes; track option) {
+            <option [value]="option" [selected]="option === size()">{{ option }}</option>
+          }
+        </select>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+      </span>
+      por página
+    </label>
+    <ng-content />
+  </div>
+}
 <div class="pages">
   <span role="status">
     @if (total()) {

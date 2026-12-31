@@ -5,6 +5,9 @@ export const CREDITS_ENDPOINTS = {
   profile: path`/credit-profile`,
 };
 
+/** Compras que se ven a la vez. */
+export const CREDITS_PER_PAGE = 4;
+
 export const CREDIT_STATUS: Record<CreditStatus, string> = {
   pending: 'Sin iniciar',
   active: 'Al día',
