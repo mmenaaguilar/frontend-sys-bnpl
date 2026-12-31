@@ -6,7 +6,7 @@ describe('FooterComponent', () => {
     const page = await render(FooterComponent, {}, {});
 
     expect(page.text().trim()).toBe(
-      `© ${new Date().getFullYear()} sys-bnpl. Todos los derechos reservados.`,
+      `© ${new Date().getFullYear()} mmenaaguilar. Todos los derechos reservados.`,
     );
   });
 });
