@@ -1,0 +1,8 @@
+@for (tab of tabs(); track tab.id) {
+  <button type="button" [attr.aria-pressed]="tab.id === selected()" (click)="selected.set(tab.id)">
+    {{ tab.label }}
+    @if (tab.count !== undefined) {
+      <span>{{ tab.count }}</span>
+    }
+  </button>
+}

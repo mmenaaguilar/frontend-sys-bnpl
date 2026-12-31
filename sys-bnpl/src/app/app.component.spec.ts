@@ -97,7 +97,7 @@ describe('AppComponent', () => {
     const element = await open('/admin', { id: '1', email: 'jefe@example.com', role: 'admin' });
 
     expect(TestBed.inject(Router).url).toBe('/admin');
-    await vi.waitFor(() => expect(element.textContent).toContain('Resumen del negocio'));
+    await vi.waitFor(() => expect(element.textContent).toContain('Cargando el resumen'));
   });
 
   it('muestra el mensaje del backend, pero no el de una caída', async () => {

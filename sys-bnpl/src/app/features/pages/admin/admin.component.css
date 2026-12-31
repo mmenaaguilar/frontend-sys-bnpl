@@ -6,34 +6,133 @@
 
 .card {
   --notice-background: var(--background);
+}
+
+.loss {
+  color: var(--danger);
+}
+
+.stats {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem;
+}
+
+.stats .card {
+  align-content: start;
+  justify-content: start;
+  gap: 0.25rem;
+}
+
+.stats dd {
+  text-align: left;
+}
+
+.stats .figure {
+  font-size: 1.875rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.stats .detail {
+  font-size: 0.9375rem;
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+section:last-child {
   grid-template-columns: minmax(0, 1fr);
 }
 
-.result {
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--line);
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
 }
 
 ul {
   display: grid;
-  gap: 1.5rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 li {
+  --avatar-size: 2.75rem;
+  --avatar-radius: 12px;
+  --avatar-color: var(--ink);
+  --avatar-background: color-mix(in srgb, var(--ink) 9%, transparent);
   display: grid;
-  justify-items: start;
-  gap: 0.25rem;
+  grid-template-columns: auto minmax(0, 1fr) 11rem 8.5rem;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding-block: 1.25rem 0.75rem;
+  border-top: 1px solid var(--line);
   color: var(--ink-soft);
+}
+
+li.empty {
+  display: block;
+}
+
+.name {
+  display: grid;
   overflow-wrap: anywhere;
 }
 
-li strong {
+.name strong {
+  font-size: 1.0625rem;
   color: var(--ink);
 }
 
-li .button {
-  margin-top: 0.5rem;
+li > .button {
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+}
+
+.wide {
+  grid-column: 2 / -1;
+}
+
+.confirm {
+  display: grid;
+  gap: 1rem;
+  padding-block: 0.5rem;
+}
+
+summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--brand);
+  cursor: pointer;
+}
+
+details dl {
+  gap: 0.5rem;
+  padding-block: 0.25rem 1rem;
+}
+
+details dl > div {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+}
+
+details dd {
+  font-weight: 400;
+  text-align: left;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 48rem) {
+  li {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  li > :is(app-merchant-status, .button) {
+    grid-column: 2;
+    justify-self: start;
+  }
 }
