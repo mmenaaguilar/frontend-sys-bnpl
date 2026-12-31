@@ -13,6 +13,11 @@
   (sizeChange)="size.set($event)"
   (refresh)="merchants.reload()"
 >
+  @if (waiting() && filter() !== 'pending') {
+    <button class="waiting" type="button" title="Ver las que esperan" (click)="showWaiting()">
+      <app-badge-generic tone="warning">{{ waiting() }} por aprobar</app-badge-generic>
+    </button>
+  }
   <div class="search">
     <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
       <path d="m20 20-4.5-4.5M17.5 11a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z" />
@@ -27,7 +32,13 @@
       (input)="search.set(text.value)"
     />
   </div>
-  <app-tabs-generic label="Filtrar tiendas" [tabs]="filters()" [(selected)]="filter" />
+  <app-select-generic
+    selectId="status"
+    label="Estado de las tiendas"
+    [isLabelHidden]="true"
+    [options]="filters()"
+    [(value)]="filter"
+  />
   <ng-template appTableCell="name" [appTableCellOf]="shown()" let-merchant>
     <div class="store">
       <app-avatar-generic [name]="merchant.name" />
@@ -45,30 +56,38 @@
   </ng-template>
   <ng-template appTableCell="actions" [appTableCellOf]="shown()" let-merchant>
     <div class="actions">
-      <button class="button secondary" type="button" (click)="viewing.set(merchant)">
-        Ver datos&ngsp;<span class="visually-hidden">de {{ merchant.name }}</span>
-      </button>
+      <app-icon-button-generic
+        icon="eye"
+        hint="Ver datos"
+        [label]="'Ver datos de ' + merchant.name"
+        (pressed)="viewing.set(merchant)"
+      />
       @if (merchant.status === 'active') {
-        <button
-          class="button secondary"
-          type="button"
-          [disabled]="isSending()"
-          (click)="suspending.set(merchant)"
-        >
-          Suspender&ngsp;<span class="visually-hidden">{{ merchant.name }}</span>
-        </button>
-      } @else if (merchant.status !== 'closed') {
-        <button
-          class="button"
-          type="button"
-          [disabled]="isSending()"
-          (click)="change(merchant, 'activate')"
-        >
-          {{ merchant.status === 'pending' ? 'Aprobar' : 'Reactivar' }}&ngsp;<span
-            class="visually-hidden"
-            >{{ merchant.name }}</span
-          >
-        </button>
+        <app-icon-button-generic
+          icon="pause"
+          tone="danger"
+          hint="Suspender"
+          [label]="'Suspender ' + merchant.name"
+          [isSending]="isSending()"
+          (pressed)="suspending.set(merchant)"
+        />
+      } @else if (merchant.status === 'pending') {
+        <app-icon-button-generic
+          icon="check"
+          tone="success"
+          hint="Aprobar"
+          [label]="'Aprobar ' + merchant.name"
+          [isSending]="isSending()"
+          (pressed)="change(merchant, 'activate')"
+        />
+      } @else if (merchant.status === 'suspended') {
+        <app-icon-button-generic
+          icon="play"
+          hint="Reactivar"
+          [label]="'Reactivar ' + merchant.name"
+          [isSending]="isSending()"
+          (pressed)="change(merchant, 'activate')"
+        />
       }
     </div>
   </ng-template>

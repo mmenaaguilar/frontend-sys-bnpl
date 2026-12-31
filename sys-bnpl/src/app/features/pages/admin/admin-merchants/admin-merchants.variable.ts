@@ -4,8 +4,8 @@ import type { MerchantStatus } from '@core/models/merchant.model';
 export const STATUS_ORDER: readonly MerchantStatus[] = ['pending', 'active', 'suspended', 'closed'];
 
 export const FILTERS = [
-  { id: 'all', label: 'Todas' },
-  { id: 'pending', label: 'Por aprobar' },
-  { id: 'active', label: 'Activas' },
-  { id: 'suspended', label: 'Suspendidas' },
+  { value: 'all', label: 'Todas' },
+  { value: 'pending', label: 'Por aprobar' },
+  { value: 'active', label: 'Activas' },
+  { value: 'suspended', label: 'Suspendidas' },
 ];

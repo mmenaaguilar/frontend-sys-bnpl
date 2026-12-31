@@ -62,10 +62,23 @@ describe('AdminMerchantsComponent', () => {
     ]);
     await vi.waitFor(() => expect(page.names()).toEqual(['Café Rosa', 'Activa Uno']));
 
-    await page.click('Activas');
+    await page.choose('Activas (1)');
     expect(page.names()).toEqual(['Activa Uno']);
-    await page.click('Suspendidas');
+    await page.choose('Suspendidas (0)');
     expect(page.text()).toContain('No hay tiendas en este grupo.');
+  });
+
+  it('avisa cuántas esperan aprobación y las muestra', async () => {
+    const page = await open([
+      { ...merchant, id: 'a', name: 'Activa Uno', status: 'active' },
+      merchant,
+    ]);
+    await vi.waitFor(() => expect(page.text()).toContain('1 por aprobar'));
+    page.search('activa');
+    await page.click('1 por aprobar');
+
+    expect(page.names()).toEqual(['Café Rosa']);
+    expect(page.element.querySelector('.waiting')).toBeNull();
   });
 
   it('muestra 5 por página y vuelve a la primera al filtrar', async () => {
@@ -75,7 +88,7 @@ describe('AdminMerchantsComponent', () => {
     expect(page.names()).toEqual(['Tienda 6', 'Tienda 7']);
     expect(page.text()).toContain('Mostrando 6 al 7 de 7 tiendas');
 
-    await page.click('Activas');
+    await page.choose('Activas (7)');
     expect(page.names()).toHaveLength(5);
   });
 

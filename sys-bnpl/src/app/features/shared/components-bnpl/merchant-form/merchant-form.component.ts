@@ -14,8 +14,8 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { ReactiveFormsModule } from '@angular/forms';
 import type { MerchantSettings } from '@core/models/merchant.model';
 import { isSame } from '@core/utils/is-same';
+import { IconButtonGenericComponent } from '@shared/components-generic/icon-button-generic/icon-button-generic.component';
 import { InputGenericComponent } from '@shared/components-generic/input-generic/input-generic.component';
-import { RemoveGenericComponent } from '@shared/components-generic/remove-generic/remove-generic.component';
 import {
   createMerchantForm,
   MAX_ORIGINS,
@@ -26,7 +26,7 @@ import {
 /** Nombre y direcciones de una tienda. */
 @Component({
   selector: 'app-merchant-form',
-  imports: [InputGenericComponent, ReactiveFormsModule, RemoveGenericComponent],
+  imports: [InputGenericComponent, ReactiveFormsModule, IconButtonGenericComponent],
   templateUrl: './merchant-form.component.html',
   styleUrl: './merchant-form.component.css',
 })

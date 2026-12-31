@@ -25,11 +25,13 @@
           <strong>{{ person.name ?? person.email }}</strong>
           <span>{{ person.email }}, desde el {{ person.addedAt | peruDate }}</span>
         </div>
-        <app-remove-generic
+        <app-icon-button-generic
+          icon="trash"
+          tone="danger"
           hint="Quitar colaborador"
           [label]="'Quitar a ' + (person.name ?? person.email)"
           [isSending]="isSending()"
-          (removed)="remove(person.accountId)"
+          (pressed)="remove(person.accountId)"
         />
       </li>
     }
@@ -40,11 +42,13 @@
           <strong>{{ invitation.email }}</strong>
           <span>Aún no acepta. La invitación vence el {{ invitation.expiresAt | peruDate }}.</span>
         </div>
-        <app-remove-generic
+        <app-icon-button-generic
+          icon="trash"
+          tone="danger"
           hint="Cancelar invitación"
           [label]="'Cancelar invitación de ' + invitation.email"
           [isSending]="isSending()"
-          (removed)="cancel(invitation.id)"
+          (pressed)="cancel(invitation.id)"
         />
         <div class="link">
           <label [for]="invitation.id">Enlace para {{ invitation.email }}</label>

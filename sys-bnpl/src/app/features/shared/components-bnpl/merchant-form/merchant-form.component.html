@@ -35,11 +35,13 @@
           [control]="origin"
         />
         @if ($count > 1) {
-          <app-remove-generic
+          <app-icon-button-generic
+            icon="trash"
+            tone="danger"
             hint="Quitar sitio"
             [label]="'Quitar sitio ' + ($index + 1)"
             [isSending]="isSending()"
-            (removed)="removeOrigin($index)"
+            (pressed)="removeOrigin($index)"
           />
         }
       </div>

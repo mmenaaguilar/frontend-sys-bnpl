@@ -6,12 +6,14 @@ import { plainText } from '@core/utils/plain-text';
 import { createSender } from '@core/utils/sender';
 import { MerchantStatusComponent } from '@shared/components-bnpl/merchant-status/merchant-status.component';
 import { AvatarGenericComponent } from '@shared/components-generic/avatar-generic/avatar-generic.component';
+import { BadgeGenericComponent } from '@shared/components-generic/badge-generic/badge-generic.component';
 import { ConfirmGenericComponent } from '@shared/components-generic/confirm-generic/confirm-generic.component';
+import { IconButtonGenericComponent } from '@shared/components-generic/icon-button-generic/icon-button-generic.component';
 import { MessageGenericComponent } from '@shared/components-generic/message-generic/message-generic.component';
 import { PAGE_SIZES } from '@shared/components-generic/pagination-generic/pagination-generic.variable';
+import { SelectGenericComponent } from '@shared/components-generic/select-generic/select-generic.component';
 import { TableCellDirective } from '@shared/components-generic/table-generic/table-cell.directive';
 import { TableGenericComponent } from '@shared/components-generic/table-generic/table-generic.component';
-import { TabsGenericComponent } from '@shared/components-generic/tabs-generic/tabs-generic.component';
 import { AdminService } from '../admin.service';
 import { MERCHANT_COLUMNS } from './admin-merchants.columns';
 import { FILTERS, STATUS_ORDER } from './admin-merchants.variable';
@@ -22,14 +24,16 @@ import { MerchantDataModalComponent } from './merchant-data-modal/merchant-data-
   selector: 'app-admin-merchants',
   imports: [
     AvatarGenericComponent,
+    BadgeGenericComponent,
     ConfirmGenericComponent,
+    IconButtonGenericComponent,
     MerchantDataModalComponent,
     MerchantStatusComponent,
     MessageGenericComponent,
     PeruDatePipe,
+    SelectGenericComponent,
     TableCellDirective,
     TableGenericComponent,
-    TabsGenericComponent,
   ],
   templateUrl: './admin-merchants.component.html',
   styleUrl: './admin-merchants.component.css',
@@ -49,15 +53,22 @@ export class AdminMerchantsComponent {
   protected readonly suspending = signal<Merchant | undefined>(undefined);
   /** Tienda cuyos datos se ven. */
   protected readonly viewing = signal<Merchant | undefined>(undefined);
+  private readonly list = computed(() => (this.merchants.hasValue() ? this.merchants.value() : []));
+  /** Cuántas esperan una decisión, aunque la búsqueda no las muestre. */
+  protected readonly waiting = computed(
+    () => this.list().filter(({ status }) => status === 'pending').length,
+  );
   private readonly found = computed(() => {
     const text = plainText(this.search());
-    const list = this.merchants.hasValue() ? this.merchants.value() : [];
-    return list.filter(
+    return this.list().filter(
       ({ name, company }) => plainText(name).includes(text) || company?.ruc.includes(text),
     );
   });
   protected readonly filters = computed(() =>
-    FILTERS.map((item) => ({ ...item, count: this.withStatus(item.id).length })),
+    FILTERS.map(({ value, label }) => ({
+      value,
+      label: `${label} (${this.withStatus(value).length})`,
+    })),
   );
   /** Las que esperan aprobación van primero. */
   protected readonly chosen = computed(() =>
@@ -83,6 +94,11 @@ export class AdminMerchantsComponent {
       ? 'Aún no hay tiendas registradas.'
       : 'No hay tiendas en este grupo.';
   });
+
+  protected showWaiting(): void {
+    this.search.set('');
+    this.filter.set('pending');
+  }
 
   protected goTo(page: number): void {
     this.asked.set(page);
