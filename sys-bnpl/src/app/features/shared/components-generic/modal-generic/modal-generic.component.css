@@ -1,3 +1,7 @@
+:host {
+  display: contents;
+}
+
 dialog {
   --notice-background: var(--background);
   width: min(38rem, calc(100vw - 2rem));
@@ -80,8 +84,56 @@ footer {
   border-top: 1px solid var(--line);
 }
 
+.danger {
+  background: var(--danger);
+}
+
+.danger:hover {
+  background: color-mix(in srgb, var(--danger) 86%, var(--ink));
+}
+
+.alert {
+  width: min(28rem, calc(100vw - 2rem));
+  text-align: center;
+}
+
+.alert header {
+  position: relative;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 2.25rem 3.5rem 0;
+  border: 0;
+}
+
+.alert .close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+}
+
+.icon {
+  width: 4.5rem;
+  height: 4.5rem;
+  color: var(--danger);
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+.alert .content {
+  padding-top: 0.75rem;
+  color: var(--ink-soft);
+  text-wrap: balance;
+}
+
+.alert footer {
+  justify-content: center;
+  padding-top: 0;
+  padding-bottom: 1.75rem;
+  border: 0;
+}
+
 @media (max-width: 36rem) {
-  dialog {
+  dialog:not(.alert) {
     width: 100vw;
     height: 100dvh;
     max-height: none;
@@ -102,6 +154,20 @@ footer {
 
   dialog {
     animation-name: rise;
+  }
+
+  .icon {
+    animation: warn 0.6s 0.2s ease-in-out 2;
+  }
+
+  @keyframes warn {
+    25% {
+      transform: rotate(-8deg);
+    }
+
+    75% {
+      transform: rotate(8deg);
+    }
   }
 
   @keyframes appear {

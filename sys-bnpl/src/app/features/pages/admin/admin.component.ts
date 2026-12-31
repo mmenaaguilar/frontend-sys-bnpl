@@ -7,6 +7,7 @@ import { createSender } from '@core/utils/sender';
 import { MerchantStatusComponent } from '@shared/components-bnpl/merchant-status/merchant-status.component';
 import { AvatarGenericComponent } from '@shared/components-generic/avatar-generic/avatar-generic.component';
 import { ConfirmGenericComponent } from '@shared/components-generic/confirm-generic/confirm-generic.component';
+import { MessageGenericComponent } from '@shared/components-generic/message-generic/message-generic.component';
 import { StateGenericComponent } from '@shared/components-generic/state-generic/state-generic.component';
 import { TabsGenericComponent } from '@shared/components-generic/tabs-generic/tabs-generic.component';
 import { AdminService } from './admin.service';
@@ -18,6 +19,7 @@ import { FILTERS, STATUS_ORDER } from './admin.variable';
   imports: [
     AvatarGenericComponent,
     ConfirmGenericComponent,
+    MessageGenericComponent,
     MerchantStatusComponent,
     MoneyPipe,
     PeruDatePipe,
@@ -28,7 +30,7 @@ import { FILTERS, STATUS_ORDER } from './admin.variable';
   styleUrl: './admin.component.css',
 })
 export class AdminComponent {
-  private readonly messages = inject(MessagesService);
+  protected readonly messages = inject(MessagesService);
   private readonly service = inject(AdminService);
   private readonly sender = createSender();
   protected readonly isSending = this.sender.isSending;
@@ -36,7 +38,7 @@ export class AdminComponent {
   protected readonly merchants = resource({ loader: () => this.service.getAllMerchants() });
   protected readonly filter = signal('all');
   /** Tienda que se está por suspender. */
-  protected readonly suspending = signal<string | undefined>(undefined);
+  protected readonly suspending = signal<Merchant | undefined>(undefined);
   private readonly list = computed(() => (this.merchants.hasValue() ? this.merchants.value() : []));
   protected readonly filters = computed(() =>
     FILTERS.map((item) => ({ ...item, count: this.withStatus(item.id).length })),

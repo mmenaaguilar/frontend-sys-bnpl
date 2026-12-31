@@ -29,4 +29,17 @@ describe('MerchantSettingsComponent', () => {
     expect(page.element.querySelector<HTMLInputElement>('#ruc')?.readOnly).toBe(true);
     expect(page.element.querySelector<HTMLInputElement>('#phone')?.readOnly).toBe(false);
   });
+
+  it('desvincula la tienda solo después de confirmarlo', async () => {
+    const closeMerchant = vi.fn(async () => ({ ...merchant, status: 'closed' as const }));
+    const page = await open({ closeMerchant });
+    await page.click('Desvincular');
+    await page.click('Cancelar');
+    expect(page.element.querySelector('dialog')).toBeNull();
+    expect(closeMerchant).not.toHaveBeenCalled();
+
+    await page.click('Desvincular');
+    await page.click('Sí, desvincularla');
+    expect(closeMerchant).toHaveBeenCalledWith('store-1');
+  });
 });

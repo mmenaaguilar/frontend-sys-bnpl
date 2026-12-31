@@ -22,23 +22,24 @@
     <section class="card">
       <h2>Desvincular la tienda</h2>
       <p>Deja de vender con sys-bnpl para siempre. Tus ventas anteriores se conservan.</p>
-      @if (isClosing()) {
-        <app-confirm-generic
-          warning="No se puede deshacer. Para volver a vender tendrás que registrar otra tienda."
-          accept="Sí, desvincularla"
-          reject="No desvincular"
-          [isSending]="isSending()"
-          (accepted)="close()"
-          (rejected)="isClosing.set(false)"
-        />
-      } @else {
-        <div class="actions">
-          <button class="button secondary" type="button" (click)="isClosing.set(true)">
-            Desvincular
-          </button>
-        </div>
-      }
+      <div class="actions">
+        <button class="button secondary" type="button" (click)="isClosing.set(true)">
+          Desvincular
+        </button>
+      </div>
     </section>
+    @if (isClosing()) {
+      <app-confirm-generic
+        title="¿Desvincular la tienda?"
+        accept="Sí, desvincularla"
+        [isSending]="isSending()"
+        (accepted)="close()"
+        (rejected)="isClosing.set(false)"
+      >
+        No se puede deshacer. Para volver a vender tendrás que registrar otra tienda.
+        <app-message-generic [message]="messages.message()" (closed)="messages.clear()"
+      /></app-confirm-generic>
+    }
   }
 }
 @if (merchant().access === 'collaborator') {

@@ -8,30 +8,31 @@
       Tu clave secreta termina en <code>{{ merchant().keyHint }}</code>. Si se filtró o la perdiste,
       crea otra. La anterior deja de servir al momento.
     </p>
-    @if (renewing(); as name) {
-      <app-confirm-generic
-        [warning]="
-          name === 'key'
-            ? 'Tu tienda no podrá registrar pedidos hasta que uses la clave nueva.'
-            : 'Tu tienda rechazará los avisos hasta que uses la clave nueva.'
-        "
-        accept="Sí, cambiarla"
-        reject="No cambiar"
-        [isSending]="isSending()"
-        (accepted)="renew(name)"
-        (rejected)="renewing.set(undefined)"
-      />
-    } @else {
-      <div class="actions">
-        <button class="button secondary" type="button" (click)="renewing.set('key')">
-          Cambiar clave secreta
-        </button>
-        <button class="button secondary" type="button" (click)="renewing.set('webhook-secret')">
-          Cambiar clave de firma
-        </button>
-      </div>
-    }
+    <div class="actions">
+      <button class="button secondary" type="button" (click)="renewing.set('key')">
+        Cambiar clave secreta
+      </button>
+      <button class="button secondary" type="button" (click)="renewing.set('webhook-secret')">
+        Cambiar clave de firma
+      </button>
+    </div>
   </section>
+  @if (renewing(); as name) {
+    <app-confirm-generic
+      [title]="name === 'key' ? '¿Cambiar la clave secreta?' : '¿Cambiar la clave de firma?'"
+      accept="Sí, cambiarla"
+      [isSending]="isSending()"
+      (accepted)="renew(name)"
+      (rejected)="renewing.set(undefined)"
+    >
+      {{
+        name === 'key'
+          ? 'Tu tienda no podrá registrar pedidos hasta que uses la clave nueva.'
+          : 'Tu tienda rechazará los avisos hasta que uses la clave nueva.'
+      }}
+      <app-message-generic [message]="messages.message()" (closed)="messages.clear()"
+    /></app-confirm-generic>
+  }
 }
 <section class="card">
   <app-integration-guide />

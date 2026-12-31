@@ -39,7 +39,7 @@
   color: var(--ink-soft);
 }
 
-section:last-child {
+section:last-of-type {
   grid-template-columns: minmax(0, 1fr);
 }
 
@@ -91,12 +91,6 @@ li > .button {
 
 .wide {
   grid-column: 2 / -1;
-}
-
-.confirm {
-  display: grid;
-  gap: 1rem;
-  padding-block: 0.5rem;
 }
 
 summary {

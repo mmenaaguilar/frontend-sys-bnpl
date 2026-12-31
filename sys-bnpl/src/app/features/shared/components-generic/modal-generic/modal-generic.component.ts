@@ -27,6 +27,8 @@ export class ModalGenericComponent {
   /** `id` del formulario que envía el botón principal, si el contenido tiene uno. */
   readonly form = input<string>();
   readonly isSending = input(false);
+  /** Aviso de una acción delicada: pequeño, centrado, con ícono y botón rojo. */
+  readonly isAlert = input(false);
   /** Si es falso, no hay X ni sirve Escape. */
   readonly isClosable = input(true);
   /** Pulsó el botón principal. Con `form` no avisa: envía el formulario. */

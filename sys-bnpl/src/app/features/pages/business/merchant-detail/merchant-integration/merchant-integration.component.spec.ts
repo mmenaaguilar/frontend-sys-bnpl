@@ -1,3 +1,4 @@
+import { ApiError } from '@core/utils/api-error';
 import { type Api, merchant, render } from '../../../../../testing.spec-helper';
 import { MerchantIntegrationComponent } from './merchant-integration.component';
 
@@ -32,5 +33,21 @@ describe('MerchantIntegrationComponent', () => {
 
     expect(renewCredential).toHaveBeenCalledWith('store-1', 'key');
     await vi.waitFor(() => expect(page.text()).toContain('nueva'));
+  });
+
+  it('si no se pudo cambiar, lo explica y deja la ventana abierta', async () => {
+    const page = await open({
+      renewCredential: async () => {
+        throw new ApiError('No se pudo cambiar.', 422);
+      },
+    });
+    await page.click('Cambiar clave de firma');
+    await page.click('Sí, cambiarla');
+    await vi.waitFor(() =>
+      expect(page.element.querySelector('dialog')?.textContent).toContain('No se pudo cambiar.'),
+    );
+
+    await page.click('Cancelar');
+    expect(page.element.querySelector('dialog')).toBeNull();
   });
 });

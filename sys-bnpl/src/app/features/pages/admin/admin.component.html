@@ -74,7 +74,7 @@
               class="button secondary"
               type="button"
               [disabled]="isSending()"
-              (click)="suspending.set(merchant.id)"
+              (click)="suspending.set(merchant)"
             >
               Suspender&ngsp;<span class="visually-hidden">{{ merchant.name }}</span>
             </button>
@@ -90,18 +90,6 @@
                 >{{ merchant.name }}</span
               >
             </button>
-          }
-          @if (suspending() === merchant.id) {
-            <div class="wide confirm">
-              <app-confirm-generic
-                [warning]="merchant.name + ' no podrá vender hasta que la reactives.'"
-                accept="Sí, suspenderla"
-                reject="No suspender"
-                [isSending]="isSending()"
-                (accepted)="change(merchant, 'suspend')"
-                (rejected)="suspending.set(undefined)"
-              />
-            </div>
           }
           <details class="wide">
             <summary>
@@ -153,3 +141,15 @@
     />
   }
 </section>
+@if (suspending(); as merchant) {
+  <app-confirm-generic
+    [title]="'¿Suspender ' + merchant.name + '?'"
+    accept="Sí, suspenderla"
+    [isSending]="isSending()"
+    (accepted)="change(merchant, 'suspend')"
+    (rejected)="suspending.set(undefined)"
+  >
+    No podrá vender hasta que la reactives.
+    <app-message-generic [message]="messages.message()" (closed)="messages.clear()"
+  /></app-confirm-generic>
+}

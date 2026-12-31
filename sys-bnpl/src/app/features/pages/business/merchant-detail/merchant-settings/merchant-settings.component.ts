@@ -13,19 +13,25 @@ import { createSender } from '@core/utils/sender';
 import { CompanyFormComponent } from '@shared/components-bnpl/company-form/company-form.component';
 import { MerchantFormComponent } from '@shared/components-bnpl/merchant-form/merchant-form.component';
 import { ConfirmGenericComponent } from '@shared/components-generic/confirm-generic/confirm-generic.component';
+import { MessageGenericComponent } from '@shared/components-generic/message-generic/message-generic.component';
 import { MerchantDetailService } from '../merchant-detail.service';
 
 /** Datos de la tienda y de su empresa, y cómo dejarla. */
 @Component({
   selector: 'app-merchant-settings',
-  imports: [CompanyFormComponent, ConfirmGenericComponent, MerchantFormComponent],
+  imports: [
+    CompanyFormComponent,
+    ConfirmGenericComponent,
+    MessageGenericComponent,
+    MerchantFormComponent,
+  ],
   templateUrl: './merchant-settings.component.html',
   styleUrl: './merchant-settings.component.css',
 })
 export class MerchantSettingsComponent {
   readonly merchant = input.required<ManagedMerchant>();
   readonly updated = output<Merchant>();
-  private readonly messages = inject(MessagesService);
+  protected readonly messages = inject(MessagesService);
   private readonly service = inject(MerchantDetailService);
   private readonly business = inject(BusinessService);
   private readonly router = inject(Router);

@@ -1,19 +1,23 @@
 import { Component, input, output } from '@angular/core';
-import { NoticeGenericComponent } from '../notice-generic/notice-generic.component';
+import { ModalGenericComponent } from '../modal-generic/modal-generic.component';
 
-/** Pregunta antes de una acción delicada. */
+/**
+ * Ventana que pregunta antes de una acción delicada. El contenido explica qué pasa si acepta.
+ * Quien la usa decide cuándo quitarla.
+ */
 @Component({
   selector: 'app-confirm-generic',
-  imports: [NoticeGenericComponent],
+  imports: [ModalGenericComponent],
   templateUrl: './confirm-generic.component.html',
   styleUrl: './confirm-generic.component.css',
 })
 export class ConfirmGenericComponent {
-  /** Qué pasa si acepta. */
-  readonly warning = input.required<string>();
+  /** La pregunta. */
+  readonly title = input.required<string>();
+  /** Texto del botón que confirma. */
   readonly accept = input.required<string>();
-  readonly reject = input.required<string>();
   readonly isSending = input(false);
-  readonly accepted = output<void>();
-  readonly rejected = output<void>();
+  readonly accepted = output();
+  /** Pulsó «Cancelar», la X o Escape. */
+  readonly rejected = output();
 }
