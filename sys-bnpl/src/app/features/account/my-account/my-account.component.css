@@ -28,3 +28,7 @@ p {
   align-items: center;
   justify-content: space-between;
 }
+
+app-form-generic {
+  --form-width: none;
+}
