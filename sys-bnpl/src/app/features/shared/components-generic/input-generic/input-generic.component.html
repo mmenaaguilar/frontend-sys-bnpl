@@ -1,0 +1,15 @@
+<label [class.visually-hidden]="isLabelHidden()" [for]="inputId()">{{ label() }}</label>
+<input
+  [id]="inputId()"
+  [type]="type()"
+  [formControl]="control()"
+  [attr.inputmode]="inputmode()"
+  [attr.autocomplete]="autocomplete()"
+  [attr.maxlength]="maxlength()"
+  [attr.placeholder]="placeholder()"
+  [attr.aria-invalid]="message() ? true : null"
+  [attr.aria-describedby]="message() || help() ? inputId() + '-help' : null"
+/>
+@if (message() || help()) {
+  <p [id]="inputId() + '-help'" [class.error]="message()">{{ message() ?? help() }}</p>
+}

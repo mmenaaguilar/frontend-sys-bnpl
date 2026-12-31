@@ -1,0 +1,185 @@
+:host {
+  display: contents;
+}
+
+dialog {
+  --notice-background: var(--background);
+  width: min(38rem, calc(100vw - 2rem));
+  max-width: none;
+  max-height: calc(100dvh - 3rem);
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  color: var(--ink);
+  background: var(--surface);
+  box-shadow: 0 2.5rem 5rem -1.5rem rgb(0 0 0 / 50%);
+}
+
+dialog[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+dialog::backdrop {
+  background: rgb(8 10 16 / 60%);
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 4.5rem;
+  padding: 0.75rem 1rem 0.75rem clamp(1.25rem, 4vw, 1.75rem);
+  border-bottom: 1px solid var(--line);
+}
+
+h2 {
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+h2:focus {
+  outline: none;
+}
+
+.close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 10px;
+  color: var(--ink-soft);
+  background: none;
+  cursor: pointer;
+}
+
+.close:hover {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+}
+
+svg {
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-width: 2;
+}
+
+.content {
+  padding: clamp(1.25rem, 4vw, 1.75rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: 1rem clamp(1.25rem, 4vw, 1.75rem);
+  border-top: 1px solid var(--line);
+}
+
+.danger {
+  background: var(--danger);
+}
+
+.danger:hover {
+  background: color-mix(in srgb, var(--danger) 86%, var(--ink));
+}
+
+.alert {
+  width: min(28rem, calc(100vw - 2rem));
+  text-align: center;
+}
+
+.alert header {
+  position: relative;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 2.25rem 3.5rem 0;
+  border: 0;
+}
+
+.alert .close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+}
+
+.icon {
+  width: 4.5rem;
+  height: 4.5rem;
+  color: var(--danger);
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+.alert .content {
+  padding-top: 0.75rem;
+  color: var(--ink-soft);
+  text-wrap: balance;
+}
+
+.alert footer {
+  justify-content: center;
+  padding-top: 0;
+  padding-bottom: 1.75rem;
+  border: 0;
+}
+
+@media (max-width: 36rem) {
+  dialog:not(.alert) {
+    width: 100vw;
+    height: 100dvh;
+    max-height: none;
+    border: 0;
+    border-radius: 0;
+  }
+
+  footer .button {
+    flex: 1 1 auto;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog,
+  dialog::backdrop {
+    animation: appear 0.25s ease-out;
+  }
+
+  dialog {
+    animation-name: rise;
+  }
+
+  .icon {
+    animation: warn 0.6s 0.2s ease-in-out 2;
+  }
+
+  @keyframes warn {
+    25% {
+      transform: rotate(-8deg);
+    }
+
+    75% {
+      transform: rotate(8deg);
+    }
+  }
+
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(1.25rem);
+    }
+  }
+}

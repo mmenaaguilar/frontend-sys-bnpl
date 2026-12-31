@@ -1,0 +1,48 @@
+button {
+  --tone: var(--brand);
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  color: var(--tone);
+  background: none;
+  cursor: pointer;
+}
+
+.neutral {
+  --tone: var(--ink-soft);
+}
+
+.danger {
+  --tone: var(--danger);
+  color: var(--ink-soft);
+}
+
+.warning {
+  --tone: var(--warning);
+}
+
+.success {
+  --tone: var(--success);
+}
+
+button:hover {
+  color: var(--tone);
+  background: color-mix(in srgb, var(--tone) 12%, transparent);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+svg {
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}

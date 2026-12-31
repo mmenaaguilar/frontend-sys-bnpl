@@ -1,0 +1,38 @@
+:host {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  --text-color: var(--ink-soft);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  align-items: start;
+  gap: 1.25rem;
+}
+
+@media (min-width: 52rem) {
+  .layout {
+    grid-template-columns: 1.8fr 1fr;
+  }
+}
+
+label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  cursor: pointer;
+}
+
+input {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: var(--brand);
+}
+
+p {
+  color: var(--ink-soft);
+}

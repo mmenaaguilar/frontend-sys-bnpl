@@ -1,0 +1,24 @@
+dl {
+  gap: 1rem;
+}
+
+dl > div {
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr);
+}
+
+dd {
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+span {
+  display: block;
+}
+
+@media (max-width: 36rem) {
+  dl > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.125rem;
+  }
+}

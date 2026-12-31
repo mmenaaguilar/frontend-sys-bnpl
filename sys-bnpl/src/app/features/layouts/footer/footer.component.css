@@ -1,0 +1,13 @@
+:host {
+  display: block;
+  border-top: 1px solid var(--line);
+}
+
+footer {
+  max-width: var(--page-wide);
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+  font-size: 0.9375rem;
+  text-align: center;
+  color: var(--ink-soft);
+}

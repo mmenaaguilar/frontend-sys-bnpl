@@ -1,0 +1,34 @@
+:host {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 44rem;
+  margin: 0 auto;
+}
+
+p {
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+
+.profile {
+  --avatar-size: 4.5rem;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+}
+
+.profile h2 {
+  font-size: 1.5rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.session {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+app-form-generic {
+  --form-width: none;
+}

@@ -1,0 +1,19 @@
+<div class="columns" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+<div class="page-width">
+  <div class="pitch on-field">
+    <h1>
+      <span>Compra hoy.</span>&ngsp;
+      <span>Paga en 4 cuotas.</span>
+    </h1>
+    <p>
+      Sin tarjeta de crédito y sin intereses. Elige sys-bnpl al pagar en una tienda afiliada y
+      llévate tu compra con la primera cuota.
+    </p>
+    @if (session.customer()) {
+      <a class="button" routerLink="/credits">Ver mis compras</a>
+    } @else {
+      <a class="button" routerLink="/login" [queryParams]="{ method: 'code' }">Crear mi cuenta</a>
+    }
+  </div>
+  <app-installment-simulator />
+</div>

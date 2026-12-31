@@ -1,0 +1,36 @@
+<h1>Mis compras</h1>
+@if (profile.error()) {
+  <app-notice-generic type="danger" role="alert">
+    No pudimos mostrar tus puntos. Actualiza la página para intentarlo otra vez.
+  </app-notice-generic>
+} @else if (profile.value(); as summary) {
+  <app-profile-summary
+    [profile]="summary"
+    [credits]="credits.error() ? [] : (credits.value() ?? [])"
+  />
+}
+@if (credits.hasValue()) {
+  @let list = credits.value();
+  <ul>
+    @for (credit of list; track credit.id) {
+      <li class="card">
+        <a [routerLink]="['/credits', credit.id]">{{ credit.description }}</a>
+        <span>{{ credit.merchantName }}</span>
+        <strong [class.late]="credit.overdueBalance.cents > 0">
+          {{ labels[credit.status] }}
+        </strong>
+        <span>
+          Falta pagar {{ credit.outstandingBalance | money }} de {{ credit.total | money }}
+        </span>
+      </li>
+    } @empty {
+      <li>Aún no tienes compras. Elige sys-bnpl al pagar en una tienda afiliada.</li>
+    }
+  </ul>
+} @else {
+  <app-state-generic
+    [error]="credits.error()"
+    loading="Cargando tus compras…"
+    (retry)="credits.reload()"
+  />
+}

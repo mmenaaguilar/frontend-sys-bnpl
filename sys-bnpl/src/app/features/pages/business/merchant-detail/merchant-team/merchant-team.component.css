@@ -1,0 +1,86 @@
+:host {
+  --notice-background: var(--surface);
+  --text-color: var(--ink-soft);
+  display: grid;
+  gap: 1rem;
+}
+
+ul {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.who {
+  display: grid;
+}
+
+.who span {
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+}
+
+svg {
+  flex: none;
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.25;
+}
+
+.empty {
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-column: 2 / -1;
+  gap: 0.5rem;
+}
+
+.link label {
+  grid-column: 1 / -1;
+  font-weight: 600;
+}
+
+input {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font: inherit;
+  color: var(--ink-soft);
+  background: var(--background);
+}
+
+p {
+  color: var(--ink-soft);
+}
+
+.button {
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+}
+
+@media (max-width: 36rem) {
+  .link {
+    grid-column: 1 / -1;
+  }
+}

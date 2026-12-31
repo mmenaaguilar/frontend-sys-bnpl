@@ -1,0 +1,43 @@
+<main class="card">
+  <p class="label">Pasarela simulada: no se cobra dinero real</p>
+  @if (charge.error(); as error) {
+    <h1>No encontramos este cobro</h1>
+    <p role="alert">{{ errorMessage(error) }}</p>
+  } @else if (charge.value(); as page) {
+    @if (page.status === 'pending') {
+      <p>Pagas a sys-bnpl</p>
+      <h1>{{ page.amount | money }}</h1>
+      <fieldset>
+        <legend>Aviso a sys-bnpl</legend>
+        @for (notice of notices; track notice.count) {
+          <label>
+            <input
+              type="radio"
+              name="notice"
+              [checked]="noticeCount() === notice.count"
+              (change)="noticeCount.set(notice.count)"
+            />
+            {{ notice.label }}
+          </label>
+        }
+      </fieldset>
+      <button class="button" type="button" [disabled]="isSending()" (click)="resolve('approved')">
+        Pagar {{ page.amount | money }}
+      </button>
+      <button
+        class="button secondary"
+        type="button"
+        [disabled]="isSending()"
+        (click)="resolve('rejected')"
+      >
+        Simular un rechazo del banco
+      </button>
+      <a [href]="page.returnUrl">Volver sin pagar</a>
+    } @else {
+      <h1>Este cobro ya terminó</h1>
+      <a class="button" [href]="page.returnUrl">Volver a sys-bnpl</a>
+    }
+  } @else {
+    <app-state-generic loading="Cargando el cobro…" />
+  }
+</main>

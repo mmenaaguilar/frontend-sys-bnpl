@@ -1,0 +1,66 @@
+@if (created(); as result) {
+  <section tabindex="-1" aria-label="Tienda registrada">
+    <app-notice-generic type="success" role="status"
+      >Tienda registrada. Para vender, completa sus direcciones en Ajustes y espera la
+      aprobación.</app-notice-generic
+    >
+    <app-new-credentials [credentials]="result" />
+    @if (hasActions()) {
+      <a class="button" [routerLink]="['/business', result.id]" [queryParams]="{ tab: 'settings' }"
+        >Ir a mi tienda</a
+      >
+    }
+  </section>
+} @else if (previous.isLoading()) {
+  <app-state-generic loading="Cargando…" />
+} @else {
+  @let fields = form.controls;
+  <form [id]="formId" [formGroup]="form" (ngSubmit)="register()">
+    <app-input-generic
+      inputId="ruc"
+      label="RUC"
+      inputmode="numeric"
+      autocomplete="off"
+      error="Escribe los 11 números del RUC."
+      [maxlength]="11"
+      [control]="fields.ruc"
+    />
+    <app-input-generic
+      inputId="phone"
+      label="Teléfono"
+      type="tel"
+      autocomplete="tel"
+      [maxlength]="20"
+      [control]="fields.phone"
+    />
+    <app-input-generic
+      class="wide"
+      inputId="legal-name"
+      label="Razón social"
+      autocomplete="organization"
+      help="El nombre con el que tu empresa figura en la SUNAT."
+      [maxlength]="120"
+      [control]="fields.legalName"
+    />
+    <app-input-generic
+      class="wide"
+      inputId="address"
+      label="Dirección fiscal"
+      autocomplete="street-address"
+      [maxlength]="200"
+      [control]="fields.address"
+    />
+    <app-input-generic
+      class="wide"
+      inputId="name"
+      label="Nombre de la tienda"
+      autocomplete="off"
+      help="El que verán tus clientes al pagar."
+      [maxlength]="60"
+      [control]="fields.name"
+    />
+    @if (hasActions()) {
+      <button class="button" [disabled]="isSending()">Registrar tienda</button>
+    }
+  </form>
+}

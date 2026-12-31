@@ -1,0 +1,60 @@
+@if (merchant().status !== 'closed') {
+  <section class="card">
+    <h2>Datos y direcciones</h2>
+    <app-merchant-form
+      action="Guardar cambios"
+      [settings]="merchant()"
+      [isSending]="isSending()"
+      (send)="update($event)"
+    />
+  </section>
+  @if (merchant().access === 'owner') {
+    <section class="card">
+      <h2>Datos de la empresa</h2>
+      <app-company-form
+        action="Guardar empresa"
+        [company]="merchant().company"
+        [isApproved]="merchant().status !== 'pending' && !!merchant().company"
+        [isSending]="isSending()"
+        (send)="updateCompany($event)"
+      />
+    </section>
+    <section class="card leave">
+      <div>
+        <h2>Desvincular la tienda</h2>
+        <p>Deja de vender con sys-bnpl para siempre. Tus ventas anteriores se conservan.</p>
+      </div>
+      <button class="button secondary danger" type="button" (click)="isClosing.set(true)">
+        Desvincular
+      </button>
+    </section>
+    @if (isClosing()) {
+      <app-confirm-generic
+        title="¿Desvincular la tienda?"
+        accept="Sí, desvincularla"
+        [isSending]="isSending()"
+        (accepted)="close()"
+        (rejected)="isClosing.set(false)"
+      >
+        No se puede deshacer. Para volver a vender tendrás que registrar otra tienda.
+        <app-message-generic [message]="messages.message()" (closed)="messages.clear()"
+      /></app-confirm-generic>
+    }
+  }
+}
+@if (merchant().access === 'collaborator') {
+  <section class="card leave">
+    <div>
+      <h2>Dejar de colaborar</h2>
+      <p>Perderás el acceso a esta tienda. Para volver, el dueño tendrá que invitarte.</p>
+    </div>
+    <button
+      class="button secondary danger"
+      type="button"
+      [disabled]="isSending()"
+      (click)="leave()"
+    >
+      Salir de esta tienda
+    </button>
+  </section>
+}

@@ -1,0 +1,65 @@
+:host {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  padding-block: clamp(2.5rem, 6vw, 5rem) clamp(3.5rem, 7vw, 6rem);
+}
+
+.page-width {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  align-items: center;
+  gap: 2.5rem clamp(2rem, 6vw, 5rem);
+}
+
+.pitch {
+  display: grid;
+  justify-items: start;
+  gap: 1.5rem;
+}
+
+h1 {
+  font-size: clamp(3.25rem, 1.8rem + 6vw, 6.25rem);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+}
+
+h1 span {
+  display: block;
+}
+
+.pitch p {
+  max-width: 42ch;
+  font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.25rem);
+  color: var(--ink-soft);
+}
+
+.button {
+  min-height: 3.5rem;
+  padding-inline: 2rem;
+  border-radius: 99px;
+  font-size: 1.0625rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pitch > *,
+  app-installment-simulator {
+    animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.25s backwards;
+  }
+
+  .pitch > :nth-child(2) {
+    animation-delay: 0.33s;
+  }
+
+  .pitch > :nth-child(3) {
+    animation-delay: 0.41s;
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(2rem);
+    }
+  }
+}

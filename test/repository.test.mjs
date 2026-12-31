@@ -31,9 +31,8 @@ function findComments(path, code) {
 }
 
 test('el código solo tiene comentarios de documentación', () => {
-  const files = ['src', 'test', 'scripts', 'stores']
+  const files = ['sys-bnpl', 'zapateria-andina', 'tecno-sur', 'scripts', 'test']
     .flatMap((folder) => listFiles(join(root, folder)))
-    .concat(join(root, 'proxy.conf.mjs'))
     .filter((path) => /\.(ts|mjs|html|css)$/.test(path));
   const found = files.flatMap((path) =>
     findComments(path, read(path)).map((text) => `${path}: ${text}`),
@@ -69,7 +68,7 @@ for (const skill of readdirSync(original)) {
     assert.ok(description.length <= 1024 && !description.includes(': '));
     for (const [, command] of text.matchAll(/npm run ([\w:-]+)/g))
       assert.ok(scripts[command], command);
-    for (const [, path] of text.matchAll(/`((?:src|test)\/[^`<>]+)`/g)) {
+    for (const [, path] of text.matchAll(/`((?:sys-bnpl|test)\/[^`<>]+)`/g)) {
       assert.ok(existsSync(join(root, path)), path);
     }
     assert.ok(read(join(root, 'AGENTS.md')).includes(`.agents/skills/${skill}/SKILL.md`));
@@ -77,7 +76,7 @@ for (const skill of readdirSync(original)) {
 }
 
 test('la dirección de la API solo se escribe en environments', () => {
-  const repeated = listFiles(join(root, 'src'))
+  const repeated = listFiles(join(root, 'sys-bnpl/src'))
     .filter((path) => path.endsWith('.ts') && !path.endsWith('.spec.ts'))
     .filter((path) => !path.includes('environments') && /['"`]\/api\b/.test(read(path)));
 

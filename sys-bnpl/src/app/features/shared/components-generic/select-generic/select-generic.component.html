@@ -1,0 +1,12 @@
+<label [class.visually-hidden]="isLabelHidden()" [for]="selectId()">{{ label() }}</label>
+<ng-select
+  bindLabel="label"
+  bindValue="value"
+  [ariaLabelDropdown]="label()"
+  [clearable]="false"
+  [searchable]="false"
+  [items]="$any(options())"
+  [labelForId]="selectId()"
+  [ngModel]="value()"
+  (ngModelChange)="value.set($event)"
+/>

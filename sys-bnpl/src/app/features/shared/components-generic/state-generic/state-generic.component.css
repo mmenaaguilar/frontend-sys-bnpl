@@ -1,0 +1,11 @@
+:host {
+  display: contents;
+}
+
+p {
+  color: var(--text-color, inherit);
+}
+
+.button {
+  justify-self: start;
+}

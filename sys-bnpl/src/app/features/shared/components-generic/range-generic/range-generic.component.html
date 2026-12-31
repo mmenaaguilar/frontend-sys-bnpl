@@ -1,0 +1,12 @@
+<input
+  #slider
+  type="range"
+  [attr.aria-label]="label()"
+  [attr.aria-valuetext]="valueText()"
+  [min]="min()"
+  [max]="max()"
+  [step]="step()"
+  [value]="value()"
+  [style.--progress.%]="progress()"
+  (input)="value.set(slider.valueAsNumber)"
+/>

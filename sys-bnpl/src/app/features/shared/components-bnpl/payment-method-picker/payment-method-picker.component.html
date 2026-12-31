@@ -1,0 +1,24 @@
+@if (methods().length > 1) {
+  <fieldset>
+    <legend>¿Con qué quieres pagar?</legend>
+    @for (method of methods(); track method) {
+      @let data = dataOf(method);
+      <label>
+        <input
+          type="radio"
+          name="payment-method"
+          [value]="method"
+          [checked]="method === selected()"
+          (change)="selected.set(method)"
+        />
+        <svg [class]="method" viewBox="0 0 24 24" aria-hidden="true">
+          <path [attr.d]="data.logo" />
+        </svg>
+        <span>
+          <strong>{{ data.name }}</strong>
+          <small>{{ data.detail }}</small>
+        </span>
+      </label>
+    }
+  </fieldset>
+}

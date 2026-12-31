@@ -1,0 +1,92 @@
+<ng-template #back
+  ><a class="back" routerLink="/business">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+      <path d="m15 6-6 6 6 6" />
+    </svg>
+    Mis tiendas
+  </a>
+</ng-template>
+@if (merchants.error(); as error) {
+  <ng-container [ngTemplateOutlet]="back" />
+  <app-state-generic [error]="error" loading="Cargando tu tienda…" (retry)="merchants.reload()" />
+} @else if (merchant(); as merchant) {
+  <div class="top">
+    <ng-container [ngTemplateOutlet]="back" />
+    <div class="title">
+      <app-avatar-generic [name]="merchant.name" />
+      <h1>{{ merchant.name }}</h1>
+      <app-merchant-status [status]="merchant.status" />
+    </div>
+    @if (tabs().length > 1) {
+      <app-tabs-generic
+        label="Partes de la tienda"
+        [tabs]="tabs()"
+        [selected]="selected()"
+        (selectedChange)="choose($event)"
+      />
+    }
+  </div>
+  @if (merchant.status === 'pending' && merchant.webhookUrl) {
+    <app-notice-generic>
+      Mientras la revisamos puedes conectar tu tienda y enviar un aviso de prueba. Todavía no puede
+      vender.
+    </app-notice-generic>
+  }
+  @if (merchant.status === 'pending' && !merchant.company) {
+    <app-notice-generic type="danger">
+      {{
+        merchant.access === 'owner'
+          ? 'Para aprobarla falta que completes los datos de tu empresa.'
+          : 'Para aprobarla falta que el dueño complete los datos de su empresa.'
+      }}
+    </app-notice-generic>
+    @if (merchant.access === 'owner') {
+      <button class="button complete" type="button" (click)="choose('settings')">
+        Completar los datos
+      </button>
+    }
+  }
+  @if (merchant.status !== 'closed' && !merchant.webhookUrl && selected() !== 'settings') {
+    <app-notice-generic type="danger">
+      Para vender falta que agregues los sitios de retorno y la dirección de avisos.
+    </app-notice-generic>
+    <button class="button complete" type="button" (click)="choose('settings')">
+      Completar las direcciones
+    </button>
+  }
+  @if (merchant.status === 'closed') {
+    <app-notice-generic
+      >Ya no vende con sys-bnpl. Tus ventas anteriores se conservan.</app-notice-generic
+    >
+  }
+  @if (merchant.status === 'suspended') {
+    <app-notice-generic type="danger"
+      >No puede vender por ahora. Tus ventas anteriores se conservan.</app-notice-generic
+    >
+  }
+
+  @switch (selected()) {
+    @case ('sales') {
+      <app-merchant-sales [merchantId]="merchant.id" />
+    }
+    @case ('integration') {
+      <app-merchant-integration [merchant]="merchant" (renewed)="merchants.reload()" />
+    }
+    @case ('team') {
+      <section class="card">
+        <app-merchant-team [merchantId]="merchant.id" />
+      </section>
+    }
+    @case ('settings') {
+      <app-merchant-settings [merchant]="merchant" (updated)="replace($event)" />
+    }
+  }
+} @else if (merchants.hasValue()) {
+  <div class="top">
+    <ng-container [ngTemplateOutlet]="back" />
+    <h1>No encontramos esa tienda</h1>
+  </div>
+  <p>Puede que sea de otra cuenta.</p>
+} @else {
+  <app-state-generic loading="Cargando tu tienda…" />
+}

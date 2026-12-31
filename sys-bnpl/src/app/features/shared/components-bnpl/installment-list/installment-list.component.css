@@ -1,0 +1,48 @@
+ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+  gap: 1rem 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: grid;
+  align-content: start;
+  padding-top: 0.75rem;
+  border-top: 6px solid var(--line);
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+}
+
+strong {
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.status {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.first {
+  border-color: var(--brand);
+}
+
+.paid {
+  border-color: var(--success);
+}
+
+.paid .status {
+  color: var(--success);
+}
+
+.overdue {
+  border-color: var(--danger);
+}
+
+.overdue .status {
+  color: var(--danger);
+}

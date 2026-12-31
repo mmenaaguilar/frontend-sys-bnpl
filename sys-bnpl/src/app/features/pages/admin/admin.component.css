@@ -1,0 +1,44 @@
+:host {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+.card {
+  --notice-background: var(--background);
+}
+
+.loss {
+  color: var(--danger);
+}
+
+.stats {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem;
+}
+
+.stats .card {
+  align-content: start;
+  justify-content: start;
+  gap: 0.25rem;
+}
+
+.stats dd {
+  text-align: left;
+}
+
+.stats .figure {
+  font-size: 1.875rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.stats .detail {
+  font-size: 0.9375rem;
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+section:last-of-type {
+  grid-template-columns: minmax(0, 1fr);
+}

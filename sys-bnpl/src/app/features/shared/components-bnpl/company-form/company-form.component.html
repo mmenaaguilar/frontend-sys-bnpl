@@ -1,0 +1,50 @@
+@let fields = form.controls;
+<form [formGroup]="form" (ngSubmit)="submit()">
+  @if (isApproved()) {
+    <dl class="wide">
+      <div>
+        <dt>RUC</dt>
+        <dd>{{ company()?.ruc }}</dd>
+      </div>
+      <div>
+        <dt>Razón social</dt>
+        <dd>{{ company()?.legalName }}</dd>
+      </div>
+    </dl>
+    <p class="wide">Ya no cambian: los revisamos al aprobar la tienda.</p>
+  } @else {
+    <app-input-generic
+      inputId="ruc"
+      label="RUC"
+      inputmode="numeric"
+      autocomplete="off"
+      error="Escribe los 11 números del RUC."
+      [maxlength]="11"
+      [control]="fields.ruc"
+    />
+    <app-input-generic
+      inputId="legal-name"
+      label="Razón social"
+      autocomplete="organization"
+      help="El nombre con el que tu empresa figura en la SUNAT."
+      [maxlength]="120"
+      [control]="fields.legalName"
+    />
+  }
+  <app-input-generic
+    inputId="address"
+    label="Dirección fiscal"
+    autocomplete="street-address"
+    [maxlength]="200"
+    [control]="fields.address"
+  />
+  <app-input-generic
+    inputId="phone"
+    label="Teléfono"
+    type="tel"
+    autocomplete="tel"
+    [maxlength]="20"
+    [control]="fields.phone"
+  />
+  <button class="button" [disabled]="isSending() || !isChanged()">{{ action() }}</button>
+</form>

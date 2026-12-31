@@ -1,0 +1,83 @@
+@if (data(); as page) {
+  <div>
+    <h1>{{ title() }}</h1>
+    <p class="lead">{{ page.credit.description }}, de {{ page.credit.merchantName }}</p>
+  </div>
+
+  @if (isConfirming()) {
+    <app-notice-generic role="status">
+      Si ya pagaste, no pagues otra vez: actualiza esta página en unos segundos. Si no terminaste,
+      vuelve al pago abierto.
+    </app-notice-generic>
+  } @else if (rejection(); as reason) {
+    <app-notice-generic type="danger" role="alert"
+      >{{ reason }} Puedes intentarlo otra vez.</app-notice-generic
+    >
+  }
+
+  @if (isNewPurchase()) {
+    <app-notice-generic type="success">
+      {{ page.credit.merchantName }} recibirá la confirmación y preparará tu pedido.
+    </app-notice-generic>
+  }
+  @if (page.credit.status === 'returned') {
+    <app-notice-generic
+      >Te devolveremos todo lo que pagaste por el mismo medio de pago.</app-notice-generic
+    >
+  }
+
+  <section class="card">
+    <h2>Tus cuotas</h2>
+    <app-installment-list [installments]="page.credit.installments" />
+    <dl>
+      <div>
+        <dt>Total de la compra</dt>
+        <dd>{{ page.credit.total | money }}</dd>
+      </div>
+      <div>
+        <dt>Falta pagar</dt>
+        <dd>{{ page.credit.outstandingBalance | money }}</dd>
+      </div>
+      @if (page.credit.overdueBalance.cents > 0) {
+        <div>
+          <dt>Atrasado</dt>
+          <dd>{{ page.credit.overdueBalance | money }}</dd>
+        </div>
+      }
+    </dl>
+  </section>
+
+  @if (next() && !isConfirming()) {
+    <app-payment-method-picker [methods]="page.methods" [(selected)]="method" />
+  }
+
+  <div class="actions">
+    @if (next(); as installment) {
+      <button
+        class="button"
+        [class.secondary]="isConfirming() || isNewPurchase()"
+        type="button"
+        [disabled]="isSending()"
+        (click)="pay(installment.number)"
+      >
+        {{
+          isSending()
+            ? 'Abriendo el pago…'
+            : isConfirming()
+              ? 'Volver al pago abierto'
+              : 'Pagar la cuota ' + installment.number
+        }}
+      </button>
+    }
+    <a class="button" [class.secondary]="!isNewPurchase()" [href]="page.order.returnUrl">
+      Volver a {{ page.credit.merchantName }}
+    </a>
+  </div>
+} @else {
+  <app-state-generic
+    title="No pudimos abrir esta compra"
+    [error]="view.error()"
+    loading="Cargando tu compra…"
+    (retry)="view.reload()"
+  />
+}

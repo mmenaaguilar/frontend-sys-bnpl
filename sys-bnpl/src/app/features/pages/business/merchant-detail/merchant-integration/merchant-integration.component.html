@@ -1,0 +1,50 @@
+@if (credentials(); as created) {
+  <app-new-credentials class="card" [credentials]="created" />
+}
+@if (merchant().access === 'owner') {
+  <section class="card">
+    <h2>Claves</h2>
+    <p>
+      Tu clave secreta termina en <code>{{ merchant().keyHint }}</code>. Si se filtró o la perdiste,
+      crea otra. La anterior deja de servir al momento.
+    </p>
+    <div class="actions">
+      <button class="button secondary" type="button" (click)="renewing.set('key')">
+        Cambiar clave secreta
+      </button>
+      <button class="button secondary" type="button" (click)="renewing.set('webhook-secret')">
+        Cambiar clave de firma
+      </button>
+    </div>
+  </section>
+  @if (renewing(); as name) {
+    <app-confirm-generic
+      [title]="name === 'key' ? '¿Cambiar la clave secreta?' : '¿Cambiar la clave de firma?'"
+      accept="Sí, cambiarla"
+      [isSending]="isSending()"
+      (accepted)="renew(name)"
+      (rejected)="renewing.set(undefined)"
+    >
+      {{
+        name === 'key'
+          ? 'Tu tienda no podrá registrar pedidos hasta que uses la clave nueva.'
+          : 'Tu tienda rechazará los avisos hasta que uses la clave nueva.'
+      }}
+      <app-message-generic [message]="messages.message()" (closed)="messages.clear()"
+    /></app-confirm-generic>
+  }
+}
+<section class="card">
+  <app-integration-guide />
+</section>
+<section class="card">
+  <h2>Aviso de prueba</h2>
+  @if (merchant().webhookUrl) {
+    <p>Enviamos un aviso firmado a tu dirección y te contamos cómo respondió.</p>
+    <button class="button" type="button" [disabled]="isSending()" (click)="sendTest()">
+      Enviar aviso de prueba
+    </button>
+  } @else {
+    <p>Primero agrega la dirección de avisos en Ajustes.</p>
+  }
+</section>

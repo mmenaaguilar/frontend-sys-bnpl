@@ -1,0 +1,87 @@
+<div class="page-head">
+  <h2>Colaboradores</h2>
+  @if (team.hasValue()) {
+    <button class="button" type="button" (click)="openInvite()">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+        <path d="M12 5v14M5 12h14" /></svg
+      >Agregar&ngsp;<span class="visually-hidden">colaborador</span>
+    </button>
+  }
+</div>
+<p>
+  Ven ventas y avisos, y cambian el nombre y las direcciones. No pueden cambiar las claves ni los
+  datos de la empresa, invitar a otros ni desvincular la tienda.
+</p>
+@if (team.hasValue()) {
+  @let data = team.value();
+  @if (!data.collaborators.length && !data.invitations.length) {
+    <p class="empty">Aún no hay colaboradores.</p>
+  }
+  <ul>
+    @for (person of data.collaborators; track person.accountId) {
+      <li>
+        <app-avatar-generic [name]="person.name ?? person.email" />
+        <div class="who">
+          <strong>{{ person.name ?? person.email }}</strong>
+          <span>{{ person.email }}, desde el {{ person.addedAt | peruDate }}</span>
+        </div>
+        <app-icon-button-generic
+          icon="trash"
+          tone="danger"
+          hint="Quitar colaborador"
+          [label]="'Quitar a ' + (person.name ?? person.email)"
+          [isSending]="isSending()"
+          (pressed)="remove(person.accountId)"
+        />
+      </li>
+    }
+    @for (invitation of data.invitations; track invitation.id) {
+      <li>
+        <app-avatar-generic [name]="invitation.email" />
+        <div class="who">
+          <strong>{{ invitation.email }}</strong>
+          <span>Aún no acepta. La invitación vence el {{ invitation.expiresAt | peruDate }}.</span>
+        </div>
+        <app-icon-button-generic
+          icon="trash"
+          tone="danger"
+          hint="Cancelar invitación"
+          [label]="'Cancelar invitación de ' + invitation.email"
+          [isSending]="isSending()"
+          (pressed)="cancel(invitation.id)"
+        />
+        <div class="link">
+          <label [for]="invitation.id">Enlace para {{ invitation.email }}</label>
+          <input
+            #link
+            [id]="invitation.id"
+            readonly
+            [value]="linkTo(invitation.id)"
+            (focus)="link.select()"
+          />
+          <button class="button" type="button" (click)="copy(link.value)">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <rect x="9" y="9" width="11" height="11" rx="2" />
+              <path
+                d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"
+              /></svg
+            >Copiar&ngsp;<span class="visually-hidden">enlace para {{ invitation.email }}</span>
+          </button>
+        </div>
+      </li>
+    }
+  </ul>
+} @else {
+  <app-state-generic
+    [error]="team.error()"
+    loading="Cargando colaboradores…"
+    (retry)="team.reload()"
+  />
+}
+@if (isInviting()) {
+  <app-invite-modal
+    [merchantId]="merchantId()"
+    (invited)="showInvitation()"
+    (closed)="isInviting.set(false)"
+  />
+}

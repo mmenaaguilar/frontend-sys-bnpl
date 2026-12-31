@@ -1,0 +1,20 @@
+@for (current of [message()]; track current) {
+  @if (current) {
+    <div class="message" [class.danger]="current.type === 'danger'">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" />
+        @if (current.type === 'danger') {
+          <path d="M12 7.5v5.5M12 16.4v.1" />
+        } @else {
+          <path d="m8 12.3 2.8 2.7L16 9.5" />
+        }
+      </svg>
+      <p>{{ current.text }}</p>
+      <button type="button" aria-label="Cerrar mensaje" (click)="closed.emit()">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path d="m6 6 12 12M18 6 6 18" />
+        </svg>
+      </button>
+    </div>
+  }
+}

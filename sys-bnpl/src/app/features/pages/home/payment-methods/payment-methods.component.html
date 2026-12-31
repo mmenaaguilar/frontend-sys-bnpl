@@ -1,0 +1,11 @@
+<div class="page-width">
+  <p>Puedes pagar con estos medios</p>
+  <ul>
+    @for (method of methods; track method.name) {
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="method.logo" /></svg>
+        {{ method.name }}
+      </li>
+    }
+  </ul>
+</div>

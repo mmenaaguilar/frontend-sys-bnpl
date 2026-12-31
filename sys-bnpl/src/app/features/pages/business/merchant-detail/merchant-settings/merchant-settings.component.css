@@ -1,0 +1,26 @@
+:host {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+.card {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.leave div {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.leave p {
+  color: var(--ink-soft);
+}
+
+@media (min-width: 48rem) {
+  .leave {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 2rem;
+  }
+}

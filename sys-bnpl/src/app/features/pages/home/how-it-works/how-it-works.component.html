@@ -1,0 +1,28 @@
+<div class="page-width">
+  <h2 class="section-title" appReveal>Cómo funciona</h2>
+  <ol>
+    @for (step of steps; track step.title) {
+      <li appReveal [style.--reveal-delay]="$index * 0.15 + 's'">
+        <div class="scene" aria-hidden="true">
+          @switch ($index) {
+            @case (0) {
+              <span class="option">Tarjeta</span>
+              <span class="option chosen">sys-bnpl <b>4 cuotas</b></span>
+            }
+            @case (1) {
+              @for (when of ['Hoy', '15 días', '30 días', '45 días']; track when) {
+                <span class="date">{{ when }} <b>S/ 60.00</b></span>
+              }
+            }
+            @case (2) {
+              <span class="bars"><i></i><i></i><i></i><i></i></span>
+              <span class="done">Primera cuota pagada</span>
+            }
+          }
+        </div>
+        <h3>{{ step.title }}</h3>
+        <p>{{ step.detail }}</p>
+      </li>
+    }
+  </ol>
+</div>

@@ -1,0 +1,19 @@
+strong {
+  color: var(--ink);
+}
+
+app-badge-generic {
+  text-align: left;
+}
+
+.detail {
+  display: block;
+  margin-top: 0.125rem;
+  color: var(--ink-soft);
+}
+
+.button {
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+  white-space: nowrap;
+}

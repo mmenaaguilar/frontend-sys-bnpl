@@ -1,0 +1,38 @@
+<div class="page-head">
+  <h1>Mis tiendas</h1>
+  <button class="button" type="button" (click)="isRegistering.set(true)">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+      <path d="M12 5v14M5 12h14" /></svg
+    >Registrar&ngsp;<span class="visually-hidden">una tienda</span>
+  </button>
+</div>
+@if (merchants.hasValue()) {
+  @let list = merchants.value();
+  <ul>
+    @for (merchant of list; track merchant.id) {
+      <li>
+        <a class="card" [routerLink]="['/business', merchant.id]">
+          <app-avatar-generic [name]="merchant.name" />
+          <span class="name">
+            <strong>{{ merchant.name }}</strong>
+            <span>{{
+              merchant.access === 'collaborator' ? 'Eres colaborador' : 'Eres dueño'
+            }}</span>
+          </span>
+          <app-merchant-status [status]="merchant.status" />
+        </a>
+      </li>
+    } @empty {
+      <li class="card">Aún no tienes tiendas. Registra la primera para empezar a vender.</li>
+    }
+  </ul>
+} @else {
+  <app-state-generic
+    [error]="merchants.error()"
+    loading="Cargando tus tiendas…"
+    (retry)="merchants.reload()"
+  />
+}
+@if (isRegistering()) {
+  <app-register-modal (registered)="merchants.reload()" (closed)="closeRegister()" />
+}

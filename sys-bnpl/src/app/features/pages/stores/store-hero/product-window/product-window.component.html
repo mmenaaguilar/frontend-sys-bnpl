@@ -1,0 +1,36 @@
+<div
+  class="window"
+  role="img"
+  aria-label="Ejemplo del panel de una tienda: llegan pedidos, los clientes los pagan y ya se pueden entregar."
+  (mouseenter)="isPaused.set(true)"
+  (mouseleave)="isPaused.set(false)"
+>
+  <div class="top">
+    <strong>Tienda de ejemplo</strong>
+    <span>Datos de ejemplo</span>
+  </div>
+  <div class="totals">
+    @for (total of totals(); track total.label) {
+      <div>
+        <span>{{ total.label }}</span>
+        @for (amount of [total.amount.cents]; track amount) {
+          <strong>{{ total.amount | money }}</strong>
+        }
+      </div>
+    }
+  </div>
+  <div class="orders" appReveal (appeared)="play()">
+    @for (order of orders(); track order.id) {
+      <div class="order">
+        <span class="product">
+          <strong>{{ order.product }}</strong>
+          <span>Pedido {{ order.id }}</span>
+        </span>
+        <strong>{{ order.amount | money }}</strong>
+        <span class="status" [class.paid]="order.isPaid">
+          {{ order.isPaid ? 'Pagado: ya puedes entregarlo' : 'Esperando la primera cuota' }}
+        </span>
+      </div>
+    }
+  </div>
+</div>

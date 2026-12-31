@@ -1,0 +1,14 @@
+<app-modal-generic
+  title="Registrar una tienda"
+  [accept]="buttons().accept"
+  [cancel]="buttons().cancel"
+  [form]="buttons().form"
+  [isSending]="registration.isSending()"
+  [isClosable]="step() !== 'keys'"
+  (accepted)="openStore()"
+  (cancelled)="dismiss()"
+  (dismissed)="dismiss()"
+>
+  <app-merchant-registration #registration [hasActions]="false" (registered)="registered.emit()" />
+  <app-message-generic [message]="messages.message()" (closed)="messages.clear()" />
+</app-modal-generic>

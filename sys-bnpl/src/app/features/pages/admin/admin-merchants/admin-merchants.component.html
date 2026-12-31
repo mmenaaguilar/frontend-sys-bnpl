@@ -1,0 +1,110 @@
+<app-table-generic
+  title="Tiendas"
+  items="tiendas"
+  [columns]="columns"
+  [rows]="merchants.hasValue() ? shown() : undefined"
+  [empty]="empty()"
+  [isLoading]="merchants.isLoading()"
+  [error]="merchants.error()"
+  [page]="page()"
+  [size]="size()"
+  [total]="chosen().length"
+  (pageChange)="goTo($event)"
+  (sizeChange)="size.set($event)"
+  (refresh)="merchants.reload()"
+>
+  @if (waiting() && filter() !== 'pending') {
+    <button class="waiting" type="button" title="Ver las que esperan" (click)="showWaiting()">
+      <app-badge-generic tone="warning">{{ waiting() }} por aprobar</app-badge-generic>
+    </button>
+  }
+  <div class="search">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+      <path d="m20 20-4.5-4.5M17.5 11a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z" />
+    </svg>
+    <input
+      #text
+      type="search"
+      aria-label="Buscar tiendas por nombre o RUC"
+      placeholder="Nombre o RUC"
+      autocomplete="off"
+      [value]="search()"
+      (input)="search.set(text.value)"
+    />
+  </div>
+  <app-select-generic
+    selectId="status"
+    label="Estado de las tiendas"
+    [isLabelHidden]="true"
+    [options]="filters()"
+    [(value)]="filter"
+  />
+  <ng-template appTableCell="name" [appTableCellOf]="shown()" let-merchant>
+    <div class="store">
+      <app-avatar-generic [name]="merchant.name" />
+      <strong>{{ merchant.name }}</strong>
+    </div>
+  </ng-template>
+  <ng-template appTableCell="ruc" [appTableCellOf]="shown()" let-merchant>
+    {{ merchant.company?.ruc ?? '—' }}
+  </ng-template>
+  <ng-template appTableCell="date" [appTableCellOf]="shown()" let-merchant>
+    {{ merchant.createdAt | peruDate }}
+  </ng-template>
+  <ng-template appTableCell="status" [appTableCellOf]="shown()" let-merchant>
+    <app-merchant-status [status]="merchant.status" />
+  </ng-template>
+  <ng-template appTableCell="actions" [appTableCellOf]="shown()" let-merchant>
+    <div class="actions">
+      <app-icon-button-generic
+        icon="eye"
+        hint="Ver datos"
+        [label]="'Ver datos de ' + merchant.name"
+        (pressed)="viewing.set(merchant)"
+      />
+      @if (merchant.status === 'active') {
+        <app-icon-button-generic
+          icon="pause"
+          tone="warning"
+          hint="Suspender"
+          [label]="'Suspender ' + merchant.name"
+          [isSending]="isSending()"
+          (pressed)="suspending.set(merchant)"
+        />
+      } @else if (merchant.status === 'pending') {
+        <app-icon-button-generic
+          icon="check"
+          tone="success"
+          hint="Aprobar"
+          [label]="'Aprobar ' + merchant.name"
+          [isSending]="isSending()"
+          (pressed)="change(merchant, 'activate')"
+        />
+      } @else if (merchant.status === 'suspended') {
+        <app-icon-button-generic
+          icon="play"
+          tone="success"
+          hint="Reactivar"
+          [label]="'Reactivar ' + merchant.name"
+          [isSending]="isSending()"
+          (pressed)="change(merchant, 'activate')"
+        />
+      }
+    </div>
+  </ng-template>
+</app-table-generic>
+@if (viewing(); as merchant) {
+  <app-merchant-data-modal [merchant]="merchant" (closed)="viewing.set(undefined)" />
+}
+@if (suspending(); as merchant) {
+  <app-confirm-generic
+    [title]="'¿Suspender ' + merchant.name + '?'"
+    accept="Sí, suspenderla"
+    [isSending]="isSending()"
+    (accepted)="change(merchant, 'suspend')"
+    (rejected)="suspending.set(undefined)"
+  >
+    No podrá vender hasta que la reactives.
+    <app-message-generic [message]="messages.message()" (closed)="messages.clear()" />
+  </app-confirm-generic>
+}

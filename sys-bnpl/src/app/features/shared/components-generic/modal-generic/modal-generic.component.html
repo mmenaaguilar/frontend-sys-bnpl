@@ -1,0 +1,50 @@
+<dialog
+  #dialog
+  aria-labelledby="modal-title"
+  [class.alert]="isAlert()"
+  [attr.role]="isAlert() ? 'alertdialog' : null"
+  [attr.aria-describedby]="isAlert() ? 'modal-content' : null"
+  (keydown.escape)="dismiss($event)"
+  (cancel)="dismiss($event)"
+  (close)="reopen($event)"
+>
+  <header>
+    @if (isAlert()) {
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3.5 2.5 20h19L12 3.5Z" />
+        <path d="M12 10v4.5M12 17.2v.1" />
+      </svg>
+    }
+    <h2 id="modal-title" tabindex="-1" autofocus>{{ title() }}</h2>
+    @if (isClosable()) {
+      <button class="close" type="button" aria-label="Cerrar" (click)="dismissed.emit()">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path d="m6 6 12 12M18 6 6 18" />
+        </svg>
+      </button>
+    }
+  </header>
+  <div class="content" id="modal-content"><ng-content /></div>
+  <footer>
+    <button
+      class="button secondary"
+      type="button"
+      [disabled]="isSending()"
+      (click)="cancelled.emit()"
+    >
+      {{ cancel() }}
+    </button>
+    @if (accept(); as label) {
+      <button
+        class="button"
+        [class.danger]="isAlert()"
+        [type]="form() ? 'submit' : 'button'"
+        [attr.form]="form()"
+        [disabled]="isSending()"
+        (click)="confirm()"
+      >
+        {{ label }}
+      </button>
+    }
+  </footer>
+</dialog>

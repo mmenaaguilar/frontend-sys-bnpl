@@ -1,0 +1,55 @@
+<h1>Gestión</h1>
+@if (portfolio.hasValue()) {
+  @let data = portfolio.value();
+  <section class="card summary">
+    <div>
+      <h2>{{ data.result.type === 'profit' ? 'Ganancia' : 'Resultado: pérdida' }}</h2>
+      <span class="figure" [class.loss]="data.result.type === 'loss'">{{
+        data.result.amount | money
+      }}</span>
+    </div>
+    <dl>
+      <div>
+        <dt>Comisiones</dt>
+        <dd>{{ data.commissions | money }}</dd>
+      </div>
+      <div>
+        <dt>Moras cobradas</dt>
+        <dd>{{ data.lateFees | money }}</dd>
+      </div>
+      <div>
+        <dt>Pérdidas</dt>
+        <dd>{{ data.losses | money }}</dd>
+      </div>
+    </dl>
+  </section>
+  <dl class="stats">
+    <div class="card">
+      <dt>Compras en curso</dt>
+      <dd class="figure">{{ data.activeCredits }}</dd>
+    </div>
+    <div class="card">
+      <dt>Falta cobrar</dt>
+      <dd class="figure">{{ data.outstanding | money }}</dd>
+    </div>
+    <div class="card">
+      <dt>Vencido</dt>
+      <dd class="figure" [class.loss]="data.overdue.cents > 0">{{ data.overdue | money }}</dd>
+      @if (data.overdueCredits > 0) {
+        <dd class="detail">Compras atrasadas: {{ data.overdueCredits }}</dd>
+      }
+    </div>
+  </dl>
+} @else {
+  <section class="card">
+    <app-state-generic
+      [error]="portfolio.error()"
+      loading="Cargando el resumen…"
+      (retry)="portfolio.reload()"
+    />
+  </section>
+}
+
+<section class="card">
+  <app-admin-merchants />
+</section>

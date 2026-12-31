@@ -1,0 +1,31 @@
+@if (activity.hasValue()) {
+  @let data = activity.value();
+  <section class="card summary">
+    <div>
+      <h2>Recibiste</h2>
+      <span class="figure">{{ data.totals.net | money }}</span>
+    </div>
+    <dl>
+      <div>
+        <dt>Ventas</dt>
+        <dd>{{ data.totals.sales | money }}</dd>
+      </div>
+      <div>
+        <dt>Devoluciones</dt>
+        <dd>{{ data.totals.returns | money }}</dd>
+      </div>
+      <div>
+        <dt>Comisión de sys-bnpl ({{ data.commissionPercent }} %)</dt>
+        <dd>{{ data.totals.commission | money }}</dd>
+      </div>
+    </dl>
+  </section>
+
+  <app-merchant-orders class="card" [merchantId]="merchantId()" (refreshed)="activity.reload()" />
+} @else {
+  <app-state-generic
+    [error]="activity.error()"
+    loading="Cargando tus ventas…"
+    (retry)="activity.reload()"
+  />
+}

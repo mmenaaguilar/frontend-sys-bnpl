@@ -7,34 +7,32 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "frontend-sys-bnpl": {
+    "sys-bnpl": {
       "projectType": "application",
       "schematics": {},
-      "root": "",
-      "sourceRoot": "src",
+      "root": "sys-bnpl",
+      "sourceRoot": "sys-bnpl/src",
       "prefix": "app",
       "architect": {
         "build": {
           "builder": "@angular/build:application",
           "options": {
-            "browser": "src/main.ts",
-            "tsConfig": "tsconfig.app.json",
+            "browser": "sys-bnpl/src/main.ts",
+            "tsConfig": "sys-bnpl/tsconfig.app.json",
             "assets": [
               {
                 "glob": "**/*",
-                "input": "public"
+                "input": "sys-bnpl/public"
               }
             ],
-            "styles": [
-              "src/styles.css"
-            ]
+            "styles": ["node_modules/flatpickr/dist/flatpickr.min.css", "sys-bnpl/src/styles.css"]
           },
           "configurations": {
             "production": {
               "fileReplacements": [
                 {
-                  "replace": "src/environments/environment.ts",
-                  "with": "src/environments/environment.production.ts"
+                  "replace": "sys-bnpl/src/environments/environment.ts",
+                  "with": "sys-bnpl/src/environments/environment.production.ts"
                 }
               ],
               "budgets": [
@@ -63,15 +61,15 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "frontend-sys-bnpl:build:production"
+              "buildTarget": "sys-bnpl:build:production"
             },
             "development": {
-              "buildTarget": "frontend-sys-bnpl:build:development"
+              "buildTarget": "sys-bnpl:build:development"
             }
           },
           "defaultConfiguration": "development",
           "options": {
-            "proxyConfig": "proxy.conf.mjs"
+            "proxyConfig": "sys-bnpl/proxy.conf.mjs"
           }
         },
         "test": {

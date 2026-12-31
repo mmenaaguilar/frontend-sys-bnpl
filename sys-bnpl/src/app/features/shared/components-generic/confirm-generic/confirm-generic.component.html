@@ -1,0 +1,13 @@
+<app-modal-generic
+  [title]="title()"
+  [accept]="accept()"
+  [cancel]="reject()"
+  [isAlert]="true"
+  [isSending]="isSending()"
+  [isClosable]="!isSending()"
+  (accepted)="accepted.emit()"
+  (cancelled)="rejected.emit()"
+  (dismissed)="rejected.emit()"
+>
+  <ng-content />
+</app-modal-generic>

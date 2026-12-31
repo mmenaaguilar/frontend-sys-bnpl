@@ -1,0 +1,63 @@
+@let page = shown();
+<app-table-generic
+  title="Últimos pedidos"
+  items="pedidos"
+  [columns]="columns"
+  [rows]="page?.orders"
+  [empty]="empty()"
+  [isLoading]="found.isLoading()"
+  [error]="found.error()"
+  [page]="page?.page ?? 1"
+  [size]="page?.size ?? size()"
+  [total]="page?.total ?? 0"
+  (pageChange)="choose({ page: $event })"
+  (sizeChange)="choose({ size: $event })"
+  (refresh)="refresh()"
+>
+  <app-date-generic
+    dateId="day"
+    label="Día"
+    emptyLabel="Todos los días"
+    [today]="today()"
+    [value]="day() === allDays ? '' : day()"
+    (valueChange)="choose({ day: $event || allDays })"
+  />
+  <ng-template appTableCell="order" [appTableCellOf]="orders()" let-order>
+    <strong>{{ order.description }}</strong>
+    <span class="detail">{{ order.merchantOrderId }}</span>
+  </ng-template>
+  <ng-template appTableCell="date" [appTableCellOf]="orders()" let-order>
+    {{ order.createdAt | peruDate }}
+  </ng-template>
+  <ng-template appTableCell="amount" [appTableCellOf]="orders()" let-order>
+    {{ order.amount | money }}
+  </ng-template>
+  <ng-template appTableCell="commission" [appTableCellOf]="orders()" let-order>
+    {{ order.commission | money }}
+  </ng-template>
+  <ng-template appTableCell="net" [appTableCellOf]="orders()" let-order>
+    <strong>{{ order.net | money }}</strong>
+  </ng-template>
+  <ng-template appTableCell="status" [appTableCellOf]="orders()" let-order>
+    <app-badge-generic [tone]="orderStatus[order.status].tone">{{
+      orderStatus[order.status].label
+    }}</app-badge-generic>
+  </ng-template>
+  <ng-template appTableCell="notice" [appTableCellOf]="orders()" let-order>
+    {{ order.notice ? noticeLabels[order.notice.status] : '—' }}
+  </ng-template>
+  <ng-template appTableCell="actions" [appTableCellOf]="orders()" let-order>
+    @if (canResend(order)) {
+      <button
+        class="button secondary"
+        type="button"
+        [disabled]="isSending()"
+        (click)="resend(order.notice!.id)"
+      >
+        Reenviar aviso
+      </button>
+    } @else {
+      —
+    }
+  </ng-template>
+</app-table-generic>

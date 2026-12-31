@@ -1,0 +1,51 @@
+<form [class.wide]="isWide()" (submit)="submit($event)">
+  <ng-content />
+  @for (field of fields(); track field.id) {
+    <label [for]="field.id">{{ field.label }}</label>
+    @if (field.rows) {
+      <textarea
+        #control
+        required
+        [id]="field.id"
+        [rows]="field.rows"
+        [value]="field.value ?? ''"
+        [attr.placeholder]="field.placeholder"
+        [attr.aria-describedby]="field.help && field.id + '-help'"
+      ></textarea>
+    } @else {
+      <div class="control">
+        <input
+          #control
+          required
+          [id]="field.id"
+          [type]="typeOf(field)"
+          [class.secret]="field.type === 'password'"
+          [class.code]="field.isCode"
+          [value]="field.value ?? ''"
+          [readonly]="field.isReadonly"
+          [attr.autocomplete]="field.autocomplete"
+          [attr.inputmode]="field.inputmode"
+          [attr.pattern]="field.pattern"
+          [attr.title]="field.title"
+          [attr.placeholder]="field.placeholder"
+          [attr.minlength]="field.minlength"
+          [attr.maxlength]="field.maxlength"
+          [attr.aria-describedby]="field.help && field.id + '-help'"
+        />
+        @if (field.type === 'password') {
+          <app-icon-button-generic
+            [icon]="isRevealed() ? 'eye-off' : 'eye'"
+            tone="neutral"
+            [hint]="isRevealed() ? 'Ocultar' : 'Mostrar'"
+            [label]="isRevealed() ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+            (pressed)="isRevealed.set(!isRevealed())"
+          />
+        }
+      </div>
+    }
+    @if (field.help) {
+      <p [id]="field.id + '-help'">{{ field.help }}</p>
+    }
+  }
+  <button class="button" [disabled]="isSending()">{{ action() }}</button>
+</form>
